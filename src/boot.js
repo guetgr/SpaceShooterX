@@ -21,6 +21,19 @@ if (/[?&](sandbox|lab)\b/.test(location.search)) {
     return v;
   };
 
+  // ---- intro du studio (Sakura, logo animé ~3,2 s) : posée par-dessus l'écran de chargement, fichiers dans loading/studio/ (hors manifeste, comme bg.webp). Sautée avec ?dev, ?sandbox, ?lab, ?edit ou ?nointro (tests, éditeur) ----
+  // l'animation (2,5 Mo) passe AVANT les assets du jeu, sinon elle fait la queue derrière eux et l'intro se joue sans le perso (secours : 8 s)
+  let introReady = Promise.resolve();
+  if (!/[?&](dev|sandbox|lab|edit|nointro)\b/.test(location.search)) {
+    let introGo;
+    introReady = new Promise(ok => { introGo = ok; setTimeout(ok, 8000); });
+    const si = document.createElement('script');
+    si.onerror = introGo;
+    si.src = 'loading/studio/studio-intro.js';
+    si.onload = () => window.studioIntro({ game: 'ssx', perso: 'A1', anim: 'loading/studio/sakura-coucou.webp', voice: 'loading/studio/sakura-voix.wav', wait: 8000, onStart: introGo });
+    document.head.appendChild(si);
+  }
+
   // ---- écran de chargement : image de fond (loading/bg.webp, hors manifeste : elle doit s'afficher avant tout le reste), logo, barre de progression ----
   const css = document.createElement('style');
   css.textContent =
@@ -104,7 +117,7 @@ if (/[?&](sandbox|lab)\b/.test(location.search)) {
     });
   }
 
-  Promise.all([getJson('assets/manifest.json'), getJson('src/scripts.json'), getJson('src/data/levels/index.json').then(ids=> Promise.all(ids.map(id=> getJson('src/data/levels/' + id + '.json')))).then(levels=>{ window.__LEVEL_FILES = Object.fromEntries(levels.map(l=> [l.id,l])); })])
+  introReady.then(() => Promise.all([getJson('assets/manifest.json'), getJson('src/scripts.json'), getJson('src/data/levels/index.json').then(ids=> Promise.all(ids.map(id=> getJson('src/data/levels/' + id + '.json')))).then(levels=>{ window.__LEVEL_FILES = Object.fromEntries(levels.map(l=> [l.id,l])); })]))
     .then(([assets, scripts]) => {
       let done = 0;
       return Promise.all(assets.map(a => loadAsset(a).then(() => progress(0.9 * ++done / assets.length))))
