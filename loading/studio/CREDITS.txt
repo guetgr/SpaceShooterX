@@ -1,0 +1,11 @@
+Voix 26 de l'intro (Kokoro v1.0, jf_tebukuro), choisie par Bio le 22/11/2026.
+Usage commercial permis, avec ce crédit à afficher dans chaque jeu qui utilise la voix (crédits ou « À propos ») :
+
+    Voice: Kokoro-82M by hexgrad (Apache License 2.0), voice "jf_tebukuro".
+    Based on a reading of "Tebukuro wo kai ni" (Nankichi Niimi) by TV Nishinippon (TNC) announcers,
+    via the Koniwa project, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+    Synthesized and modified (pitch, speed).
+
+Sources vérifiées le 22/11/2026 :
+- https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md (la voix renvoie à Koniwa, colonne CC BY)
+- https://github.com/koniwa/koniwa/blob/master/README.md (collection tnc : audio CC BY 3.0, texte domaine public)

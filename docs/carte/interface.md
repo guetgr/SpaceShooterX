@@ -170,6 +170,7 @@ Un id sans utilisation = texte/structure purement visuel ou reste d'un ancien é
 | `btnImport` | `ui/dom.js` | — |
 | `saveBox` | `ui/dom.js` | `css/style.css` |
 | `btnImportOk` | `ui/dom.js` | `css/style.css` |
+| `voiceCredit` | — | — |
 | `btnResetProgress` | `ui/dom.js` | — |
 | `btnTutoDev` | `ui/dom.js` | — |
 | `levelup` | `player/progression.js`, `scenes/GameScene.js`, `systems/relics-fusions.js`, `ui/dom.js` | `css/style.css`, `css/agp.css` |
