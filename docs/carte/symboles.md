@@ -636,10 +636,12 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `MOB_ART` | const | `src/gfx/mob-art.js` |  |
 | `MOB_ART2` | const | `src/gfx/mob-art.js` |  |
 | `MOB_V2` | const | `src/data/mob-v2.js` |  |
+| `MOB_WEAR` | const | `src/enemies/mob-wear.js` |  |
 | `mobCharge` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
 | `mobFx` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
 | `mobV2CreateAnims` | fonction | `src/data/mob-v2.js` |  |
 | `mobV2Textures` | fonction | `src/data/mob-v2.js` |  |
+| `mobWearUpdate` | méthode | `src/enemies/mob-wear.js` | `GameScene` |
 | `MOTHER_CHARGE_B64` | const | `src/data/image-assets.js` |  |
 | `MOTHER_DEATH_B64` | const | `src/data/image-assets.js` |  |
 | `MOTHER_IDLE_B64` | const | `src/data/image-assets.js` |  |
@@ -1294,4 +1296,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1287 symboles.
+1289 symboles.

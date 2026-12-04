@@ -187,7 +187,7 @@ class BootScene extends Phaser.Scene{
     const onTextureAdded = (key)=>{
       const t = byKey[key];
       if (!t) return;
-      if (t.n > 0) this.sliceIntoFrames(key, t.fw, t.fh, t.n);
+      if (t.n > 0) this.sliceIntoFrames(key, t.fw, t.fh, t.n, t.cols);
       this.pendingCustomTextures -= 1;
       if (this.pendingCustomTextures <= 0){
         this.textures.off('addtexture', onTextureAdded);
@@ -198,10 +198,10 @@ class BootScene extends Phaser.Scene{
     CUSTOM_TEXTURES.forEach(t=> this.textures.addBase64(t.key, t.src));
   }
 
-  sliceIntoFrames(key, frameWidth, frameHeight, count){
-    const tex = this.textures.get(key);
+  sliceIntoFrames(key, frameWidth, frameHeight, count, cols){
+    const tex = this.textures.get(key), c = cols || count;      // planche en grille : `cols` images par ligne (sans `cols` : une seule ligne)
     for (let i=0;i<count;i++){
-      tex.add(i, 0, i*frameWidth, 0, frameWidth, frameHeight);
+      tex.add(i, 0, (i % c)*frameWidth, Math.floor(i / c)*frameHeight, frameWidth, frameHeight);
     }
   }
 

@@ -94,6 +94,7 @@
   "enemies/spawning.js",
   "enemies/ai.js",
   "enemies/mob-fx.js",
+  "enemies/mob-wear.js",
   "enemies/bras.js",
   "enemies/pilleur.js",
   "enemies/eclaireur.js",

@@ -101,6 +101,7 @@ mixin(GameScene, {
   waveDamage(e, amount){ return amount*((e && e.waveDmgMul)||1); },
 
   updateEnemyBehavior(e, delta){
+    if (MOB_V2[e.enemyType]) this.mobWearUpdate(e);      // usure dessinée des mobs refaits (enemies/mob-wear.js)
     if (e.enemyType === 'shooter'){
       if (e.y >= e.stopY && e.body.velocity.y !== 0){
         e.body.velocity.y = 0;
