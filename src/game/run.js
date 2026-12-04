@@ -61,6 +61,7 @@ mixin(GameScene, {
     this.physics.world.pause();
     music.stop();
     if (!victory && !abandon) this.playerDeathFx();  // le vaisseau explose; le jingle et l'écran de fin viennent après
+    if (this.lvDef && !victory && !abandon){ const home = this.scene.get('home'); if (home) home._diedAt = this.lvDef.id; }      // la carte reviendra sur l'ordre où le vaisseau a été détruit (home/ui.js, enterHome)
     if (this.achv) setAchv(this.achv);   // on enregistre les compteurs de succès en fin de partie
     if (this.bestiaryDirty){ setBestiary(this.bestiary); this.bestiaryDirty = false; }
     const vx = this.vortex ? recordVortexRun(this.elapsed, this.runDamage) : null;      // vortex : records locaux de durée et de dégâts

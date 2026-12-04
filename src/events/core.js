@@ -194,7 +194,7 @@ mixin(GameScene, {
       return;
     }
     const low = this.hp < this.stats.maxHp*0.5;
-    const list = Object.keys(EVENT_DEFS).filter(k=> EVENT_DEFS[k].small && al >= EVENT_DEFS[k].min).map(k=>({ k, w: EVENT_DEFS[k].w(al, low) }));
+    const list = Object.keys(EVENT_DEFS).filter(k=> EVENT_DEFS[k].small && !EVENT_DEFS[k].off && al >= EVENT_DEFS[k].min).map(k=>({ k, w: EVENT_DEFS[k].w(al, low) }));
     if (!list.length){ rearm(); return; }
     let roll = Math.random() * list.reduce((t,e)=> t + e.w, 0), kind = list[0].k;
     for (const e of list){ if (roll < e.w){ kind = e.k; break; } roll -= e.w; }

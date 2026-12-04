@@ -3,7 +3,8 @@
 
 /* EVENEMENTS ALEATOIRES. GROS (sans small): programmés après chaque boss, un seul à la fois. PETITS (small:true): minuteur à part, n'importe quand, même par-dessus un gros événement; le boss bonus ne compte pas comme un vrai boss.
     Aucun événement avant le 1er boss; ensuite au moins 1 entre chaque boss, plus s'il y a le temps. min = niveau d'alerte minimal; w(alerte, pvBas) = poids de tirage; dur(alerte) = durée (ms);
-   tickMs(alerte) + tick(scene, visibleX, visibleY) = effet répété; start(scene) = effet au démarrage. Pour en ajouter un: une entrée ici. */
+   tickMs(alerte) + tick(scene, visibleX, visibleY) = effet répété; start(scene) = effet au démarrage. Pour en ajouter un: une entrée ici.
+   off:true = retiré du tirage au hasard (reste dans le bac à sable DEV et l'éditeur) : la marée d'essaims, retirée par Bio le 04/12/2026, à remettre plus tard. */
 const evRndX = (sc, m)=>{ const v = sc.visibleXRange(m||20); return Phaser.Math.Between(v.min, v.max); };
 
 const EVENT_DEFS = {
@@ -14,7 +15,7 @@ const EVENT_DEFS = {
               end:(sc)=>{ sc._meteorStyle = undefined; },
               tick:(sc,vx,vy)=>{ sc.spawnBgMeteor(); sc.spawnBgMeteor(); const n = evParam(sc,'meteors','perTick'), s0 = evParam(sc,'meteors','speedMin'), s1 = evParam(sc,'meteors','speedMax'); for (let i=0;i<n;i++){ const ang = Math.PI/2 + Phaser.Math.FloatBetween(-0.35, 0.35), spd = Phaser.Math.Between(s0, s1);
                                  sc.spawnMeteor(Phaser.Math.Between(vx.min, vx.max), vy.min - 30 - i*40, 2, Math.cos(ang)*spd, Math.sin(ang)*spd, sc._meteorStyle); } } },
-  swarm:    { min:2, small:true, name:"MAREE D'ESSAIMS", sub:'Ils arrivent par dizaines !', w:()=>8, dur:(a,sc)=>evDur(sc,'swarm'), tickMs:(a,sc)=>evParam(sc,'swarm','tickMs'),
+  swarm:    { off:true, min:2, small:true, name:"MAREE D'ESSAIMS", sub:'Ils arrivent par dizaines !', w:()=>8, dur:(a,sc)=>evDur(sc,'swarm'), tickMs:(a,sc)=>evParam(sc,'swarm','tickMs'),
               tick:(sc,vx)=>{ if (sc.enemies.countActive(true) > ENEMY_CAP - 8) return; const n = evParam(sc,'swarm','perWave'), cx = evRndX(sc, 60), sp = Math.min(26, (vx.max-vx.min)/n);
                               for (let i=0;i<n;i++) sc.spawnOneEnemy('swarmer', Phaser.Math.Clamp(cx + (i-(n-1)/2)*sp, vx.min, vx.max)); } },
   mines:    { min:3, name:'CHAMP DE MINES', sub:'Ne les touche pas !', w:()=>7, dur:(a,sc)=>evDurRange(sc,'mines'), tickMs:(a,sc)=>evParam(sc,'mines','tickMs'),

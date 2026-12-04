@@ -98,6 +98,11 @@ mixin(HomeScene, {
       this.homeWorld = Math.max(0, WORLDS.findIndex(w=> w.id === played.world));
       this.homeSel = played.id;                                                           // toujours le niveau lancé, jamais « le dernier débloqué »
     }
+    const died = !atStart && !fromVortex && this._diedAt && levelById(this._diedAt); this._diedAt = null;      // mort (ordres enchaînés compris) : l'ordre où le vaisseau a été détruit, jusqu'à ce qu'on en choisisse un autre
+    if (died){
+      this.homeWorld = Math.max(0, WORLDS.findIndex(w=> w.id === died.world));
+      this.homeSel = died.id; (this.worldMemo = this.worldMemo || {})[died.world] = died.id;
+    }
     this.homeCurrent = this.homeWorld;                                                     // la camionnette et le scintillement restent sur le monde visé, pas sur le dernier débloqué
     this.resetMapView(); this.homeMusic(false);
     this.page = 99; this.goHomePage(0, true);                                              // toujours sur la carte à l'arrivée
