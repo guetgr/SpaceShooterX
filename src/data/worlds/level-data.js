@@ -144,7 +144,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 60
   },
@@ -201,7 +201,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 75
   },
@@ -264,7 +264,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -328,7 +328,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -465,7 +465,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w2-l1": {
@@ -515,7 +515,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 75
   },
@@ -566,7 +566,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -632,7 +632,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 80
   },
@@ -707,7 +707,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -783,7 +783,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -845,7 +845,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "boss": "dread",
     "finalBoss": null,
     "bossName": null,
-    "hpMul": 1,
+    "hpMul": 0.58,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
@@ -855,7 +855,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w3-l1": {
@@ -995,7 +995,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1131,7 +1131,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1272,7 +1272,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1417,7 +1417,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 100
   },
@@ -1553,7 +1553,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w4-l1": {
@@ -1693,7 +1693,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1829,7 +1829,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1970,7 +1970,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2115,7 +2115,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 105
   },
@@ -2251,7 +2251,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w5-l1": {
@@ -2391,7 +2391,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 95
   },
@@ -2527,7 +2527,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2668,7 +2668,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2813,7 +2813,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 105
   },
@@ -2949,7 +2949,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w6-l1": {
@@ -3089,7 +3089,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 95
   },
@@ -3225,7 +3225,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -3366,7 +3366,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -3511,7 +3511,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 110
   },
@@ -3647,7 +3647,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w7-l1": {
@@ -3787,7 +3787,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 100
   },
@@ -3923,7 +3923,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4064,7 +4064,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4209,7 +4209,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 110
   },
@@ -4345,7 +4345,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w8-l1": {
@@ -4485,7 +4485,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 100
   },
@@ -4621,7 +4621,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4762,7 +4762,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4907,7 +4907,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 115
   },
@@ -5043,7 +5043,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   }
 };

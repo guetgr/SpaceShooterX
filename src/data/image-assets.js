@@ -321,3 +321,5 @@ const W2_INCINERATEUR_B64 = asset('sprites/w2_incinerateur.webp');
 const W2_BENNE_B64 = asset('sprites/w2_benne.webp');
 const W2_BROYEUR_B64 = asset('sprites/w2_broyeur.webp');
 const W2_REPARATEUR_B64 = asset('sprites/w2_reparateur.webp');
+// composant ◆ ramassable (engrenage rouillé, choisi par Bio) : 20 px, déjà à la taille d'affichage
+const COMP_GEAR_S_B64 = asset('sprites/comp_gear_s.webp');

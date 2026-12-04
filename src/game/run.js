@@ -61,7 +61,6 @@ mixin(GameScene, {
     this.physics.world.pause();
     music.stop();
     if (!victory && !abandon) this.playerDeathFx();  // le vaisseau explose; le jingle et l'écran de fin viennent après
-    if (this.lvDef && !victory && !abandon){ const home = this.scene.get('home'); if (home) home._diedAt = this.lvDef.id; }      // la carte reviendra sur l'ordre où le vaisseau a été détruit (home/ui.js, enterHome)
     if (this.achv) setAchv(this.achv);   // on enregistre les compteurs de succès en fin de partie
     if (this.bestiaryDirty){ setBestiary(this.bestiary); this.bestiaryDirty = false; }
     const vx = this.vortex ? recordVortexRun(this.elapsed, this.runDamage) : null;      // vortex : records locaux de durée et de dégâts
@@ -81,7 +80,9 @@ mixin(GameScene, {
     if (compRec && compRec.fragments) this.meta.composants += compRec.fragments;
     const bank = composantsBank({ picked: this.runComposants + (victory ? this.composantsOnScreenValue() : 0), victory: !!victory, fragmentBonus: this.stats.fragmentBonus, pactMul: this.pactBonusMul || 1, prime });
     const nxt = (this.lvDef && victory) ? nextLevelOf(this.lvDef.id) : null;
-    this.lvResult = { victory: !!victory, rec, bank, clearBonus: bank.prime, progress: this.lvDef ? (victory ? 1 : this.levelProgress().frac) : 0, next: nxt && isLevelUnlocked(nxt.id) ? nxt.id : null };
+    const wl = this.lvDef && worldById(this.lvDef.world), firstWorldWin = !!(victory && wl && rec && rec.first && wl.levels[wl.levels.length - 1].id === this.lvDef.id);      // 1re victoire sur le boss final d'un monde
+    this.lvResult = { victory: !!victory, rec, bank, clearBonus: bank.prime, progress: this.lvDef ? (victory ? 1 : this.levelProgress().frac) : 0, next: (!firstWorldWin && nxt && isLevelUnlocked(nxt.id)) ? nxt.id : null, firstWorldWin };
+    if (firstWorldWin){ const h = this.scene.get('home'); if (h) h._worldFinalWin = this.lvDef.world; }      // l'accueil s'ouvre alors sur la carte des mondes, avec l'animation du nouveau secteur
     this.meta.composants += bank.total;
     setMeta(this.meta);
 

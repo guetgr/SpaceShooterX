@@ -277,6 +277,8 @@ mixin(GameScene, {
   onEnemyBulletHitsPlayer(player, bullet){
     if (!bullet.active) return;
     const dmg = bullet.damage || 7;
+    if (bullet._impact && MOB_SHOT[bullet._impact]) this.acFx('msIm_' + bullet._impact, 'msIm_' + bullet._impact, bullet.x, bullet.y, MOB_SHOT[bullet._impact].im, { depth:8 });      // impact de lumière à la couleur du mob
+    if (bullet._impactKey) this.acFx(bullet._impactKey, bullet._impactKey, bullet.x, bullet.y, bullet._impactSc || 0.7, { depth:8 });      // idem pour les tirs de boss (data/boss-shots.js), à la couleur de la phase
     bullet.destroy();
     this.damagePlayer(dmg);
   },

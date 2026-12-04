@@ -93,25 +93,25 @@ mixin(HomeScene, {
       this.homeWorld = Math.max(0, WORLDS.findIndex(w=> w.id === (nxt || WORLDS[0].levels[0]).world));
       this.homeSel = (nxt && isLevelUnlocked(nxt.id, p)) ? nxt.id : (firstOpenLevel(p) || WORLDS[this.homeWorld].levels[0]).id;
     }
+    const worldWin = !atStart && this._worldFinalWin; this._worldFinalWin = null;                         // 1re victoire sur le boss final d'un monde : on revient sur la carte des mondes
     const played = !atStart && !fromVortex && this._launched && levelById(this._launched);               // retour d'un niveau : on retrouve le niveau qu'on avait lancé
     if (played){
       this.homeWorld = Math.max(0, WORLDS.findIndex(w=> w.id === played.world));
       this.homeSel = played.id;                                                           // toujours le niveau lancé, jamais « le dernier débloqué »
     }
-    const died = !atStart && !fromVortex && this._diedAt && levelById(this._diedAt); this._diedAt = null;      // mort (ordres enchaînés compris) : l'ordre où le vaisseau a été détruit, jusqu'à ce qu'on en choisisse un autre
-    if (died){
-      this.homeWorld = Math.max(0, WORLDS.findIndex(w=> w.id === died.world));
-      this.homeSel = died.id; (this.worldMemo = this.worldMemo || {})[died.world] = died.id;
-    }
     this.homeCurrent = this.homeWorld;                                                     // la camionnette et le scintillement restent sur le monde visé, pas sur le dernier débloqué
     this.resetMapView(); this.homeMusic(false);
     this.page = 99; this.goHomePage(0, true);                                              // toujours sur la carte à l'arrivée
     this.refreshHome();
-    if (atStart || fromVortex) this.showGalaxyNow();                                                      // au démarrage du jeu : on arrive sur la carte des secteurs (pas au retour d'un niveau)
+    if (atStart || fromVortex || worldWin) this.showGalaxyNow();                                                      // au démarrage du jeu : on arrive sur la carte des secteurs (pas au retour d'un niveau)
     // nouveau monde débloqué depuis la dernière visite : voyage animé sur la carte stellaire (jamais en mode DEV, où tout est ouvert)
     if (!DEV_SEE_ALL){
       const k = WORLDS.findIndex((w, i)=> i > 0 && isWorldUnlocked(w.id, p) && !wasWorldSeen('w:' + w.id));
       if (k > 0) this.time.delayedCall(500, ()=> this.homeOn && this.playWorldUnlock(k));
+    }
+    // tout premier lancement (ou progression réinitialisée) : on file directement dans le tuto, comme premier niveau
+    if (atStart && !DEV_SEE_ALL && !/[?&](lab|edit|sandbox)\b/.test(location.search) && !Object.keys(p.levels).length && levelById('w1-tuto')){
+      this.homeWorld = 0; this.homeSel = 'w1-tuto'; this.time.delayedCall(350, ()=>{ if (this.homeOn && !this._launching) this.launchLevel(); });
     }
   },
 

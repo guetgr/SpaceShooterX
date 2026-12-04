@@ -238,6 +238,10 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `BOSS_ROWS` | const | `src/gfx/sprite-rows.js` |  |
 | `BOSS_RUN_ALERT_HP` | const | `src/data/balance.js` |  |
 | `BOSS_RUSH` | const | `src/data/boss-arrival.js` |  |
+| `BOSS_SHOT` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_OF_TEX` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_PHASE_SC` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_TEX` | const | `src/data/boss-shots.js` |  |
 | `BOSS_SPRITES` | const | `src/data/bosses.js` |  |
 | `BOSS_TIER_DMG` | const | `src/data/bosses.js` |  |
 | `BOSS_TIER_HP` | const | `src/data/bosses.js` |  |
@@ -255,6 +259,8 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `bossPhaseThresholds` | fonction | `src/data/bosses.js` |  |
 | `bossSecondForm` | méthode | `src/bosses/core.js` | `GameScene` |
 | `bossShot` | méthode | `src/bosses/core.js` | `GameScene` |
+| `bossShotOwner` | méthode | `src/bosses/boss-shots.js` | `GameScene` |
+| `bossShotSkin` | méthode | `src/bosses/boss-shots.js` | `GameScene` |
 | `BR_FX_B64` | const | `src/data/image-assets.js` |  |
 | `BRAS` | const | `src/enemies/bras.js` |  |
 | `BRAS_SHEET_B64` | const | `src/data/image-assets.js` |  |
@@ -314,6 +320,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `COLLISION_DMG_MUL` | const | `src/data/balance.js` |  |
 | `comboKill` | méthode | `src/systems/combo.js` | `GameScene` |
 | `COMP` | const | `src/data/composants.js` |  |
+| `COMP_GEAR_S_B64` | const | `src/data/image-assets.js` |  |
 | `COMPLETION_STEPS` | const | `src/data/completion.js` |  |
 | `completionDefs` | fonction | `src/data/completion.js` |  |
 | `completionNext` | fonction | `src/data/completion.js` |  |
@@ -360,6 +367,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `DIVER_ROWS` | const | `src/gfx/sprite-rows.js` |  |
 | `DOUBLE_BOSS_HP_MUL` | const | `src/data/bosses.js` |  |
 | `drawCards` | méthode | `src/player/progression.js` | `GameScene` |
+| `drawGalRoute` | méthode | `src/home/galaxy.js` | `HomeScene` |
 | `drawGemFacets` | fonction | `src/gfx/procedural.js` |  |
 | `drawHomeOrbit` | méthode | `src/home/background.js` | `HomeScene` |
 | `DRONE2_EXPL_B64` | const | `src/data/image-assets.js` |  |
@@ -598,6 +606,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `LEVEL_ICONS` | const | `src/data/image-assets.js` |  |
 | `LEVEL_TYPES` | const | `src/data/worlds.js` |  |
 | `levelBossAt` | fonction | `src/data/boss-arrival.js` |  |
+| `levelBossDown` | méthode | `src/game/level.js` | `GameScene` |
 | `levelById` | fonction | `src/data/worlds.js` |  |
 | `levelComp` | méthode | `src/game/level.js` | `GameScene` |
 | `levelCompletionDefs` | fonction | `src/data/completion.js` |  |
@@ -635,10 +644,14 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `mkCanvas` | fonction | `src/gfx/procedural.js` |  |
 | `MOB_ART` | const | `src/gfx/mob-art.js` |  |
 | `MOB_ART2` | const | `src/gfx/mob-art.js` |  |
+| `MOB_SHOT` | const | `src/data/mob-shots.js` |  |
+| `MOB_SHOT_TEX` | const | `src/data/mob-shots.js` |  |
 | `MOB_V2` | const | `src/data/mob-v2.js` |  |
 | `MOB_WEAR` | const | `src/enemies/mob-wear.js` |  |
 | `mobCharge` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
 | `mobFx` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
+| `mobMuzzle` | méthode | `src/enemies/mob-shots.js` | `GameScene` |
+| `mobShotSkin` | méthode | `src/enemies/mob-shots.js` | `GameScene` |
 | `mobV2CreateAnims` | fonction | `src/data/mob-v2.js` |  |
 | `mobV2Textures` | fonction | `src/data/mob-v2.js` |  |
 | `mobWearUpdate` | méthode | `src/enemies/mob-wear.js` | `GameScene` |
@@ -1296,4 +1309,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1289 symboles.
+1302 symboles.
