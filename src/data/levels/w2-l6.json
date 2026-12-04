@@ -56,7 +56,7 @@
   "boss": "dread",
   "finalBoss": null,
   "bossName": null,
-  "hpMul": 0.58,
+  "hpMul": 0.4,
   "dmgMul": 1,
   "timelineOnly": 0,
   "zoom": {

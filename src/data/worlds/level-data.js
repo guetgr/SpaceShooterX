@@ -845,7 +845,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "boss": "dread",
     "finalBoss": null,
     "bossName": null,
-    "hpMul": 0.58,
+    "hpMul": 0.4,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
