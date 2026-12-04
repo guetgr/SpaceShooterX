@@ -266,6 +266,7 @@
 
     /* ---------- mort : cascade d'explosions, puis la coque éclate ---------- */
     w2Die(){
+      this.levelBossDown();
       const w = this.w2; if (w.mode === 'dying' || w.dead) return; const st = w.st;
       w.mode = 'dying'; w.dieT = 0; st.cur = -1; st.timers = []; st.fx = st.fx.filter(e=> e.type === 'p' && e.harm === false || e.type === 'x' && !e.hurt && !e.draw);
       st.escorts.forEach(e=>{ if (e.en && e.en.active) e.en.hp = 0; });

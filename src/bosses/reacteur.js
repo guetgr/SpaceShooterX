@@ -4,7 +4,7 @@
 // ARROSEUR (les nacelles du bas balaient l'écran de jets toxiques). Il surchauffe quand il perd ses radiateurs : il enchaîne plus vite, le rotor tourne plus vite et toutes les lueurs virent du vert au jaune, à l'orange puis au rouge.
 // La logique est celle de la page validée : elle tourne en « images » de 1/60 s et en unités de cette page (K = 1,5 px de page par px du sprite) ; `U` convertit les distances de la page en pixels du jeu.
 const RX = {
-  scale:0.62, K:1.5, OY:24, hp:1000, thresh:[70, 45, 20],
+  scale:0.62, K:1.5, OY:24, hp:4000, thresh:[70, 45, 20],
   core:[256, 262], critR:40,                                                          // cœur (point faible : coups critiques), dans le sprite 512
   caps:[{ id:'C0', x:232, y:440 }, { id:'C1', x:256, y:450 }, { id:'C2', x:281, y:440 }],            // bouches des capsules de la proue
   noz:[{ id:'NL', x:140, y:372, side:-1 }, { id:'NR', x:372, y:372, side:1 }],                      // nacelles du bas : sorties des jets
@@ -307,6 +307,7 @@ mixin(GameScene, {
     rx.patches.forEach(q=>{ q.flames.forEach(s=> s.destroy()); q.glow.destroy(); }); rx.patches = [];
   },
   rxDie(){
+    this.levelBossDown();
     const rx = this.rx; if (rx.mode === 'dying' || rx.dead) return;
     rx.mode = 'dying'; rx.dieT = 0; this.rxClearAttacks(); this.enemyBullets.children.iterate(b=>{ if (b) b.destroy(); });
     const wrap = document.getElementById('boss-hp-wrap'); if (wrap) wrap.classList.remove('show');

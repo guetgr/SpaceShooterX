@@ -50,7 +50,7 @@ mixin(GameScene, {
     this.goldCd -= delta; this.eventCd -= delta;
     if (this.goldCd <= 0){
       this.goldCd = Phaser.Math.Between(45000, 80000);
-      if (!this.bossActive && this.elapsed > 25 && (!this.lvDef || !this.lvDef.ambient || this.lvDef.ambient.golden)) this.spawnGolden();
+      if (!this.bossActive && this.elapsed > 25 && !(this.lvDef && (this.lvBossOut || this.lvBossDown || this.lvEnding)) && (!this.lvDef || !this.lvDef.ambient || this.lvDef.ambient.golden)) this.spawnGolden();
     }
     this.updateEventPlan();
     this.updateEvent(delta);
@@ -222,7 +222,7 @@ mixin(GameScene, {
     }
 
     // spawn
-    if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2){
+    if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2 && !(this.lvDef && this.lvDef.type === 'boss')){      // ordre « boss » (fin de monde) : aucun mob normal, que le boss
       this.spawnTimer -= delta;
       if (this.spawnTimer <= 0){
         this.spawnTimer = this.getSpawnInterval();

@@ -5,7 +5,7 @@
 // BAIES (deux volets blindés coulissent sur les baies latérales et deux Éclaireurs en sortent). Jeu de lumières : rotor au moyeu, chenille de lumières qui court sur l'anneau en sens inverse, comète sur la roue extérieure, tourelles qui clignotent.
 // La logique est celle de la page validée : elle tourne en « images » de 1/60 s et en unités de cette page (S de la page = 0,6) ; `U` convertit les distances de la page en pixels du jeu.
 const AN = {
-  scale:0.46, pageS:0.6, hp:1100, thresh:[70, 45, 20],
+  scale:0.46, pageS:0.6, hp:5000, thresh:[70, 45, 20],
   ring:{ cx:256, cy:252, r0:52, r1:120, nose:[198, 314, 288] }, hub:[256, 252], critR:44,                    // anneau tournant (sprite 512) ; le nez (x 198..314, y >= 288) et le moyeu restent fixes
   turrets:[[118, 82], [394, 82], [112, 404], [402, 404], [230, 25], [284, 25]],                                // quatre tourelles d'angle et deux pointes du haut
   bays:[[30, 250], [485, 250]], bayX:[27, 449], bayY:[208, 288], bayW:37,                                        // baies latérales (volets)
@@ -288,6 +288,7 @@ mixin(GameScene, {
   /* ---------- mort ---------- */
   anClearAttacks(){ const an = this.an; an.atk = 'idle'; an.bayOpen = 0; an.tq = []; },
   anDie(){
+    this.levelBossDown();
     const an = this.an; if (an.mode === 'dying' || an.dead) return;
     an.mode = 'dying'; an.dieT = 0; this.anClearAttacks(); this.enemyBullets.children.iterate(b=>{ if (b) b.destroy(); });
     const wrap = document.getElementById('boss-hp-wrap'); if (wrap) wrap.classList.remove('show');

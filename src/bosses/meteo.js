@@ -4,7 +4,7 @@
 // Chaque arme disparaît avec sa pièce : sans paratonnerre plus d'éclairs, sans tube plus de grêle, sans ailes plus de front. 4 états d'usure ; une pièce arrachée part en un seul morceau.
 // La logique est celle de la page validée : elle tourne en « images » de 1/60 s et en unités de cette page (K = 1,5 px de page par px du sprite) ; `U` convertit les distances de la page en pixels du jeu.
 const MT = {
-  scale:0.62, K:1.5, OY:24, hp:1000, thresh:[70, 45, 20],
+  scale:0.62, K:1.5, OY:24, hp:2000, thresh:[70, 45, 20],
   core:[256, 190],                                                                    // moyeu de la parabole (point faible : coups critiques), dans le sprite 512
   rods:[{ id:'RL', x:216, y:94 }, { id:'RR', x:297, y:94 }],                          // paratonnerres
   tubes:[{ id:'TL', x:182, y:356, a:96 }, { id:'TR', x:329, y:356, a:84 }],           // tubes de grêle, a = direction de sortie en degrés
@@ -325,6 +325,7 @@ mixin(GameScene, {
   mtAtkType(){ const a = this.mt && this.mt.atk; return a ? a.type : null; },
   mtHailStonesClear(){ this.enemyBullets.children.iterate(b=>{ if (b) b.destroy(); }); },
   mtDie(){
+    this.levelBossDown();
     const mt = this.mt; if (mt.mode === 'dying' || mt.dead) return;
     mt.mode = 'dying'; mt.dieT = 0; this.mtClearAttacks(); this.mtHailStonesClear();
     const wrap = document.getElementById('boss-hp-wrap'); if (wrap) wrap.classList.remove('show');

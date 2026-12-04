@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Proto accueil AGP</title>
+<style>
+@font-face{font-family:CP;src:url(../../assets/fonts/ChakraPetch-400.woff2);font-weight:400}
+@font-face{font-family:CP;src:url(../../assets/fonts/ChakraPetch-600.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05070d;overflow:hidden;font-family:CP,sans-serif;color:#e8edf2}
+#fit{position:fixed;left:50%;top:50%;width:400px;height:700px;transform-origin:0 0}
+#stage{position:absolute;inset:0;overflow:hidden;background:#04060c}
+canvas#sky{position:absolute;inset:0;width:400px;height:700px}
+img{image-rendering:pixelated;display:block;-webkit-user-drag:none;user-select:none}
+/* le cadre (fenêtre transparente) est posé par-dessus le ciel, la terre et les satellites */
+#cadre{position:absolute;left:0;top:-69px;width:400px;height:700px;pointer-events:none;z-index:5}
+#sect{transition:opacity .25s}#sect.out{opacity:0}
+#zoom{position:absolute;right:34px;top:48px;z-index:6;width:44px;height:40px;background:rgba(10,16,22,.85);border:1px solid #3a424b;border-radius:3px;color:#27e0d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:CP}
+#zoom span{font-size:6.5px;letter-spacing:.12em;color:#9aa6b2}
+#zoom:hover{border-color:#27e0d6}#zoom:active{transform:translateY(1px)}
+#meta2{display:none}#card.gmode .meta{display:none}#card.gmode #meta2{display:flex}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.node{position:absolute;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;cursor:pointer;transition:transform .2s}
+.node img.ic{width:56px;height:56px;filter:drop-shadow(0 2px 3px #000)}
+.node.lock img.ic{filter:grayscale(.7) brightness(.6) drop-shadow(0 2px 3px #000)}
+.node .tag{position:absolute;right:-14px;top:2px;min-width:34px;height:18px;padding:0 5px;background:rgba(10,16,22,.88);border:1px solid #6b7480;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:3px;color:#c9d1d9}
+.node.lock .tag::before{content:"";width:8px;height:8px;background:#aab3bd;clip-path:polygon(20% 40%,20% 25%,35% 10%,65% 10%,80% 25%,80% 40%,100% 40%,100% 100%,0 100%,0 40%)}
+.node.sel{transform:scale(1.1)}
+.node.sel .tag{background:#f6b21a;color:#111;border-color:#f6b21a}
+.node.sel::before{content:"";position:absolute;inset:-5px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(246,178,26,.10) 0 1px,transparent 1px 3px),radial-gradient(circle,rgba(246,178,26,.10),transparent 70%);animation:holo 2.4s ease-in-out infinite}
+.node.sel::after{content:"";position:absolute;inset:-5px;pointer-events:none;
+ --c:#f6b21a;--l:9px;--t:2px;
+ background:
+  linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t),linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t),linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l);
+ background-repeat:no-repeat;filter:drop-shadow(0 0 3px rgba(246,178,26,.8));animation:pulse 1.6s ease-in-out infinite}
+@keyframes holo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes pulse{50%{opacity:.6}}
+.node:active{transform:scale(.94)}
+#sect{position:absolute;left:34px;top:44px;z-index:4;pointer-events:none}
+#sect small{font-size:10px;letter-spacing:.18em;color:#9aa6b2}#sect small b{color:#f6b21a}
+#sect h1{font-size:22px;font-weight:600;letter-spacing:.03em;text-shadow:0 2px 0 #000;line-height:1.1}
+#sect p{font-size:12px;color:#f6b21a;letter-spacing:.14em;margin-top:2px}
+#hud{position:absolute;left:0;right:0;top:0;height:40px;z-index:6;display:flex;align-items:center;padding:0 12px;gap:10px;background:linear-gradient(#0a0e14,#0a0e14e6 70%,transparent)}
+.agp{background:#f6b21a;color:#111;font-weight:600;padding:2px 8px;border-radius:3px;border:2px solid #111;font-size:15px;letter-spacing:.04em}
+#hud .emp{flex:1;font-size:11px;letter-spacing:.12em;color:#b5bdc6;border-left:1px solid #3a424b;padding-left:10px}
+#hud .cmp{text-align:right;font-size:8px;letter-spacing:.2em;color:#9aa6b2;line-height:1.1}
+#hud .cmp b{display:block;font-size:16px;color:#f6b21a;letter-spacing:0}
+#hud .gear{width:30px;height:30px;border:1px solid #3a424b;background:#12181f;border-radius:3px;display:grid;place-items:center;color:#aab3bd;font-size:16px}
+/* fiche d'ordre dans le panneau du cadre (y 1290..1600 sur 1659 -> 535..667 sur 700) */
+#card{position:absolute;left:34px;right:34px;top:480px;height:122px;z-index:6;padding:8px 8px 0}
+#card{overflow:hidden}
+#card .scan{position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(180deg,transparent,rgba(39,224,214,.28) 55%,rgba(39,224,214,.7) 92%,transparent);opacity:0;pointer-events:none;mix-blend-mode:screen}
+#card.swap .scan{animation:scan .42s ease-out}
+@keyframes scan{0%{opacity:1;transform:translateY(-22px)}100%{opacity:0;transform:translateY(130px)}}
+#card.swap #t,#card.swap #s,#card.swap .meta,#card.swap .fin{animation:inn .34s ease-out both}
+#card.swap #s{animation-delay:.04s}#card.swap .meta{animation-delay:.08s}#card.swap .fin{animation-delay:.12s}
+@keyframes inn{0%{opacity:0;transform:translateX(10px);filter:blur(1.5px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+#card.swap #thumb{animation:thumb .38s steps(1) both}
+@keyframes thumb{0%{opacity:0}15%{opacity:1;filter:brightness(2.2) hue-rotate(120deg)}30%{opacity:.2}45%{opacity:1;filter:brightness(1.6)}60%{opacity:.6}100%{opacity:1;filter:none}}
+#card.swap #norma{animation:nm .3s ease-out both}
+@keyframes nm{0%{background:rgba(39,224,214,.35)}100%{background:rgba(39,224,214,.07)}}
+@media(prefers-reduced-motion:reduce){#card.swap *{animation:none!important}}
+#card .row{display:flex;gap:10px}
+#thumb{width:52px;height:52px;border:1px solid #3a424b;background:#0b1117;flex:none}
+#thumb img{width:100%;height:100%;object-fit:contain}
+#card h2{font-size:13px;font-weight:600;letter-spacing:.03em}
+#card .sub{font-size:10.5px;color:#f6b21a;line-height:1.2;margin:1px 0 3px;min-height:12px}
+.meta{display:flex;align-items:center;gap:8px;border-top:1px solid #2c343c;padding-top:4px;font-size:9.5px;letter-spacing:.1em;color:#9aa6b2}
+.meta b{color:#e8edf2;font-weight:600}
+.pips{display:inline-flex;gap:2px;vertical-align:-1px}.pips i{width:8px;height:8px;border:1px solid #27e0d6}.pips i.on{background:#27e0d6}
+.fin{display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.1em;color:#9aa6b2;margin-top:3px}
+.fin .bar{flex:1;height:6px;border:1px solid #2c343c;background:#0b1117}.fin .bar i{display:block;height:100%;background:#27e0d6}
+#norma{margin-top:3px;border-left:2px solid #27e0d6;background:rgba(39,224,214,.07);padding:1px 6px;font-size:10px;line-height:1.2;min-height:24px}
+#norma span{display:block;color:#27e0d6;font-size:8px;letter-spacing:.2em}
+#go{position:absolute;left:30px;right:30px;top:604px;height:30px;z-index:7;border:0;background:linear-gradient(#ffc83a,#f0a50a);color:#15110a;font:600 15px CP;letter-spacing:.1em;border-radius:3px;box-shadow:0 2px 0 #7a5200,inset 0 0 0 1px #fff6;cursor:pointer;transform:skewX(-6deg)}
+#go:active{transform:skewX(-6deg) translateY(2px);box-shadow:0 0 0 #7a5200}
+#go:disabled{background:#4a4f55;color:#8a9096;box-shadow:none;cursor:not-allowed}
+#tabs{position:absolute;left:12px;right:12px;bottom:8px;height:42px;z-index:7;display:flex;gap:8px}
+#tabs div{flex:1;display:grid;place-items:center;background:#0d1319;border:1px solid #2c343c;font-size:11px;letter-spacing:.1em;color:#8b95a0;cursor:pointer}
+#tabs div.on{border-top:3px solid #f6b21a;background:#171c12;color:#f6b21a}
+
+/* planète unique qui voyage (comme this.planet dans HomeScene) */
+#pbox{position:absolute;left:0;top:0;width:190px;height:190px;transform-origin:0 0;z-index:1;pointer-events:none;will-change:transform}
+#pglow{position:absolute;left:-35px;top:-35px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(70,150,255,.35) 40%,rgba(40,100,255,0) 70%)}
+#pimg{position:absolute;inset:0;width:190px;height:190px;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px) scale(1.012)}}
+#orbitL{position:absolute;inset:0;z-index:2}
+#orbit{position:absolute;inset:0;overflow:visible}
+#orbit path{fill:none;stroke:#27e0d6;stroke-width:1.6;stroke-dasharray:5 5;opacity:.85;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+/* carte stellaire : route sinueuse qui défile, mondes avec anneau de progression */
+#galaxy{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;touch-action:none;
+ -webkit-mask-image:linear-gradient(transparent 100px,#000 140px,#000 332px,transparent 366px);mask-image:linear-gradient(transparent 100px,#000 140px,#000 332px,transparent 366px)}
+#gcont{position:absolute;left:0;top:0;width:400px;height:700px;will-change:transform}
+#road{position:absolute;inset:0;overflow:visible}
+.gw{position:absolute;width:0;height:0}
+.gw .gglow{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%}
+.gw img{position:absolute;left:-38px;top:-38px;width:76px;height:76px}
+.gw svg{position:absolute;left:-52px;top:-52px;width:104px;height:104px}
+.gw .gn{position:absolute;left:-90px;width:180px;top:56px;text-align:center;font-size:9px;letter-spacing:.14em;color:#cfd6ff;text-shadow:0 1px 2px #000}
+.gw .gs{position:absolute;left:-90px;width:180px;top:68px;text-align:center;font-size:10px;letter-spacing:.12em;color:#ffc21a;text-shadow:0 1px 2px #000}
+.gw.lock img{filter:brightness(.35) saturate(.4)}.gw.lock .gn{color:#5a6290}.gw.lock .gs{color:#7a5a4a}
+.gw.sel:not(.lock) img{filter:drop-shadow(0 0 4px rgba(246,178,26,.7))}
+#van{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;filter:drop-shadow(0 2px 2px #000)}
+#zoom{transition:opacity .25s}
+#fit.g #zoom{opacity:0;pointer-events:none}
+#sect h1.sm{font-size:17px}
+</style></head><body>
+<div id="fit"><div id="stage">
+<canvas id="sky" width="400" height="700"></canvas>
+<div id="pbox"><div id="pglow"></div><img id="pimg" src="terre.webp" alt=""></div>
+<div id="orbitL"><svg id="orbit" width="400" height="700" viewBox="0 0 400 700"><path id="orb"/></svg></div>
+<div id="galaxy"><div id="gcont"><svg id="road" width="400" height="700" viewBox="0 0 400 700"></svg></div></div>
+<img id="cadre" src="cadre.webp" alt="">
+<div id="sect"><small id="sk">// SECTEUR <b>01</b></small><h1 id="sh">ORBITE TERRESTRE</h1><p id="cnt">ORDRES EXECUTES 0/6</p></div>
+<button id="zoom" aria-label="Répartition des secteurs"><svg viewBox="0 0 24 24" width="20" height="20"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></g><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg><span>SECTEURS</span></button>
+<div id="hud"><span class="agp">AGP</span><span class="emp">EMPLOYE N° 0042</span><span class="cmp">COMPOSANTS<b>0</b></span><span class="gear">&#9881;</span></div>
+<div id="card"><i class="scan"></i><div class="row"><div id="thumb"><img id="th" alt=""></div><div style="flex:1;min-width:0"><h2 id="t"></h2><div class="sub" id="s"></div>
+<div class="meta" id="meta2"><span>ORDRES <b id="g1"></b></span><span>|</span><span>BOSS <b id="g2"></b></span></div>
+<div class="meta" id="meta1"><span>RISQUE <span class="pips" id="pips"></span> <b id="rk"></b></span><span>|</span><span>PRIME <b id="pr"></b></span></div></div></div>
+<div class="fin">FINITION <b id="fp" style="color:#27e0d6">0 %</b><div class="bar"><i id="fb" style="width:0"></i></div></div>
+<div id="norma"><span>N.O.R.M.A.</span><em id="nm" style="font-style:normal"></em></div></div>
+<button id="go">PRENDRE LE SERVICE</button>
+<div id="tabs"><div>ATELIER</div><div class="on" id="tabMap">MISSIONS</div><div>R&amp;D</div></div>
+</div></div>
+<script src="../../vendor/gsap.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// --- mise à l'échelle d'un bloc 400x700 (comme fitUi du jeu)
+const fit=$('fit');let SC=1;
+function resize(){SC=Math.min(innerWidth/400,innerHeight/700);fit.style.transform=`translate(${-200*SC}px,${-350*SC}px) scale(${SC})`}
+addEventListener('resize',resize);resize();
+// --- ciel : 3 couches de profondeur ; S.sk = zoom de la caméra (les étoiles convergent / s'écartent depuis le centre), S.flash = lueur
+const cx=$('sky').getContext('2d');let prevSk=1;
+const st=Array.from({length:150},()=>{const d=Math.random();return{x:Math.random()*400,y:Math.random()*520,d:d<.5?.5:d<.85?1:1.6,r:d>.85?1.6:.8,p:Math.random()*6,v:.6+Math.random()*1.6}});
+function sky(t){cx.clearRect(0,0,400,700);
+ let g=cx.createRadialGradient(130,200,10,130,200,260);g.addColorStop(0,'#1b2f6b');g.addColorStop(.5,'#0c1638');g.addColorStop(1,'#04060c');cx.fillStyle=g;cx.fillRect(0,0,400,700);
+ g=cx.createRadialGradient(330,330,5,330,330,150);g.addColorStop(0,'rgba(60,40,130,.45)');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,400,700);
+ const cxx=200,cyy=215,k=S.sk,pk=prevSk;prevSk=k;
+ for(const s of st){const f=1+(k-1)*s.d,pf=1+(pk-1)*s.d,x=cxx+(s.x-cxx)*f,y=cyy+(s.y-cyy)*f,px=cxx+(s.x-cxx)*pf,py=cyy+(s.y-cyy)*pf;
+  const al=Math.min(1,.3+.7*Math.abs(Math.sin(t/1000*s.v+s.p)));cx.globalAlpha=al;cx.fillStyle=s.r>1?'#cfe3ff':'#8fb0e8';
+  if(Math.hypot(x-px,y-py)>1.2){cx.strokeStyle=cx.fillStyle;cx.lineWidth=s.r;cx.globalAlpha=Math.min(1,al+.3);cx.beginPath();cx.moveTo(px,py);cx.lineTo(x,y);cx.stroke()}
+  else cx.fillRect(x|0,y|0,s.r,s.r)}
+ cx.globalAlpha=1;
+ if(S.flash>.01){const gg=cx.createRadialGradient(S.px,S.py,10,S.px,S.py,170);gg.addColorStop(0,`rgba(140,220,255,${.45*S.flash})`);gg.addColorStop(1,'rgba(40,100,255,0)');cx.fillStyle=gg;cx.fillRect(0,0,400,700)}}
+// --- petit moteur de tweens (remplace this.tweens de Phaser)
+const E={lin:t=>t,cubIn:t=>t*t*t,cubIO:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sinIn:t=>1-Math.cos(t*Math.PI/2),cubOut:t=>1-Math.pow(1-t,3)};
+const tw=[];
+function tween(o,to,dur,ease,done,delay){const from={};for(const k in to)from[k]=o[k];tw.push({o,from,to,dur,ease:E[ease||'lin'],t0:performance.now()+(delay||0),done})}
+function stepTweens(now){for(let i=tw.length-1;i>=0;i--){const w=tw[i];if(now<w.t0)continue;const u=Math.min(1,(now-w.t0)/w.dur),e=w.ease(u);
+  for(const k in w.to)w.o[k]=w.from[k]+(w.to[k]-w.from[k])*e;if(u>=1){tw.splice(i,1);w.done&&w.done()}}}
+function later(ms,f){setTimeout(f,ms)}
+// --- données : 6 ordres du monde 1 (mêmes noms que monde-1.js) et 3 secteurs (noms de worlds/monde-*.js)
+const O=[
+ {id:'tuto',n:'01',t:'ORDRE 01 — FORMATION',s:'Satellites, débris et incident majeur.',r:1,p:'+5',m:'Merci de ne rien casser.'},
+ {id:'l1',n:'02',t:'ORDRE 02 — DECOLLAGE',s:'Survivre 60 s puis La Météo.',r:1,p:'+20',m:'Aucun danger. Aucune prime.'},
+ {id:'l2',n:'03',t:'ORDRE 03 — CEINTURE DE DEBRIS',s:"Survivre 75 s puis l'Araignée.",r:1,p:'+25',m:'Les débris ne sont pas assurés.'},
+ {id:'l3',n:'04',t:'ORDRE 04 — PLUIE DE CRISTAUX',s:'Récolter 25 cristaux.',r:2,p:'+30',m:"Les cristaux restent la propriété de l'AGP."},
+ {id:'l4',n:'05',t:'ORDRE 05 — PATROUILLE',s:'Éliminer 40 ennemis.',r:2,p:'+35',m:'Ne restez pas dans le faisceau.'},
+ {id:'l5',n:'06',t:'ORDRE 06 — LE PDG',s:'Incident majeur : la direction.',r:3,p:'+60',m:"La direction vous remercie d'avance."}];
+const W=[{n:'01',name:'ORBITE TERRESTRE',sub:'Le départ',img:'terre.webp',glow:'#4fa8ff',boss:'LE PDG',m:"Secteur d'origine. Vos références sont à jour."},
+ {n:'02',name:'LA CASSE LUNAIRE',sub:'Recyclage obligatoire',img:'planet_w2.webp',glow:'#d9824f',boss:'LA FAUCHEUSE',m:'Un site de recyclage. Le recyclage est obligatoire.'},
+ {n:'03',name:'MARS, PLANETE POUBELLE',sub:'Gestion des déchets dangereux',img:'planet_w3.webp',glow:'#a560d8',boss:'LA RUCHE',m:'Gestion des déchets dangereux. Ne rien toucher à mains nues.'}];
+// --- état (noms repris du jeu : mapMode, homeWorld, galY, galA, orbitA, planetPos)
+const S={sk:1,flash:0,galA:0,orbitA:1,px:200,py:205,ps:1};
+let mapMode='world',view='world',homeWorld=0,homeCurrent=0,galY=0,galVel=0,galDrag=null,galMin=0,galMax=0,done=0,sel=0,init=false,go=false,gTap=0;
+const wUnlocked=i=>i===0||(i===1&&done>=6);
+// --- vue "un secteur" : les 6 ordres en orbite autour de la planète
+const P=[[60,298],[130,342],[250,332],[330,282],[346,206],[290,126]];
+$('orb').setAttribute('d','M60 298 Q90 340 130 342 T250 332 T330 282 T346 206 T290 126');
+const nodes=O.map((o,i)=>{const d=document.createElement('div');d.className='node';d.style.left=P[i][0]+'px';d.style.top=P[i][1]+'px';
+ d.innerHTML=`<img class="ic" src="${o.id}.webp" alt=""><span class="tag">${o.n}</span>`;d.onclick=()=>{if(mapMode==='world'&&homeWorld===0){sel=i;render()}};$('orbitL').appendChild(d);return d});
+// --- carte stellaire : même géométrie que galaxy.js (route en zigzag, courbes de Bézier, points pixelisés)
+const GAL_STEP=125,GAL_BASE=300,GR=47;
+const gpos=i=>({x:i%2===0?130:270,y:GAL_BASE-i*GAL_STEP});
+const gcurve=(i,t)=>{const a=gpos(i),b=gpos(i+1),cx_=(a.x+b.x)/2+(i%2?-50:50),cy_=(a.y+b.y)/2,u=1-t;return{x:u*u*a.x+2*u*t*cx_+t*t*b.x,y:u*u*a.y+2*u*t*cy_+t*t*b.y}};
+const gws=W.map((w,i)=>{const p=gpos(i),d=document.createElement('div');d.className='gw';d.style.left=p.x+'px';d.style.top=p.y+'px';
+ d.innerHTML=`<div class="gglow"></div><img src="${w.img}" alt=""><svg viewBox="-52 -52 104 104"></svg><div class="gn"></div><div class="gs"></div>`;$('gcont').appendChild(d);return d});
+const vanEl=document.createElement('img');vanEl.id='van';vanEl.src='l1.webp';$('gcont').appendChild(vanEl);
+function refreshGalaxy(){
+ gws.forEach((d,i)=>{const w=W[i],open=wUnlocked(i);d.classList.toggle('lock',!open);d.querySelector('.gglow').style.background=`radial-gradient(circle,${open?w.glow+'88':'#30345a55'} 30%,transparent 70%)`;
+  d.querySelector('.gn').textContent=open?w.name.split(',')[0]:'? ? ?';d.querySelector('.gs').textContent=open?('SECTEUR '+w.n+' · '+(i===0?done:0)+'/6'):'ACCES REFUSE';
+  // anneau : un segment par ordre (vert = fait, rouge = boss), plus pâle si le secteur est fermé
+  let g='';const n=6,seg=Math.PI*2/n,gap=.12;for(let k=0;k<n;k++){const a0=-Math.PI/2+k*seg+gap/2,a1=-Math.PI/2+(k+1)*seg-gap/2,dn=i===0&&k<done;
+   const col=dn?'#7bff9a':(k===5?'#ff4f6d':'#4ff2ff'),al=open?(dn?.95:.35):.12;
+   g+=`<path d="M${GR*Math.cos(a0)} ${GR*Math.sin(a0)} A${GR} ${GR} 0 0 1 ${GR*Math.cos(a1)} ${GR*Math.sin(a1)}" fill="none" stroke="${col}" stroke-opacity="${al}" stroke-width="3"/>`}
+  d.querySelector('svg').innerHTML=g});
+ let r='';for(let i=0;i<W.length-1;i++){const lit=wUnlocked(i+1);for(let t=.1;t<.93;t+=.045){const q=gcurve(i,t);r+=`<rect x="${Math.round(q.x)-1}" y="${Math.round(q.y)-1}" width="3" height="3" fill="${lit?'#7fe8ff':'#4d4a96'}" fill-opacity="${lit?.85:.75}"/>`}}
+ $('road').innerHTML=r;
+ // bornes du défilement : tout monde doit pouvoir venir dans la fenêtre (y 150 .. 315)
+ const topY=GAL_BASE-(W.length-1)*GAL_STEP;galMin=315-GAL_BASE;galMax=150-topY;if(galMin>galMax)galMin=galMax=(galMin+galMax)/2;
+ galY=Math.max(galMin,Math.min(galMax,galY))}
+// --- textes de la fiche + transition de fiche (balayage, glissement, vignette, N.O.R.M.A. qui s'écrit)
+let swapTimer,typeTimer;
+function swap(){const c=$('card');c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap');clearTimeout(swapTimer);swapTimer=setTimeout(()=>c.classList.remove('swap'),500);
+ const el=$('nm'),full=el.textContent;clearInterval(typeTimer);let i=0;el.textContent='';typeTimer=setInterval(()=>{i+=2;el.textContent=full.slice(0,i);if(i>=full.length)clearInterval(typeTimer)},16)}
+function setTitle(delay){const a=$('sect');a.classList.add('out');later(delay||260,()=>{
+ if(view==='world'){const w=W[homeWorld];$('sk').innerHTML='// SECTEUR <b>'+w.n+'</b>';$('sh').textContent=wUnlocked(homeWorld)?w.name:'? ? ?';$('sh').className=w.name.length>20?'sm':'';
+  $('cnt').textContent=wUnlocked(homeWorld)?'ORDRES EXECUTES '+(homeWorld===0?done:0)+'/6':'ACCES REFUSE'}
+ else{$('sk').innerHTML='// AGP-OS · <b>NAVIGATION</b>';$('sh').textContent='REPARTITION DES SECTEURS';$('sh').className='sm';$('cnt').textContent='Glisse pour parcourir · touche un secteur'}
+ a.classList.remove('out')})}
+function render(){const inGal=view!=='world';const orders=!inGal&&homeWorld===0;
+ $('card').classList.toggle('gmode',!orders);$('meta1').style.display=orders?'':'none';$('meta2').style.display=orders?'none':'flex';
+ if(orders){nodes.forEach((n,i)=>{n.classList.toggle('lock',i>done);n.classList.toggle('sel',i===sel)});
+  const o=O[sel];$('t').textContent=o.t;$('s').textContent=o.s;$('th').src=o.id+'.webp';
+  $('pips').innerHTML=[1,2,3].map(k=>`<i class="${k<=o.r?'on':''}"></i>`).join('');$('rk').textContent=['','FAIBLE','MOYEN','ELEVE'][o.r];
+  $('pr').textContent=o.p;const f=sel<done?100:0;$('fp').textContent=f+' %';$('fb').style.width=f+'%';
+  $('nm').textContent=sel>done?"Ordre verrouillé. Exécutez d'abord l'ordre "+O[done].n+". La procédure est la procédure.":(go?'Prise de service enregistrée. Décollage en cours.':o.m);
+  $('go').disabled=sel>done;$('go').textContent=sel>done?'ORDRE VERROUILLE':(sel<done?"REJOUER L'ORDRE":'PRENDRE LE SERVICE')}
+ else{const i=inGal?gTap:homeWorld,w=W[i],ok=wUnlocked(i);$('t').textContent='SECTEUR '+w.n+' — '+w.name.split(',')[0];$('s').textContent=w.sub;$('th').src=w.img;
+  $('g1').textContent=(i===0?done:0)+'/6';$('g2').textContent=w.boss;const f=i===0?Math.round(done/6*100):0;$('fp').textContent=f+' %';$('fb').style.width=f+'%';
+  $('nm').textContent=ok?(inGal?w.m:'Dossier du secteur en préparation dans ce prototype.'):"Habilitation insuffisante. Clôturez l'incident du secteur "+W[i-1].n+".";
+  $('go').disabled=inGal?false:true;$('go').textContent=inGal?'RETOUR AU SECTEUR':'SECTEUR EN PREPARATION'}
+ gws.forEach((d,i)=>d.classList.toggle('sel',inGal&&i===gTap))}
+// --- transitions GSAP : la caméra recule (dézoom) ou plonge (zoom) ; les ordres convergent vers la planète / en repartent
+const nodeFly=(i,el)=>({x:200-parseFloat(el.style.left),y:205-parseFloat(el.style.top)});
+const others=i=>gws.filter((_,k)=>k!==i);
+function enterGalaxy(){if(mapMode!=='world')return;mapMode='moving';fit.classList.add('g');refreshGalaxy();
+ const i=homeWorld,p=gpos(i),g0=gws[i];galY=Math.max(galMin,Math.min(galMax,230-p.y));galVel=0;gTap=i;view='gal';
+ g0.querySelector('img').style.visibility='hidden';g0.querySelector('.gglow').style.visibility='hidden';
+ setTitle(0);render();swap();
+ const tl=gsap.timeline({onComplete:()=>{g0.querySelector('img').style.visibility='';g0.querySelector('.gglow').style.visibility='';$('pbox').style.display='none';mapMode='galaxy'}});
+ gsap.set(S,{sk:1.32,flash:0});
+ tl.to(S,{sk:1,duration:1.15,ease:'expo.out'},0)
+   .to(S,{flash:1,duration:.22,ease:'power2.out'},0).to(S,{flash:0,duration:.8,ease:'power2.in'},.22)
+   .to(S,{px:p.x,py:p.y+galY,ps:76/190,duration:.8,ease:'power3.inOut'},0)
+   .to(nodes,{x:(k,el)=>nodeFly(k,el).x,y:(k,el)=>nodeFly(k,el).y,scale:.15,opacity:0,duration:.38,ease:'power2.in',stagger:.035},0)
+   .to(S,{orbitA:0,duration:.25,ease:'none'},.3)
+   .to(S,{galA:1,duration:.45,ease:'sine.in'},.3)
+   .fromTo(others(i),{scale:.3,opacity:0},{scale:1,opacity:1,duration:.6,ease:'back.out(1.7)',stagger:.1,clearProps:'transform,opacity'},.45)
+   .fromTo('#road rect',{opacity:0},{opacity:1,duration:.14,stagger:.012,clearProps:'opacity'},.5)
+   .set(nodes,{clearProps:'transform,opacity'},.5)}
+function enterWorldView(i){if(mapMode!=='galaxy')return;mapMode='moving';homeWorld=i;fit.classList.remove('g');
+ const p=gpos(i),w=W[i],g0=gws[i];$('pimg').src=w.img;$('pglow').style.background=`radial-gradient(circle,${w.glow}59 40%,transparent 70%)`;
+ S.px=p.x;S.py=p.y+galY;S.ps=76/190;$('pbox').style.display='';g0.querySelector('img').style.visibility='hidden';g0.querySelector('.gglow').style.visibility='hidden';
+ const tl=gsap.timeline({onComplete:()=>{mapMode='world'}});
+ gsap.set(S,{sk:.7,flash:0});
+ tl.to(S,{sk:1,duration:1.05,ease:'expo.out'},0)
+   .to(S,{flash:1,duration:.25,ease:'power2.out'},.05).to(S,{flash:0,duration:.8,ease:'power2.in'},.3)
+   .to(S,{px:200,py:205,ps:1,duration:.82,ease:'power3.inOut'},0)
+   .to(others(i),{scale:.3,opacity:0,duration:.32,ease:'power2.in',stagger:.05},0)
+   .to('#road rect',{opacity:0,duration:.18,stagger:.005},0)
+   .to(S,{galA:0,duration:.4,ease:'none'},.18)
+   .set(others(i).concat(Array.from(document.querySelectorAll('#road rect'))),{clearProps:'transform,opacity'},.6)
+   .call(()=>{g0.querySelector('img').style.visibility='';g0.querySelector('.gglow').style.visibility=''},null,.6)
+   .call(()=>{view='world';setTitle(0);render();swap();$('orbitL').style.visibility=i===0?'visible':'hidden'},null,.4)
+   .set(S,{orbitA:1},.42)
+   .fromTo(nodes,{x:(k,el)=>nodeFly(k,el).x,y:(k,el)=>nodeFly(k,el).y,scale:.15,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:.6,ease:'back.out(1.5)',stagger:.07,clearProps:'transform,opacity'},.45)}
+// --- toucher un secteur : ouvert = zoom, fermé = il tremble et la fiche (N.O.R.M.A.) explique, sans bulle
+function tapGalaxy(i){gTap=i;if(wUnlocked(i)){enterWorldView(i);return}
+ const e=gws[i],x0=gpos(i).x;shake(e,x0);render();swap()}
+function shake(e,x0){let n=0;const iv=setInterval(()=>{e.style.left=(x0+(n%2?5:-5))+'px';if(++n>7){clearInterval(iv);e.style.left=x0+'px'}},60)}
+// --- bouton principal
+$('go').onclick=()=>{
+ if(mapMode==='galaxy'){enterWorldView(homeWorld);return}
+ if(mapMode!=='world'||homeWorld!==0||sel>done)return;go=true;render();later(1100,()=>{go=false;if(sel===done&&done<6){done++;sel=Math.min(done,5)}render();setTitle(0)})};
+$('zoom').onclick=enterGalaxy;
+$('tabMap').onclick=()=>{if(mapMode==='world')enterGalaxy();else if(mapMode==='galaxy')enterWorldView(homeWorld)};
+// --- gestes : pincer, glisser vers le bas, molette (monde -> carte) ; défilement au doigt avec inertie (carte)
+const stage=$('stage'),pts=new Map();let pinch0=0,sx=0,sy=0,st0=0,dn=false;
+const lg=e=>{const r=stage.getBoundingClientRect(),k=r.width/400;return{x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k}};
+const pd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+stage.addEventListener('wheel',e=>{if(e.deltaY>20&&mapMode==='world')enterGalaxy()},{passive:true});
+stage.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){pinch0=pd();dn=false;return}
+ dn=true;sx=e.clientX;sy=e.clientY;st0=performance.now();
+ if(mapMode==='galaxy'){const q=lg(e);if(q.y>100&&q.y<366)galDrag={y0:q.y,g0:galY,t0:performance.now(),moved:0,last:q.y,lt:performance.now()};galVel=0}});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2&&pinch0&&Math.abs(pd()-pinch0)>60){pinch0=0;if(mapMode==='world')enterGalaxy()}
+ const d=galDrag;if(!d||e.buttons===0&&e.pointerType==='mouse')return;const q=lg(e),now=performance.now(),dy=q.y-d.y0;d.moved=Math.max(d.moved,Math.abs(dy));galY=d.g0+dy;
+ if(now>d.lt)galVel=galVel*.6+.4*((q.y-d.last)/((now-d.lt)/1000));d.last=q.y;d.lt=now});
+const up=e=>{pts.delete(e.pointerId);pinch0=0};stage.addEventListener('pointercancel',up);
+stage.addEventListener('pointerup',e=>{up(e);const d=galDrag;galDrag=null;
+ if(d){if(d.moved<10&&performance.now()-d.t0<400){galVel=0;const q=lg(e),hit=W.findIndex((w,i)=>{const p=gpos(i);return Math.hypot(q.x-p.x,q.y-(p.y+galY))<GR+8});if(hit>=0)tapGalaxy(hit)}
+  else if(performance.now()-d.lt>90)galVel=0;return}
+ if(!dn)return;dn=false;const dx=e.clientX-sx,dy=(e.clientY-sy);
+ if(dy/SC>90&&dy>Math.abs(dx)*1.5&&performance.now()-st0<700&&mapMode==='world'&&sy-stage.getBoundingClientRect().top<(480*SC))enterGalaxy()});
+// --- boucle : inertie + rebond (updateGalaxy), planète, galaxie, orbite
+let last=performance.now();
+(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;sky(t);
+ if(mapMode==='galaxy'||mapMode==='moving'){if(!galDrag){galY+=galVel*dt;galVel*=Math.exp(-3.2*dt);if(Math.abs(galVel)<4)galVel=0;
+  const lim=Math.max(galMin,Math.min(galMax,galY));if(lim!==galY){galY+=(lim-galY)*Math.min(1,dt*12);galVel*=.6}}}
+ $('pbox').style.transform=`translate(${S.px-95*S.ps}px,${S.py-95*S.ps}px) scale(${S.ps})`;
+ $('galaxy').style.opacity=S.galA;$('galaxy').style.pointerEvents=mapMode==='galaxy'?'auto':'none';$('gcont').style.transform=`translateY(${galY}px)`;
+ $('orbitL').style.opacity=S.orbitA;$('orbitL').style.pointerEvents=S.orbitA>.5&&mapMode==='world'?'auto':'none';
+ const c=gpos(homeCurrent);vanEl.style.left=(c.x+46)+'px';vanEl.style.top=(c.y-6)+'px';
+ requestAnimationFrame(loop)})(performance.now());
+refreshGalaxy();render();setTitle(0);init=true;
+</script></body></html>

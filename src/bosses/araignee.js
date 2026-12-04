@@ -4,7 +4,7 @@
 // et FAISCEAU ambre (ligne de visée annoncée, puis balayage). 4 états d'usure ; un bras arraché part en un seul morceau, une trappe sans bras ne s'ouvre plus.
 // La logique est celle de la page validée : elle tourne en « images » de 1/60 s et en unités de cette page (K = 1,5 px de page par px du sprite) ; `U` convertit les distances de la page en pixels du jeu.
 const AR = {
-  scale:0.62, K:1.5, OY:24, hp:1000, thresh:[70, 45, 20],
+  scale:0.62, K:1.5, OY:24, hp:3000, thresh:[70, 45, 20],
   core:[256, 225], nose:[256, 428],                                      // cœur (point faible : coups critiques) et museau (départ du faisceau), dans le sprite 512
   bw:56, bh:46,
   bays:[                                                                  // trappes sur les panneaux à voyants jaunes des bras (sprite 512) ; a = direction vers l'extérieur du bras, en degrés
@@ -313,6 +313,7 @@ mixin(GameScene, {
 
   /* ---------- mort ---------- */
   arDie(){
+    this.levelBossDown();
     const ar = this.ar; if (ar.mode === 'dying' || ar.dead) return;
     ar.mode = 'dying'; ar.dieT = 0; ar.atk && ar.atk.chg && ar.atk.chg.destroy(); ar.atk = null; ar.beam = null;
     this.enemyBullets.children.iterate(b=>{ if (b) b.destroy(); });

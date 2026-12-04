@@ -5,7 +5,7 @@
 // gelé par le vide (givre, puis glace, puis fissures) : il encaisse les tirs à la place du boss et se brise en éclats de glace. Tant qu'un vaisseau ou un agent est devant, il arrête tes tirs.
 // La logique est celle de la page validée : elle tourne en « images » de 1/60 s et en unités de cette page (échelle de la page = 0,56) ; `U` convertit les distances de la page en pixels du jeu.
 const PD = {
-  scale:0.56, pageS:0.56, hp:1200, thresh:[70, 45, 20], critR:34,
+  scale:0.56, pageS:0.56, hp:7000, thresh:[70, 45, 20], critR:34,
   gun:[[190, 225], [322, 225]], wing:[[90, 345], [425, 345]], logo:[256, 160], flame:[[200, 448], [314, 450]], tower:[[192, 88], [322, 88]], cockpit:[256, 112],
   mob:{ scale:0.24, hp:160, states:[0.7, 0.4, 0.15], flame:[[165, 440], [350, 440]] },                         // vaisseau « Le PDG » (échelle de la page)
   guard:{ scale:0.165, hp:220, crack:0.4 },                                                                      // agent de sécurité
@@ -333,6 +333,7 @@ mixin(GameScene, {
 
   /* ---------- mort ---------- */
   pdDie(){
+    this.levelBossDown();
     const pd = this.pd; if (pd.mode === 'dying' || pd.dead) return;
     pd.mode = 'dying'; pd.dieT = 0; pd.atk = 'idle'; pd.tq = []; this.enemyBullets.children.iterate(b=>{ if (b) b.destroy(); });
     pd.ships.slice().forEach(e=> this.pdKillShipObj(e)); pd.guards.slice().forEach(e=> this.pdKillGuardObj(e));

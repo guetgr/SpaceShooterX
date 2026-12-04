@@ -56,7 +56,7 @@
   "boss": "dread",
   "finalBoss": null,
   "bossName": null,
-  "hpMul": 1,
+  "hpMul": 0.58,
   "dmgMul": 1,
   "timelineOnly": 0,
   "zoom": {
@@ -66,6 +66,6 @@
   },
   "ambient": {
     "golden": true,
-    "smallEvents": true
+    "smallEvents": false
   }
 }

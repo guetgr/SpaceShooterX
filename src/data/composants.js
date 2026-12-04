@@ -4,11 +4,11 @@
 // Design : docs/superpowers/specs/2026-10-27-progression-design.md §3.2. Les quantités lâchées sont provisoires (réglées avec tools/sim_balance.py).
 
 const COMP = {
-  smallValue:1, bigValue:5,          // valeur d'un petit / d'un gros composant
+  smallValue:1,                      // valeur d'un composant (il n'y a plus de gros composants : on en gagnait trop)
   dropChance:0.15,                   // petit ennemi : chance de lâcher 1 petit composant
   heavyTypes:['tank','elite','mothership','bomber','bras','pilleur','eclaireur'],
   heavySmall:3,                      // ennemi lourd : petits composants lâchés
-  goldenBig:3, miniBossBig:4, bossBig:12, bonusBossBig:3,     // gros composants des pluies (Trésorin, boss de fin d'ordre, boss de secteur, boss bonus)
+  goldenBig:3, miniBossBig:4, bossBig:12, bonusBossBig:3,     // composants des pluies (Trésorin, boss de fin d'ordre, boss de secteur, boss bonus) : tous petits, 1 chacun
   primeMul:0.5,                      // la prime AGP ne vaut que la moitié des primes inscrites au niveau
   franchise:0.30,                    // part retenue sur le ramassé en cas d'accident du travail (ou d'abandon)
 };

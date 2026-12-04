@@ -92,18 +92,25 @@ mixin(HomeScene, {
         g.ring.beginPath(); g.ring.arc(0, 0, GAL_R, a0, a1, false); g.ring.strokePath();
       });
     });
-    // route : points pixelisés entre les mondes ; allumée jusqu'aux mondes ouverts
-    const pg = this.galPath; pg.clear();
-    for (let i = 0; i < n - 1; i++){
-      const lit = isWorldUnlocked(WORLDS[i + 1].id, p) && this.galForceLock !== i + 1;
-      pg.fillStyle(lit ? 0x7fe8ff : 0x4d4a96, lit ? 0.85 : 0.75);
-      for (let t = 0.1; t < 0.93; t += 0.045){ const q = this.galaxyCurve(i, t); pg.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 1, 3, 3); }
-    }
+    this.drawGalRoute();
     // bornes du défilement
     const topY = GAL_BASE_Y - (n - 1)*GAL_STEP;
     this.galMin = Math.min(130 - topY, 0); this.galMax = Math.max(610 - GAL_BASE_Y, 0);
     if (this.galMin > this.galMax) this.galMin = this.galMax;
     this.galY = Phaser.Math.Clamp(this.galY, this.galMin, this.galMax);
+  },
+
+  // route : points pixelisés entre les mondes ; allumée jusqu'aux mondes ouverts. Pendant l'animation d'un nouveau secteur (`galLight`), les points du tronçon s'allument UN À UN derrière la camionnette, avec un éclat sur les derniers
+  drawGalRoute(){
+    const p = getWorldProgress(), n = WORLDS.length, pg = this.galPath, gl = this.galLight; pg.clear();
+    for (let i = 0; i < n - 1; i++){
+      const lit = isWorldUnlocked(WORLDS[i + 1].id, p) && this.galForceLock !== i + 1, anim = gl && gl.seg === i;
+      for (let t = 0.1; t < 0.93; t += 0.045){
+        const on = anim ? t <= gl.t : lit, q = this.galaxyCurve(i, t);
+        pg.fillStyle(on ? 0x7fe8ff : 0x4d4a96, on ? 0.9 : 0.75); pg.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 1, 3, 3);
+        if (anim && on && gl.t - t < 0.1){ pg.fillStyle(0xffffff, 0.55*(1 - (gl.t - t)/0.1)); pg.fillRect(Math.round(q.x) - 2, Math.round(q.y) - 2, 5, 5); }
+      }
+    }
   },
 
   updateGalaxy(time, delta){
@@ -253,11 +260,11 @@ mixin(HomeScene, {
     this.homeCurrent = i - 1;
     this.time.delayedCall(900, ()=>{
       this.warpPulse(500);
-      const m = { t:0 };
-      this.tweens.add({ targets:m, t:1, duration:1300, ease:'Sine.easeInOut',
-        onUpdate:()=>{ const q = this.galaxyCurve(i - 1, m.t); this.vanBase.x = q.x + 40*(1 - m.t); this.vanBase.y = q.y + this.galY - 4; },
+      const m = { t:0 }; this.galLight = { seg:i - 1, t:0 };
+      this.tweens.add({ targets:m, t:1, duration:1700, ease:'Sine.easeInOut',
+        onUpdate:()=>{ const q = this.galaxyCurve(i - 1, m.t); this.vanBase.x = q.x + 40*(1 - m.t); this.vanBase.y = q.y + this.galY - 4; this.galLight.t = m.t; this.drawGalRoute(); },
         onComplete:()=>{
-          this.galForceLock = -1; this.homeCurrent = i; this.refreshGalaxy();
+          this.galLight = null; this.galForceLock = -1; this.homeCurrent = i; this.refreshGalaxy();
           const ring = this.add.image(b.x, b.y, 'shockRing').setBlendMode(Phaser.BlendModes.ADD).setTint(w.theme.glow || 0xffffff).setScale(0.2);
           this.galaxy.add(ring);
           this.tweens.add({ targets:ring, scale:3.2, alpha:{ from:1, to:0 }, duration:900, ease:'Cubic.easeOut', onComplete:()=> ring.destroy() });

@@ -60,7 +60,7 @@
   },
   "ambient": {
     "golden": true,
-    "smallEvents": true
+    "smallEvents": false
   },
   "bossAt": 80
 }

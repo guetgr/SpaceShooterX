@@ -159,6 +159,7 @@ mixin(GameScene, {
     if (o.tint) b.setTint(o.tint);
     if (!o.noRot) b.rotation = ang + Math.PI/2;
     b.damage = Math.round((o.damage || 7) * (this.bossDmgMul || 1));
+    this.bossShotSkin(b, x, y, ang, o);      // tir animé à la couleur du boss et de sa phase (data/boss-shots.js)
     this.physics.velocityFromRotation(ang, this.eSpd(speed), b.body.velocity);
     if (o.homing){ b.homing = o.homing; b.speed = this.eSpd(speed); b.life = o.life || 5000; }
     return b;
@@ -174,7 +175,8 @@ mixin(GameScene, {
       const cur = Math.atan2(b.body.velocity.y, b.body.velocity.x);
       const diff = Phaser.Math.Angle.Wrap(want - cur);
       const maxTurn = b.homing * (delta/1000);
-      this.physics.velocityFromRotation(cur + Phaser.Math.Clamp(diff, -maxTurn, maxTurn), b.speed, b.body.velocity);
+      const na = cur + Phaser.Math.Clamp(diff, -maxTurn, maxTurn); this.physics.velocityFromRotation(na, b.speed, b.body.velocity);
+      if (b._skin) b.rotation = na - Math.PI/2;      // le tir animé garde la tête vers l'avant en tournant
     });
   },
 
@@ -234,7 +236,7 @@ mixin(GameScene, {
     boss.dense = (this.alertLevel >= 6 ? Math.min(2.0, 1.4 + 0.06*(this.alertLevel-6)) : 1) + (boss.rage ? 0.4 : 0);   // niveau 6+ et seconde forme: attaques spéciales plus denses
 
     // renforts une fois par combat à mi-vie — différés pour ne jamais ajouter au groupe pendant qu'il est parcouru
-    if (!boss.summonedAtHalf && boss.bossId !== 'ruche' && boss.bossId !== 'hydre' && boss.hp <= boss.maxHp*0.5){
+    if (!boss.summonedAtHalf && boss.bossId !== 'ruche' && boss.bossId !== 'hydre' && boss.hp <= boss.maxHp*0.5 && !(this.lvDef && this.lvDef.type === 'boss')){      // pas de renforts dans l'ordre du boss final : le boss est seul
       boss.summonedAtHalf = true;
       sfx.evElite();
       this.time.delayedCall(50, ()=>{
@@ -275,6 +277,7 @@ mixin(GameScene, {
     if (this.bosses.length > 0) this.currentBoss = this.bosses[0];                          // il ne reste qu'un boss bonus: le combat continue, mais la suite est déjà programmée
     else { this.bossActive = false; this.currentBoss = null; }
     if (this.lvDef){                                                                        // boss du monde vaincu : le niveau est gagné
+      this.levelBossDown();
       this.cameras.main.flash(300, 255, 206, 74, false); this.startSlowmo(650, 0.35); this.galaxyBlast(bx, by);
       this.levelWin();
       return;

@@ -58,7 +58,7 @@
     }
     const big = l.finalBoss === 'pdg' ? COMP.bossBig : l.finalBoss ? COMP.miniBossBig : l.boss ? COMP.bossBig : 0;
     const prime = composantsPrime(l.reward || { clear:0, first:0 }, true);
-    return { min:Math.round(min + big*COMP.bigValue + prime), max:Math.round(max + big*COMP.bigValue + prime) };
+    return { min:Math.round(min + big*COMP.smallValue + prime), max:Math.round(max + big*COMP.smallValue + prime) };
   }
   // budget avant l'ordre `idx` : somme des ordres précédents — moyenne des parties test réelles (abandons exclus) sinon milieu de la fourchette calculée
   function budgetBefore(levels, idx, runs){
