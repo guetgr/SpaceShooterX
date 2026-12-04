@@ -190,7 +190,7 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 
 **`boss-arrival.js`** — Arrivée du boss d'un ordre. Le but de tout ordre est de VAINCRE SON BOSS (plus d'objectif de temps, d'éliminations ou de cristaux). Le boss arrive APRÈS les autres mobs de la timeline : dernière vague + marge, fin du dernier événe
 
-- Définit : `BOSS_MARGIN`, `BOSS_RUSH`, `BOSS_EVENT_DURATION`, `FINAL_BOSS_NAMES`, `levelBossAt`
+- Définit : `WARMUP_GROUP_MS`, `WARMUP_GROUP`, `BOSS_MARGIN`, `BOSS_RUSH`, `BOSS_EVENT_DURATION`, `FINAL_BOSS_NAMES`, `levelBossAt`
 
 **`achievements.js`** — Succès : paliers, poids, progression et bonus.
 
@@ -568,7 +568,7 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 
 **`level.js`** — Méthodes de GameScene — niveaux des mondes : objectif, événements du niveau, victoire. `this.lvDef` = définition du niveau en cours (data/worlds), null pour l'ancienne partie infinie (bouton DEMARRER, bac à sable).
 
-- Méthodes ajoutées à `GameScene` (mixin) : `levelInit`, `levelBossDown`, `levelUpdate`, `levelSpawnWave`, `levelZoom`, `levelProgress`, `levelComp`, `levelWin`
+- Méthodes ajoutées à `GameScene` (mixin) : `levelInit`, `levelBossDown`, `levelUpdate`, `lvWarmup`, `levelSpawnWave`, `levelZoom`, `levelProgress`, `levelComp`, `levelWin`
 
 **`tuto.js`** — Méthodes de GameScene — TUTO (`w1-tuto`, avant le niveau 1 / bouton DEV) : 3 étapes pédagogiques (bouger, tirer, boss), satellites + débris, boss satellite. Une seule boîte de consigne : N.O.R.M.A. (ui/norma.js). La FINITION (%) d
 
@@ -625,7 +625,7 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 
 **`spawning.js`** — Méthodes de GameScene — apparition des ennemis et des vagues.
 
-- Méthodes ajoutées à `GameScene` (mixin) : `spawnEnemy`, `spawnOneEnemy`
+- Méthodes ajoutées à `GameScene` (mixin) : `updateWarmupSpawns`, `spawnEnemy`, `spawnOneEnemy`
 
 **`ai.js`** — Méthodes de GameScene — comportement des ennemis : déplacement, tirs, esquive, mines, bombes, soigneur.
 

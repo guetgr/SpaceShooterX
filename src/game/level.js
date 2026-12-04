@@ -55,6 +55,12 @@ mixin(GameScene, {
     }
   },
 
+  // échauffement d'un ordre « boss » (data/boss-arrival.js) : sa date d'arrivée est fixée à la main et le boss n'est pas encore là
+  lvWarmup(){
+    const d = this.lvDef;
+    return !!(d && d.type === 'boss' && typeof d.bossAt === 'number' && !this.lvBossOut && !this.lvEnding && !this.sandbox && !this.tuto);
+  },
+
   // Placement initial uniquement : les créatures reprennent ensuite leur IA habituelle.
   levelSpawnWave(wave){
     const alert=this.alertLevel, weapon=this.weaponTier;

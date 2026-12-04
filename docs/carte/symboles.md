@@ -622,6 +622,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `loadFiles` | méthode | `src/audio/sfx-engine.js` | `Sfx` |
 | `loopSet` | méthode | `src/audio/sfx-engine.js` | `Sfx` |
 | `LT_B64` | const | `src/data/image-assets.js` |  |
+| `lvWarmup` | méthode | `src/game/level.js` | `GameScene` |
 | `makeBossPart` | méthode | `src/bosses/parts.js` | `GameScene` |
 | `makeDefaultStats` | fonction | `src/data/player-stats.js` |  |
 | `makePlanetTexture` | fonction | `src/gfx/planets.js` |  |
@@ -1236,6 +1237,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `updateSpecials` | méthode | `src/events/types.js` | `GameScene` |
 | `updateSquads` | méthode | `src/enemies/squads-shields.js` | `GameScene` |
 | `updateStyleHud` | méthode | `src/ui/hud.js` | `GameScene` |
+| `updateWarmupSpawns` | méthode | `src/enemies/spawning.js` | `GameScene` |
 | `updateWebs` | méthode | `src/fx/effects.js` | `GameScene` |
 | `updateWorldBg` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `UPGRADE_POOL` | const | `src/data/upgrades.js` |  |
@@ -1258,6 +1260,8 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `W2_CRABE_B64` | const | `src/data/image-assets.js` |  |
 | `W2_INCINERATEUR_B64` | const | `src/data/image-assets.js` |  |
 | `W2_REPARATEUR_B64` | const | `src/data/image-assets.js` |  |
+| `WARMUP_GROUP` | const | `src/data/boss-arrival.js` |  |
+| `WARMUP_GROUP_MS` | const | `src/data/boss-arrival.js` |  |
 | `warpPulse` | méthode | `src/home/galaxy.js` | `HomeScene` |
 | `wasWorldSeen` | fonction | `src/data/world-progress.js` |  |
 | `waveDamage` | méthode | `src/enemies/ai.js` | `GameScene` |
@@ -1321,4 +1325,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1314 symboles.
+1318 symboles.

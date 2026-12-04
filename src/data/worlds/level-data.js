@@ -814,31 +814,6 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
         "type": "diver",
         "from": 0,
         "w": 16
-      },
-      {
-        "type": "turret",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "tank",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 0,
-        "w": 10
-      },
-      {
-        "type": "bomber",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "kamikaze",
-        "from": 0,
-        "w": 14
       }
     ],
     "bg": "broyeur",
@@ -856,7 +831,8 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "ambient": {
       "golden": true,
       "smallEvents": false
-    }
+    },
+    "bossAt": 40
   },
   "w3-l1": {
     "id": "w3-l1",

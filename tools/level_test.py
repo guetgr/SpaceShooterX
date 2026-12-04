@@ -228,8 +228,16 @@ with sync_playwright() as pw:
     print('secteur 2 : le Dreadnought est le boss du 6e ordre')
     check(p.evaluate("AGP_LORE.employee") == 'EMPLOYE N° 0042', 'employé n° 0042 (bible)')
     start('w2-l6')
+    # échauffement (validé par Bio le 04/12/2026) : petits mobs jusqu'à bossAt (40 s), puis le boss seul
+    p.evaluate("(()=>{ const sc = %s; sc.hitCooldown = 1e9; })()" % SC); p.wait_for_timeout(6000)
+    mobs = p.evaluate("(()=>{ const sc = %s; return sc.enemies.getChildren().filter(e=> e.active && e.enemyType !== 'boss').map(e=> e.enemyType); })()" % SC)
+    check(not p.evaluate("%s.bossActive" % SC) and p.evaluate("%s.lvWarmup()" % SC), 'Dreadnought : pas encore là pendant l\'échauffement')
+    check(len(mobs) > 0 and set(mobs) <= {'grunt', 'diver'}, 'échauffement : seulement des petits mobs sans tir ni bombe (%s)' % ', '.join(sorted(set(mobs))))      # pas de kamikaze : au niveau d'alerte 6 il sème des mini-bombes
+    p.evaluate("(()=>{ const sc = %s; sc.lvT = Math.max(sc.lvT, 39.9); })()" % SC)
     p.wait_for_function("window.__ssxScene.bossActive", polling=250, timeout=10000); p.wait_for_timeout(300)
     check('DREADNOUGHT' in p.evaluate("document.getElementById('bossLabel').textContent"), 'jauge du boss : DREADNOUGHT (%s)' % p.evaluate("document.getElementById('bossLabel').textContent"))
+    p.evaluate("(()=>{ const sc = %s; sc.enemies.getChildren().filter(e=> e.active && e.enemyType !== 'boss').forEach(e=> e.destroy()); })()" % SC); p.wait_for_timeout(5000)
+    check(p.evaluate("(()=>{ const sc = %s; return sc.enemies.getChildren().filter(e=> e.active && e.enemyType !== 'boss').length; })()" % SC) == 0 and not p.evaluate("%s.lvWarmup()" % SC), 'le boss arrivé, plus aucun mob : il est seul')
 
     print('partie infinie historique')
     p.evaluate("(()=>{ %s.scene.restart({ autoStart:true }); })()" % SC)

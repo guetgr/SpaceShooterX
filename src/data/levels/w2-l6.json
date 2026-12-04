@@ -25,31 +25,6 @@
       "type": "diver",
       "from": 0,
       "w": 16
-    },
-    {
-      "type": "turret",
-      "from": 0,
-      "w": 12
-    },
-    {
-      "type": "tank",
-      "from": 0,
-      "w": 12
-    },
-    {
-      "type": "mine",
-      "from": 0,
-      "w": 10
-    },
-    {
-      "type": "bomber",
-      "from": 0,
-      "w": 12
-    },
-    {
-      "type": "kamikaze",
-      "from": 0,
-      "w": 14
     }
   ],
   "bg": "broyeur",
@@ -67,5 +42,6 @@
   "ambient": {
     "golden": true,
     "smallEvents": false
-  }
+  },
+  "bossAt": 40
 }

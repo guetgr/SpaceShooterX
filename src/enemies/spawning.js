@@ -2,6 +2,14 @@
 // Méthodes de GameScene — apparition des ennemis et des vagues.
 mixin(GameScene, {
   /* ---------- SPAWNING ---------- */
+  // échauffement d'un ordre « boss » (data/boss-arrival.js) : un petit groupe de mobs de la liste du niveau à intervalle fixe, sans les renforts du mode sans fin
+  updateWarmupSpawns(delta){
+    this.spawnTimer -= delta;
+    if (this.spawnTimer > 0) return;
+    this.spawnTimer = WARMUP_GROUP_MS;
+    const n = WARMUP_GROUP[0] + Math.floor(Math.random()*(WARMUP_GROUP[1] - WARMUP_GROUP[0] + 1));
+    for (let i = 0; i < n; i++) this.spawnEnemy();
+  },
   spawnEnemy(){
     if (this.lvDef && this.lvDef.timelineOnly === 1) return;
     // niveau d'alerte élevé = les types d'ennemis plus vicieux arrivent plus tôt

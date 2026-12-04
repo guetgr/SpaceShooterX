@@ -221,8 +221,9 @@ mixin(GameScene, {
       }
     }
 
-    // spawn
-    if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2 && !(this.lvDef && this.lvDef.type === 'boss')){      // ordre « boss » (fin de monde) : aucun mob normal, que le boss
+    // spawn (ordre « boss » : seulement pendant son échauffement, data/boss-arrival.js)
+    if (this.lvWarmup()) this.updateWarmupSpawns(delta);
+    else if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2 && !(this.lvDef && this.lvDef.type === 'boss')){      // ordre « boss » (fin de monde) : aucun mob normal, que le boss
       this.spawnTimer -= delta;
       if (this.spawnTimer <= 0){
         this.spawnTimer = this.getSpawnInterval();

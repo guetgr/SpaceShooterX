@@ -4,7 +4,7 @@
 //
 // Monde : { id, order, name, sub, boss, theme:{ glow, rim, seed, freq, bands?, palette:[couleurs sombre→clair], photo?:texture de la planète (sinon générée en code), clouds?:texture de nuages qui défilent, orbiter?:texture d'un objet en orbite }, levels:[ niveau… ] }   (le DERNIER niveau est le boss du monde)
 // Niveau : { id, name, type, threat, reward, spawns?, events?, boss?, finalBoss?, bossAt?, zoom? }
-//   type    : 'tuto' (tutoriel scripté, game/tuto.js ; flag tuto:true, sans lvDef) · 'mission' (ordre ordinaire) · 'boss' (dernier ordre du secteur : le boss arrive dès le départ) · 'endless' (ancien mode infini, DEV)
+//   type    : 'tuto' (tutoriel scripté, game/tuto.js ; flag tuto:true, sans lvDef) · 'mission' (ordre ordinaire) · 'boss' (dernier ordre du secteur : le boss arrive dès le départ, ou après un échauffement de petits mobs si `bossAt` est fixé, data/boss-arrival.js) · 'endless' (ancien mode infini, DEV)
 //           TOUT ordre se gagne en battant son boss (plus d'objectif de temps, d'éliminations ou de cristaux) : `finalBoss` ('meteo', 'araignee', 'reacteur', 'anneau', 'pdg') ou, à défaut, `boss` ('dread' = boss générique provisoire)
 //   bossAt  : date d'arrivée du boss (s), facultative ; sans elle il arrive après les autres mobs de la timeline (data/boss-arrival.js)
 //   threat  : niveau de menace 1..ALERT_CAP — c'est l'ancien « niveau d'alerte » (docs/niveaux-alerte.md), fixé par le niveau et non plus par l'arbre
