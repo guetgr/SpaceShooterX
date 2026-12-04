@@ -881,6 +881,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `rawSet` | fonction | `src/core/cloud-save.js` |  |
 | `RD_BY_ID` | const | `src/data/rd.js` |  |
 | `RD_PER_WORLD` | const | `src/data/rd.js` |  |
+| `RD_SURCHARGE_MUL` | const | `src/data/rd.js` |  |
 | `RD_TABS` | const | `src/data/rd.js` |  |
 | `RD_UPGRADES` | const | `src/data/rd.js` |  |
 | `RD_WORLD_MAX` | const | `src/data/rd.js` |  |
@@ -895,13 +896,24 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `rdCardHtml` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdInvested` | fonction | `src/data/rd.js` |  |
 | `rdLevel` | fonction | `src/data/rd.js` |  |
+| `rdLvText` | fonction | `src/ui/surcharge-fx.js` |  |
 | `rdMoreUpdate` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdOfGroup` | const | `src/data/rd.js` |  |
 | `rdPrice` | fonction | `src/data/rd.js` |  |
+| `rdPriceAt` | fonction | `src/data/rd.js` |  |
+| `rdSurAttr` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdSurCap` | fonction | `src/data/rd.js` |  |
+| `rdSurK` | fonction | `src/ui/surcharge-fx.js` |  |
 | `rdTab` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdU` | fonction | `src/data/rd.js` |  |
 | `rdView` | fonction | `src/data/rd.js` |  |
 | `rdWorldReached` | fonction | `src/data/rd.js` |  |
+| `rdZapArc` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapDraw` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapPath` | const | `src/ui/surcharge-fx.js` |  |
+| `rdZapStart` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapTick` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapTimer` | const | `src/ui/surcharge-fx.js` |  |
 | `realBossAlive` | méthode | `src/events/core.js` | `GameScene` |
 | `recordCompletion` | fonction | `src/data/completion.js` |  |
 | `recordLevelClear` | fonction | `src/data/world-progress.js` |  |
@@ -1309,4 +1321,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1302 symboles.
+1314 symboles.

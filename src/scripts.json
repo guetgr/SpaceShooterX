@@ -18,6 +18,7 @@
   "data/enemy-stats.js",
   "ui/pixel-icons.js",
   "ui/ui-icons.js",
+  "ui/surcharge-fx.js",
   "data/meta.js",
   "data/worlds.js",
   "data/agp-lore.js",

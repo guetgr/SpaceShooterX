@@ -73,9 +73,9 @@
     return { rows, min:Math.round(min), max:Math.round(max), mid:Math.round(mid) };
   }
   // coût cumulé en ◆ pour atteindre cet équipement depuis la camionnette de base (niveau 1 à n de chaque amélioration)
-  function equipCost(eq){
+  function equipCost(eq, world){
     let c = 0;
-    RD_UPGRADES.forEach(u=>{ c += rdInvested(u, eq.niv[u.id] || 0); });
+    RD_UPGRADES.forEach(u=>{ c += rdInvested(u, eq.niv[u.id] || 0, world); });
     return { c };
   }
   function buildMeta(eq){
@@ -207,7 +207,7 @@
     ui.setVersion = id=> { st.versionId = id == null ? 'draft' : String(id); };
     ui.launchNow = async ()=> {          // « Tester le brouillon » de l'éditeur : niveau et brouillon courants, dernier équipement
       const idx = levels.findIndex(l=> l.id === st.levelId);
-      await launch(levels[idx], equipCost(st.equip), budgetBefore(levels, idx, ui.runs));
+      await launch(levels[idx], equipCost(st.equip, worldRank(levels[idx])), budgetBefore(levels, idx, ui.runs));
     };
     ui.pick = async id=> { if (!levels.some(l=> l.id === id)) return; if (id !== st.levelId) return pickLevel(id); await loadVersions(true); render(); };          // même niveau : on relit seulement l'historique (nouvelle version enregistrée dans l'éditeur)
 
@@ -225,7 +225,7 @@
 
     function render(){
       const idx = levels.findIndex(l=> l.id === st.levelId), lvl = levels[idx];
-      const bud = budgetBefore(levels, idx, ui.runs), cost = equipCost(st.equip);
+      const bud = budgetBefore(levels, idx, ui.runs), cost = equipCost(st.equip, worldRank(lvl));
       const eq = st.equip, mineRuns = ui.runs.filter(r=> r.levelId === st.levelId);
       const rerender = ()=> { const y = root.scrollTop; render(); root.scrollTop = y; };
 
@@ -235,17 +235,17 @@
         EMBED ? h('option', { value:'draft', selected:st.versionId === 'draft' }, 'Brouillon de l’éditeur (non enregistré)') : null,
         st.versions.map(v=> h('option', { value:v.id, selected:v.id === st.versionId }, v.title + ' — ' + (VERSION_KINDS[v.kind] || 'Version') + ' · ' + new Date(v.createdAt).toLocaleString('fr-FR', { dateStyle:'short', timeStyle:'short' }) + (v.summary ? ' · ' + v.summary.waves + ' vague' + (v.summary.waves === 1 ? '' : 's') + ' · ' + v.summary.creatures + ' créatures' : ''))));
 
-      // R&D et atelier : une fiche par amélioration, niveaux + / − dans la limite du plafond du secteur du niveau testé
+      // R&D et atelier : une fiche par amélioration, niveaux + / − dans la limite du plafond du secteur du niveau testé, surcharge comprise (data/rd.js)
       const world = worldRank(lvl);
       const upCard = u=>{
-        const L = eq.niv[u.id] || 0, cap = rdCap(u, world), locked = world < u.from;
+        const L = eq.niv[u.id] || 0, cap = rdSurCap(u, world), locked = world < u.from;
         const cur = L > 0 ? u.show(L) : 'aucun', nxt = L < cap ? u.show(L + 1) : null;
         const card = h('article', { class:'lab-rd ' + (L ? 'paper' : 'blue') },
           h('div', { class:'rh' }, h('span', { class:'ic' }), h('b', {}, u.name), h('span', { class:'tg' }, locked ? 'SECTEUR ' + u.from : 'NIV ' + L + ' / ' + cap)),
           h('div', { class:'rdsc' }, u.desc),
           locked ? null : h('div', { class:'stats' }, h('div', {}, h('span', {}, 'ACTUEL'), h('b', {}, cur), nxt ? h('em', {}, ' → ' + nxt) : null)),
-          h('div', { class:'inv' }, L ? 'investi : ' + money(rdInvested(u, L)) : (locked ? 'non débloquée' : 'camionnette de base')),
-          h('button', { class:'buy', disabled:L >= cap, onclick:()=> { eq.niv[u.id] = L + 1; rerender(); } }, L >= cap ? (locked ? 'BLOQUÉE' : 'PLAFOND') : 'NIVEAU ' + (L + 1), h('small', {}, L >= cap ? '' : '◆ ' + rdPrice(u, L + 1))),
+          h('div', { class:'inv' }, L ? 'investi : ' + money(rdInvested(u, L, world)) : (locked ? 'non débloquée' : 'camionnette de base')),
+          h('button', { class:'buy', disabled:L >= cap, onclick:()=> { eq.niv[u.id] = L + 1; rerender(); } }, L >= cap ? (locked ? 'BLOQUÉE' : 'PLAFOND') : 'NIVEAU ' + (L + 1), h('small', {}, L >= cap ? '' : '◆ ' + rdPriceAt(u, L + 1, world) + (L + 1 > rdCap(u, world) ? ' (surcharge)' : ''))),
           h('div', { class:'rctl' }, h('button', { disabled:!L, onclick:()=> { eq.niv[u.id] = L - 1; rerender(); }, title:'revenir d’un niveau' }, '− niveau')));
         card.querySelector('.ic').innerHTML = pxImg('🔧', 22);
         return card;

@@ -10,17 +10,19 @@ const AtelierGarage = (()=>{
   };
   function describe(text){ document.getElementById('anDescription').textContent = text; }
 
-  // une ligne d'amélioration d'un emplacement : niveau / plafond, bonus actuel → prochain achat, bouton d'achat (inactif avec sa raison)
+  // une ligne d'amélioration d'un emplacement : niveau / plafond, bonus actuel → prochain achat, bouton d'achat (inactif avec sa raison) ; surcharge comme en R&D (ui/surcharge-fx.js)
   function upgradeRow(u, meta, world){
     const v = rdView(meta, u, world), locked = v.state === 'locked';
-    const row = document.createElement('div'); row.className = 'an-post-row st-' + v.state; row.dataset.up = u.id;
-    row.innerHTML = '<div class="apr-head"><b>' + u.name + '</b><span class="apr-mk">' + (locked ? 'SECTEUR ' + v.from : 'NIV ' + v.level + ' / ' + v.cap) + '</span></div>' +
+    const row = document.createElement('div'); row.className = 'an-post-row st-' + v.state + rdSurAttr(v).cls; row.dataset.up = u.id;
+    if (v.inSur) row.style.setProperty('--k', rdSurK(v).toFixed(2));
+    row.innerHTML = '<div class="apr-head"><b>' + u.name + '</b><span class="apr-mk">' + (locked ? 'SECTEUR ' + v.from : rdLvText(v)) + '</span></div>' +
       '<div class="apr-desc">' + u.desc + '</div>' +
       (locked ? '' : '<div class="apr-fx"><span>ACTUEL <b>' + v.total + '</b></span>' + (v.next ? '<span>PROCHAIN <b>' + v.next + '</b></span>' : '') + '</div>') + '<button class="apr-buy"></button>';
     const b = row.querySelector('.apr-buy'), ic = uiIco('frag'); b.disabled = v.state !== 'buy';
-    if (v.state === 'buy') b.innerHTML = 'ACHETER NIVEAU ' + (v.level + 1) + ' ' + ic + ' ' + v.price;
+    if (v.state === 'buy' && v.nextSur){ b.innerHTML = 'SURCHARGE NIVEAU ' + (v.level + 1) + ' ' + ic + ' ' + v.price + '<small>prix x' + RD_SURCHARGE_MUL + '</small>'; b.classList.add('buy-sur'); }
+    else if (v.state === 'buy') b.innerHTML = 'ACHETER NIVEAU ' + (v.level + 1) + ' ' + ic + ' ' + v.price;
     else if (v.state === 'poor') b.innerHTML = 'IL MANQUE ' + (v.price - meta.composants) + ' ' + ic;
-    else if (v.state === 'cap') b.innerHTML = 'PLAFOND ATTEINT<small>' + (v.nextWorld ? 'secteur ' + v.nextWorld + ' : +' + RD_PER_WORLD + ' niveaux' : 'plafond de la campagne') + '</small>';
+    else if (v.state === 'cap') b.innerHTML = 'SURCHARGE AU MAXIMUM<small>' + (v.nextWorld ? 'secteur ' + v.nextWorld + ' : +' + RD_PER_WORLD + ' niveaux, +' + RD_PER_WORLD + ' en surcharge' : 'plafond de la campagne') + '</small>';
     else if (v.state === 'needs') b.innerHTML = 'REQUIERT ' + v.need.name + '<small>niveau 1 minimum</small>';
     else if (v.state === 'max') b.textContent = 'NIVEAU MAXIMAL';
     else b.textContent = 'SECTEUR ' + v.from + ' REQUIS';
@@ -67,8 +69,9 @@ const AtelierGarage = (()=>{
     const list = document.createElement('div'); list.id = 'anPosts'; list.className = 'an-posts';
     list.appendChild(slotBlock(ATELIER_SLOTS[i], i, meta, world));
     cards.className = ''; cards.appendChild(list);
+    rdZapStart();
     if (!keepText){
-      describe(meta.notice === 'restructuration' ? AGP_LORE.atelier.migration : 'Les niveaux montent de ' + RD_PER_WORLD + ' par secteur atteint. Les composants viennent des machines détruites.');
+      describe(meta.notice === 'restructuration' ? AGP_LORE.atelier.migration : 'Les niveaux montent de ' + RD_PER_WORLD + ' par secteur atteint, plus autant en surcharge, au double du prix. Les composants viennent des machines détruites.');
     }
   }
 
