@@ -115,12 +115,15 @@ const MUSIC_MENU_WORLD = { 1:['menu_terre_a', 'menu_terre_b', 'menu_terre_c', 'm
 MUSIC_SLOTS.dezoom = ['dezoom_a', 'dezoom_b', 'dezoom_c', 'dezoom_d', 'dezoom_e', 'dezoom_f', 'dezoom_g'];
 
 const MUSIC_LEVEL = { 'w1-l1':['w1_l1_a','w1_l1_b'], 'w1-l2':['w1_l2_a','w1_l2_b'], 'w1-l3':['w1_l3_a','w1_l3_b'], 'w1-l4':['w1_l4_a','w1_l4_b'],
-                      'w2-l1':['w2_l1_a','w2_l1_b'], 'w2-l2':['w2_l2_a','w2_l2_b'], 'w2-l3':['w2_l3_a','w2_l3_b'], 'w2-l4':['w2_l4_a','w2_l4_b'], 'w2-l5':['w2_l5_a','w2_l5_b'] };
+                      'w2-l1':['w2_l1_a','w2_l1_b'], 'w2-l2':['w2_l2_a','w2_l2_b'], 'w2-l3':['w2_l3_a','w2_l3_b'], 'w2-l4':['w2_l4_a','w2_l4_b'], 'w2-l5':['w2_l5_a','w2_l5_b'],
+                      'w3-l1':['w3_l1_a','w3_l1_b'], 'w3-l2':['w3_l2_a','w3_l2_b'], 'w3-l3':['w3_l3_a','w3_l3_b'], 'w3-l4':['w3_l4_a','w3_l4_b'], 'w3-l5':['w3_l5_a','w3_l5_b'] };
 
 // chaque boss a sa paire de morceaux (alternés d'une apparition à l'autre); les boss sans paire utilisent boss_p1. Boucles de 56 s, démarrées au début du morceau
 const MUSIC_BOSS = { dread:['bossd_a','bossd_b'], faucheuse:['bossf_a','bossf_b'], ruche:['bossr_a','bossr_b'], prisme:['bossp_a','bossp_b'], tuto1:['w1b_antenne_a'], tuto2:['w1b_antenne_b'],
                      fb_meteo:['w1b_meteo_a','w1b_meteo_b'], fb_araignee:['w1b_araignee_a','w1b_araignee_b'], fb_reacteur:['w1b_reacteur_a','w1b_reacteur_b'], fb_anneau:['w1b_anneau_a','w1b_anneau_b'], fb_pdg:['w1b_pdg_a','w1b_pdg_b'],
-                     fb_crabe:['w2b_crabe_a','w2b_crabe_b'], fb_incinerateur:['w2b_incinerateur_a','w2b_incinerateur_b'], fb_benne:['w2b_benne_a','w2b_benne_b'], fb_broyeur:['w2b_broyeur_a','w2b_broyeur_b'], fb_reparateur:['w2b_reparateur_a','w2b_reparateur_b'] };      // fb_* : boss de fin d'ordre du monde 1      // tuto: a = phase 1, puis b/c/d en alternance
+                     fb_crabe:['w2b_crabe_a','w2b_crabe_b'], fb_incinerateur:['w2b_incinerateur_a','w2b_incinerateur_b'], fb_benne:['w2b_benne_a','w2b_benne_b'], fb_broyeur:['w2b_broyeur_a','w2b_broyeur_b'], fb_reparateur:['w2b_reparateur_a','w2b_reparateur_b'],
+                     fb_greffier:['w3b_greffier_a','w3b_greffier_b'], fb_coffre:['w3b_coffre_a','w3b_coffre_b'], fb_ossuaire:['w3b_ossuaire_a','w3b_ossuaire_b'], fb_balance:['w3b_balance_a','w3b_balance_b'], fb_orgue:['w3b_orgue_a','w3b_orgue_b'],
+                     fb_faucheuse3:['w3b_faucheuse_a','w3b_faucheuse_b'] };      // boss du monde 3 (La Faucheuse = faucheuse3, pour ne pas confondre avec l'ancien boss 'faucheuse')      // fb_* : boss de fin d'ordre du monde 1      // tuto: a = phase 1, puis b/c/d en alternance
 
 const MUSIC_BOSS_KEYS = [].concat(...Object.values(MUSIC_BOSS));
 

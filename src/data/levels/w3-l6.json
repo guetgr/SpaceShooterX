@@ -1,0 +1,68 @@
+{
+  "id": "w3-l6",
+  "name": "LA FAUCHEUSE",
+  "type": "boss",
+  "threat": 8,
+  "intro": null,
+  "reward": {
+    "clear": 140,
+    "first": 330
+  },
+  "events": [],
+  "world": "w3",
+  "schemaVersion": 2,
+  "tuto": false,
+  "waves": [],
+  "spawnClock": "difficulty",
+  "spawns": [
+    {
+      "type": "w3araignee",
+      "from": 0,
+      "w": 30
+    },
+    {
+      "type": "w3radie",
+      "from": 0,
+      "w": 24
+    },
+    {
+      "type": "w3huissier",
+      "from": 0,
+      "w": 20
+    },
+    {
+      "type": "w3forfait",
+      "from": 0,
+      "w": 18
+    },
+    {
+      "type": "w3embaumeur",
+      "from": 0,
+      "w": 12
+    },
+    {
+      "type": "w3porte",
+      "from": 0,
+      "w": 14
+    }
+  ],
+  "bg": "mausolee",
+  "boss": "faucheuse",
+  "finalBoss": "faucheuse3",
+  "bossName": "LA FAUCHEUSE",
+  "maxMobs": 5,
+  "spawnPace": 1.5,
+  "hpMul": 1,
+  "dmgMul": 1,
+  "timelineOnly": 1,
+  "zoom": {
+    "start": 1.27,
+    "end": 0.75,
+    "seconds": 70
+  },
+  "ambient": {
+    "golden": true,
+    "smallEvents": false
+  },
+  "bossAt": 8
+}

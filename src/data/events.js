@@ -87,4 +87,10 @@ const EVENT_DEFS = {
               start:(sc)=>sc.startIce(), tick:(sc)=>sc.tickIce(), end:(sc)=>sc.endIce() },
   shieldwall:{ min:4, small:true, name:'INVADERS', sub:'Trouve la brèche !', w:()=>6, dur:(a,sc)=>evDur(sc,'shieldwall'), start:(sc)=>sc.spawnShieldWall() },
   plasma:   { min:5, small:true, name:'BOULE DE PLASMA', sub:'Invulnérable : laisse-la passer', w:()=>5, dur:(a,sc)=>evDur(sc,'plasma'), start:(sc)=>sc.spawnPlasma(), end:(sc)=>sc.killPlasma() },
+  // MONDE 3 (events/w3-events.js) : un événement à thème par ordre, placé par le niveau (min:99 + off:true = jamais tiré au hasard ; textes du monde 3 ici, comme pour tous les événements)
+  toile:    { off:true, min:99, name:'TOILE MORTELLE', sub:'Des toiles se tendent : ne te fais pas prendre', w:()=>0, dur:(a,sc)=>evDur(sc,'toile'), start:(sc)=>sc.w3EvStart('toile'), end:(sc)=>sc.w3EvEnd('toile') },
+  froid:    { off:true, min:99, name:'CHAMBRE FROIDE', sub:'Tout gèle... tout glisse', w:()=>0, dur:(a,sc)=>evDur(sc,'froid'), start:(sc)=>sc.w3EvStart('froid'), end:(sc)=>sc.w3EvEnd('froid') },
+  puanteur: { off:true, min:99, name:'PUANTEUR DE LA FOSSE', sub:'Garde ton bouclier', w:()=>0, dur:(a,sc)=>evDur(sc,'puanteur'), start:(sc)=>sc.w3EvStart('puanteur'), end:(sc)=>sc.w3EvEnd('puanteur') },
+  tampons:  { off:true, min:99, name:'TAMPONS DE RESILIATION', sub:'Fuis les cercles rouges !', w:()=>0, dur:(a,sc)=>evDur(sc,'tampons'), start:(sc)=>sc.w3EvStart('tampons'), end:(sc)=>sc.w3EvEnd('tampons') },
+  cortege:  { off:true, min:99, name:'LE CORTEGE', sub:'Trouve la brèche !', w:()=>0, dur:(a,sc)=>evDur(sc,'cortege'), start:(sc)=>sc.w3EvStart('cortege'), end:(sc)=>sc.w3EvEnd('cortege') },
 };

@@ -10,6 +10,54 @@
 // tunablesApply(lvDef) est appelé au début de chaque mission (GameScene.create) : il remet D'ABORD toutes les valeurs d'origine, PUIS applique lvDef.bossTune.
 // AJOUTER UN RÉGLAGE : ajouter une ligne ici (chemin existant dans la constante, valeur d'origine dans les bornes), relancer tools/tunables_test.py.
 const TUNABLES = {
+  // Boss du monde 3 (bosses/w3.js, configs dans data/w3-data.js : W3_BOSSES.<boss>)
+  gf: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie du Greffier' },
+    { path:'thresh', len:2, ordered:'desc', label:'Paliers d\'usure', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie sous lequel le boss passe à l\'état d\'usure suivant (2 paliers décroissants)' },
+    { path:'dmg.orbe', label:'Dégâts orbe', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe' },
+    { path:'dmg.feuille', label:'Dégâts feuille volante', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : feuille volante' },
+    { path:'dmg.lance', label:'Dégâts lance', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : lance' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+  ],
+  cs: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie du Coffre scellé' },
+    { path:'thresh', len:2, ordered:'desc', label:'Paliers d\'usure', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie sous lequel le boss passe à l\'état d\'usure suivant (2 paliers décroissants)' },
+    { path:'dmg.orbe', label:'Dégâts orbe', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe' },
+    { path:'dmg.verrou', label:'Dégâts verrou', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : verrou' },
+    { path:'dmg.cristal', label:'Dégâts cristal', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : cristal' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+  ],
+  os: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie de l\'Ossuaire' },
+    { path:'thresh', len:2, ordered:'desc', label:'Paliers d\'usure', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie sous lequel le boss passe à l\'état d\'usure suivant (2 paliers décroissants)' },
+    { path:'dmg.orbe', label:'Dégâts orbe', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe' },
+    { path:'dmg.crane', label:'Dégâts crâne', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : crâne' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+  ],
+  bl: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie de la Balance' },
+    { path:'thresh', len:2, ordered:'desc', label:'Paliers d\'usure', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie sous lequel le boss passe à l\'état d\'usure suivant (2 paliers décroissants)' },
+    { path:'dmg.orbe', label:'Dégâts orbe', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe' },
+    { path:'dmg.poids', label:'Dégâts poids', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : poids' },
+    { path:'dmg.oeil', label:'Dégâts œil', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : œil' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+  ],
+  og: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie de l\'Orgue funèbre' },
+    { path:'thresh', len:2, ordered:'desc', label:'Paliers d\'usure', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie sous lequel le boss passe à l\'état d\'usure suivant (2 paliers décroissants)' },
+    { path:'dmg.orbe', label:'Dégâts orbe', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe' },
+    { path:'dmg.note', label:'Dégâts note', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : note' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+  ],
+  fc: [
+    { path:'hp', label:'PV', min:50, max:40000, step:50, unit:'PV', help:'Points de vie de La Faucheuse' },
+    { path:'thresh', len:5, ordered:'desc', label:'Paliers de casse et de phase', min:1, max:99, step:1, unit:'% de vie', help:'Pourcentage de vie : faux droite cassée, phase 2, bras gauche cassé, phase 3, crâne fendu (5 paliers décroissants)' },
+    { path:'dmg.tir', label:'Dégâts tir', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : tir' },
+    { path:'dmg.big', label:'Dégâts croissant de faux', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : croissant de faux' },
+    { path:'dmg.orb', label:'Dégâts orbe du moignon', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : orbe du moignon' },
+    { path:'dmg.contact', label:'Dégâts contact', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : contact' },
+    { path:'dmg.dive', label:'Dégâts plongeon', min:0, max:60, step:1, unit:'dégâts', help:'Dégâts : plongeon' },
+  ],
   // Boss du secteur 2 (bosses/w2.js, configs dans data/boss-w2.js : BOSS_W2.<boss>)
   cb: [
     { path:'hp', label:'PV', min:50, max:20000, step:50, unit:'PV', help:'Points de vie du Crabe à scies' },
@@ -175,7 +223,7 @@ const TUNABLES = {
 };
 
 // Racines : id -> constante vivante. `antenne` (TUTO_TUNE.boss) n'est pas gérée ici (schéma seulement).
-const TUNABLE_ROOTS = { ar:()=> AR, mt:()=> MT, rx:()=> RX, an:()=> AN, pd:()=> PD, cb:()=> BOSS_W2.crabe, ic:()=> BOSS_W2.incinerateur, bn:()=> BOSS_W2.benne, by:()=> BOSS_W2.broyeur, rp:()=> BOSS_W2.reparateur, bras:()=> BRAS, pil:()=> PIL, ec:()=> EC };
+const TUNABLE_ROOTS = { ar:()=> AR, mt:()=> MT, rx:()=> RX, an:()=> AN, pd:()=> PD, cb:()=> BOSS_W2.crabe, ic:()=> BOSS_W2.incinerateur, bn:()=> BOSS_W2.benne, by:()=> BOSS_W2.broyeur, rp:()=> BOSS_W2.reparateur, gf:()=> W3_BOSSES.greffier, cs:()=> W3_BOSSES.coffre, os:()=> W3_BOSSES.ossuaire, bl:()=> W3_BOSSES.balance, og:()=> W3_BOSSES.orgue, fc:()=> W3_BOSSES.faucheuse3, bras:()=> BRAS, pil:()=> PIL, ec:()=> EC };
 const TUNABLES_PRISTINE = {};
 
 function tunablePathGet(root, path){

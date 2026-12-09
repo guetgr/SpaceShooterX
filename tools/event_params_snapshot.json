@@ -243,6 +243,16 @@
   "tickMs": 200,
   "wells": 0
  },
+ "10:cortege": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
  "10:crystal": {
   "dur": [
    27040,
@@ -681,6 +691,16 @@
   ],
   "fakes": [],
   "frenzy": 1000,
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "10:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
   "rec": [],
   "tickMs": null,
   "wells": 0
@@ -2121,6 +2141,16 @@
     "killPlasma"
    ]
   ],
+  "tickMs": null,
+  "wells": 0
+ },
+ "10:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
   "tickMs": null,
   "wells": 0
  },
@@ -6358,6 +6388,26 @@
   "tickMs": 300,
   "wells": 0
  },
+ "10:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "10:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
  "1:bigbh": {
   "dur": [
    36103,
@@ -6474,6 +6524,16 @@
    ]
   ],
   "tickMs": 200,
+  "wells": 0
+ },
+ "1:cortege": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
   "wells": 0
  },
  "1:crystal": {
@@ -6665,6 +6725,16 @@
   ],
   "fakes": [],
   "frenzy": 1000,
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "1:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
   "rec": [],
   "tickMs": null,
   "wells": 0
@@ -7508,6 +7578,16 @@
     "killPlasma"
    ]
   ],
+  "tickMs": null,
+  "wells": 0
+ },
+ "1:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
   "tickMs": null,
   "wells": 0
  },
@@ -9058,6 +9138,26 @@
   "tickMs": 408,
   "wells": 0
  },
+ "1:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "1:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
  "5:bigbh": {
   "dur": [
    32031,
@@ -9216,6 +9316,16 @@
    ]
   ],
   "tickMs": 200,
+  "wells": 0
+ },
+ "5:cortege": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
   "wells": 0
  },
  "5:crystal": {
@@ -9500,6 +9610,16 @@
   ],
   "fakes": [],
   "frenzy": 1000,
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "5:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
   "rec": [],
   "tickMs": null,
   "wells": 0
@@ -10581,6 +10701,16 @@
     "killPlasma"
    ]
   ],
+  "tickMs": null,
+  "wells": 0
+ },
+ "5:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "fakes": [],
+  "rec": [],
   "tickMs": null,
   "wells": 0
  },
@@ -13187,6 +13317,26 @@
    ]
   ],
   "tickMs": 360,
+  "wells": 0
+ },
+ "5:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
+  "wells": 0
+ },
+ "5:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "fakes": [],
+  "rec": [],
+  "tickMs": null,
   "wells": 0
  }
 }

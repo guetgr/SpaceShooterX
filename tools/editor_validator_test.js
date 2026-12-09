@@ -35,7 +35,7 @@ const cat = { eventCatalog, decorCatalog, musicCatalog, tunablesCatalog, mobCata
 const clone = o => JSON.parse(JSON.stringify(o));
 const docs = {};
 fs.readdirSync(path.join(SRC, 'data/levels')).filter(f=> /^w\d-.*\.json$/.test(f)).forEach(f=> { const d = JSON.parse(fs.readFileSync(path.join(SRC, 'data/levels', f), 'utf8')); docs[d.id] = d; });
-assert.strictEqual(Object.keys(docs).length, 42);
+assert.strictEqual(Object.keys(docs).length, 43);
 
 // 1. les niveaux réels
 let nWarn = 0;
@@ -70,7 +70,7 @@ const L1 = 'w1-l1';            // menace 1, boss final (meteo) arrivant à 60 s
   const FIX = { bossAt:60 };
   assert.ok(has(W(L1, Object.assign({ events:[{ kind:'crystal', at:61 }] }, FIX)), 'après l\'arrivée du boss'));
   assert.ok(!has(W(L1, Object.assign({ events:[{ kind:'crystal', at:59 }] }, FIX)), 'après l\'arrivée du boss'));
-  assert.ok(!has(W('w3-l5', { events:[{ kind:'crystal', at:900 }] }), 'après l\'arrivée du boss'));        // ordre « boss » sans date fixée : le boss arrive dès le départ, aucune date à dépasser
+  assert.ok(!has(W('w1-l5', { events:[{ kind:'crystal', at:900 }] }), 'après l\'arrivée du boss'));        // ordre « boss » sans date fixée (w1-l5) : le boss arrive dès le départ, aucune date à dépasser
   assert.ok(has(W('w2-l6', { events:[{ kind:'crystal', at:900 }] }), 'après l\'arrivée du boss'));         // ordre « boss » avec échauffement (bossAt 40 s) : un événement après le boss ne sera jamais joué
   assert.ok(!has(W('w2-l6', { events:[{ kind:'crystal', at:20 }] }), 'après l\'arrivée du boss'));
   assert.ok(has(W('w3-l2', { events:[{ kind:'crystal', at:900 }] }), 'après l\'arrivée du boss'));        // w3-l2 : boss fixé à 90 s (timeline vide)
@@ -98,7 +98,7 @@ const L1 = 'w1-l1';            // menace 1, boss final (meteo) arrivant à 60 s
   assert.ok(!has(W(L1, Object.assign({ eventTune:{ crystal:{ tickMs:300 } } }, off)), 'eventTune.crystal'));   // grand événement : jugé atteignable
 }
 { // musique de boss sans boss final
-  assert.ok(has(W('w3-l1', { audio:{ boss:musicCatalog.boss[0] } }), 'audio.boss est ignoré'));
+  assert.ok(has(W('w4-l1', { audio:{ boss:musicCatalog.boss[0] } }), 'audio.boss est ignoré'));
   assert.ok(!has(W(L1, { audio:{ boss:musicCatalog.boss[0] } }), 'audio.boss est ignoré'));
 }
 // toast d'export : première erreur par niveau, 3 niveaux au plus

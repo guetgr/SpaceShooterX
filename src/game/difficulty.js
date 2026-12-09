@@ -6,7 +6,7 @@ mixin(GameScene, {
     const a = this.alertLevel;
     const min = Math.max(120, 320 * (1 - 0.05*(a-1)));
     const val = (base - this.elapsed*4 - this.difficultyTier*30) * Math.max(0.3, 1 - 0.06*(a-1)) * ((this._frenzyUntil||0) > this.elapsed ? this._frenzySpawn : 1);   // FRENESIE: apparitions bien plus rapprochées
-    return Phaser.Math.Clamp(val, min * ((this._frenzyUntil||0) > this.elapsed ? 0.6 : 1), base);
+    return Phaser.Math.Clamp(val, min * ((this._frenzyUntil||0) > this.elapsed ? 0.6 : 1), base) * ((this.lvDef && this.lvDef.spawnPace) || 1);   // `spawnPace` du niveau : > 1 = apparitions plus espacées
   },
 
   updateDifficulty(){

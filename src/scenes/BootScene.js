@@ -106,6 +106,7 @@ class BootScene extends Phaser.Scene{
       { key:'kamiCharge', src:KAMI_CHARGE_B64, fw:65, fh:102, n:9 },
       { key:'kamiBoom', src:KAMI_BOOM_B64, fw:106, fh:119, n:4 },
       ...mobV2Textures(),                                  // mobs refaits du monde 2 (data/mob-v2.js)
+      ...w3Textures(),                                     // monde 3 : mobs animés, décors des fonds, vignettes des boss (data/w3-data.js)
       { key:'vortexIdle', src:VORTEX_IDLE_B64, fw:87, fh:96, n:7 },
       { key:'vortexArrive', src:VORTEX_ARRIVE_B64, fw:94, fh:113, n:7 },
       { key:'vortexDeath', src:VORTEX_DEATH_B64, fw:122, fh:166, n:4 },

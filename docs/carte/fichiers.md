@@ -13,136 +13,142 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 | 5 | `src/data/leaderboard.js` | Classement local, nom du joueur, meilleur score. |
 | 6 | `src/data/vortex.js` | Vortex : partie sans fin (tenir le plus longtemps, infliger le plus de dégâts). Records locaux, sur l'appareil seulement. Clé de sauvegarde propre (ssx_vortex_v1) : aucune autre sauvegarde n'est touchée. |
 | 7 | `src/data/player-stats.js` | Statistiques de départ du joueur (makeDefaultStats). |
-| 8 | `src/data/bestiary.js` | Bestiaire : liste des ennemis et sauvegarde. |
-| 9 | `src/data/wave-patterns.js` | Registre commun au jeu et à l'éditeur. Les anciens JSON restent valides. |
-| 10 | `src/data/boss-arrival.js` | Arrivée du boss d'un ordre. Le but de tout ordre est de VAINCRE SON BOSS (plus d'objectif de temps, d'éliminations ou de cristaux). Le boss arrive APRÈS les autres mobs de la timeline : dernière vague + marge, fin du dernier événe |
-| 11 | `src/data/achievements.js` | Succès : paliers, poids, progression et bonus. |
-| 12 | `src/data/balance.js` | Constantes d'équilibrage : dégâts, niveau d'alerte, évolution dans le temps. |
-| 13 | `src/data/composants.js` | Composants ◆ : ce que les machines détruites lâchent en mission (ramassés à l'aimant), et ce que le rapport d'intervention en retient. Victoire : tout le ramassé + la prime AGP (moitié des primes du niveau). Défaite ou abandon : l |
-| 14 | `src/data/rd.js` | Améliorations permanentes : la R&D (4 onglets : CANON, CARCASSE, BOUCLIER, PROPULSEURS) et l'atelier (5 emplacements, améliorations de l'aimant et de l'ordinateur de bord). Règles : |
-| 15 | `src/data/events.js` | Événements aléatoires (EVENT_DEFS). |
-| 16 | `src/data/event-params.js` | — |
-| 17 | `src/data/enemy-stats.js` | Registre des stats de base des ennemis, extrait de spawnOneEnemy (src/enemies/spawning.js), plus les deux apparitions secondaires : splitterMini (combat/damage.js, mort d'un splitter) et mineDeployed (enemies/ai.js deployMine). |
-| 18 | `src/ui/pixel-icons.js` | Icônes pixel : réduit les émojis en 16x16 avec contour. |
-| 19 | `src/ui/ui-icons.js` | Icônes d'interface en pixel art (12x12, dessinées par tools/gen_ui_icons.py) : elles remplacent les glyphes / émojis de l'interface. uiIco('lock', 12)  -> HTML <img> prêt à insérer dans un innerHTML (12 px dans le texte, 24 px pou |
-| 20 | `src/ui/surcharge-fx.js` | Surcharge de la R&D et de l'atelier (règles : data/rd.js, rdSurCap / rdPriceAt ; validée par Bio le 04/12/2026) : ce que les deux écrans partagent (fiches de la R&D, ui/rd-ui.js ; lignes de l'atelier, home/garage.js). |
-| 21 | `src/data/meta.js` | Méta-progression (sauvegarde permanente, clé `ssx_meta_v3`, format `v:4`) : composants ◆ et niveaux d'améliorations R&D / atelier (`niv`, data/rd.js) ; niveau d'alerte de la partie infinie. Les sauvegardes d'avant (v2 { fragments, |
-| 22 | `src/data/worlds.js` | Mondes et niveaux : registre + validation. Un monde = un fichier dans data/worlds/, qui s'enregistre avec registerWorld(). Ajouter un monde = ajouter un fichier + une ligne dans scripts.json. |
-| 23 | `src/data/agp-lore.js` | Univers narratif : AGP (Agence Galactique de Propreté), an 2247. Textes de l'interface, des ordres de mission et des transmissions de N.O.R.M.A. Aucun effet sur le jeu : ce fichier ne contient que des textes d'habillage. Les nivea |
-| 24 | `src/data/level-norma.js` | Réactions de N.O.R.M.A. propres à un ordre de mission (bloc `norma` du JSON du niveau, voir docs/editeur-niveaux.md). Fonctions pures : lisent lvDef, ne touchent ni au DOM ni à la scène. Sans bloc `norma`, tout retombe sur AGP_LIN |
-| 25 | `src/data/worlds/level-data.js` | Généré depuis data/levels/*.json par tools/level_files.py ; ne pas éditer. |
-| 26 | `src/data/worlds/monde-1.js` | Monde 1 — BROUILLON : valeurs provisoires pour tester le moteur (étape 8 du plan : contenu et équilibrage). |
-| 27 | `src/data/worlds/monde-2.js` | Monde 2 — BROUILLON : valeurs provisoires (étape 8 du plan : contenu et équilibrage). Boss de fin : le Dreadnought (6e ordre). La Faucheuse passe au monde 3. |
-| 28 | `src/data/worlds/monde-3.js` | Monde 3 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : La Faucheuse. |
-| 29 | `src/data/worlds/monde-4.js` | Monde 4 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : La Ruche. |
-| 30 | `src/data/worlds/monde-5.js` | Monde 5 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : Le Prisme. |
-| 31 | `src/data/worlds/monde-6.js` | Monde 6 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : Le Kraken. |
-| 32 | `src/data/worlds/monde-7.js` | Monde 7 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : L'Éclipse. |
-| 33 | `src/data/worlds/monde-8.js` | Monde 8 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : L'Hydre (dernier boss du jeu). |
-| 34 | `src/data/world-progress.js` | Progression dans les mondes (sauvegarde permanente, clé ssx_worlds_v1 — incluse dans SAVE_KEYS pour la sauvegarde cloud). On ne stocke que les victoires ; les déverrouillages se déduisent : |
-| 35 | `src/data/tuning-defaults.js` | Réglages par défaut du TUTO (niveau w1-tuto). Ce fichier est écrit à la main ; les modifications faites dans l'éditeur (editor.html) sont enregistrées à part dans data/tuning.js (généré) et se superposent à ces valeurs. Rien à cha |
-| 36 | `src/data/tuning.js` | GÉNÉRÉ par l'éditeur de niveaux (editor.html, bouton EXPORTER) — ne contient que les valeurs qui diffèrent des défauts. Peut aussi être modifié à la main. tuto   : surcharges de TUTO_DEFAULTS (data/tuning-defaults.js) |
-| 37 | `src/data/tuning-apply.js` | Applique les réglages (défauts + surcharges de tuning.js) : TUTO_TUNE = réglages vivants du tuto, les niveaux de WORLDS sont modifiés en place. L'éditeur (editor.html) rappelle applyTuning() à chaque essai ; LEVEL_BASE garde les v |
-| 38 | `src/data/completion.js` | FINITION d'un niveau (en %) : plusieurs objectifs pondérés (somme = 100). On garde le MEILLEUR de chaque objectif sur toutes les parties, donc chaque partie (même perdue) peut faire monter le %. Des paliers (25/50/75/100 %) rappor |
-| 39 | `src/data/ship-skins.js` | Apparences de la camionnette (teintes appliquées par le moteur : aucun fichier image). Choisie dans le HANGAR, sauvegardée sous ssx_skin_v1. Ajouter une apparence = ajouter une ligne ici. `tint` = couleur multipliée sur le sprite  |
-| 40 | `src/data/upgrades.js` | Cartes d'amélioration en cours de partie (UPGRADE_POOL). |
-| 41 | `src/data/relics.js` | Reliques. |
-| 42 | `src/data/pacts-style.js` | Pactes, rangs de style, collection (codex). |
-| 43 | `src/data/fusions.js` | Fusions de cartes. |
-| 44 | `src/gfx/pixel-textures.js` | Génération d'une texture à partir de lignes de pixels. |
-| 45 | `src/gfx/sprite-rows.js` | Sprites pixel dessinés en code (vaisseau, ennemis de base, projectiles). |
-| 46 | `src/gfx/procedural.js` | Textures procédurales : auras de bouclier, cristaux, planètes, nébuleuses, galaxies. |
-| 47 | `src/gfx/boss-art.js` | Sprites 8 bits des boss (BOSS_ART). |
-| 48 | `src/gfx/mob-art.js` | Sprites 8 bits des mobs (MOB_ART, MOB_ART2) et planches de pixels. |
-| 49 | `src/data/bosses.js` | Boss : ordre, PV par niveau d'alerte, phases, définitions (BOSS_DEFS). |
-| 50 | `src/gfx/builders.js` | Construction des textures de boss, mobs et fonds au démarrage. |
-| 51 | `src/gfx/planets.js` | Planètes en pixel art générées en code (aucun fichier image) : sphère éclairée par le haut-gauche, relief ou bandes, palette propre à chaque monde. makePlanetTexture(scene, key, { size, seed, palette:[0xRRGGBB… du plus sombre au p |
-| 52 | `src/audio/music-data.js` | Liste des fichiers de musique (MUSIC_FILES). |
-| 53 | `src/audio/volume.js` | Volumes (VOL). |
-| 54 | `src/audio/sfx-engine.js` | Moteur de sons : classe Sfx (synthèse, lecture des sons enregistrés) et outils de matière. |
-| 55 | `src/audio/sfx-files.js` | Sons enregistrés (SFX_FILES) qui remplacent la version synthétique du même nom. |
-| 56 | `src/audio/sfx-lib.js` | Bibliothèque de sons synthétiques (SFX_LIB) et instance globale sfx. |
-| 57 | `src/core/input-guards.js` | Bloque le zoom de la page, le menu contextuel, et réveille l'audio au premier toucher. |
-| 58 | `src/audio/music.js` | Lecture de la musique : MusicLoop, FileMusic, instance globale music. |
-| 59 | `src/data/image-assets.js` | Planches de sprites chargées depuis assets/sprites (constantes *_B64). |
-| 60 | `src/data/mob-shots.js` | Tirs animés des petits mobs (tourelle, tank, bombardier, shooter, élite, charo, sniper), dans la direction artistique des nouveaux mobs : de la LUMIÈRE additive à la couleur du mob. Fabriqués par sprite-factory/tools/mobshots.py ( |
-| 61 | `src/data/boss-shots.js` | Tirs animés des anciens boss (Dreadnought, Faucheuse, Ruche, Prisme, Kraken, Éclipse, Hydre), dans la direction artistique des nouveaux mobs : de la LUMIÈRE additive à la couleur du boss, qui change à chaque PHASE (1, 2, 3). Fabri |
-| 62 | `src/data/mob-v2.js` | Mobs refaits (monde 2) : grunt, diver, turret, tank, mine, bomber, kamikaze. Le dessin d'origine n'est pas modifié ; on lui ajoute : - fly   : vol vivant (flammes d'origine + voyants rouges/orangés qui pulsent en chenille), images |
-| 63 | `src/data/boss-antenne.js` | Boss du tuto (« Antenne-Mère ») : réglages VISUELS seulement (états d'usure, accroches du feu et de la fumée, effets). Les valeurs de jeu (PV, tirs, dégâts) restent dans TUTO_TUNE.boss. |
-| 64 | `src/data/boss-lights.js` | Jeu de lumières des boss : voyants qui pulsent ou clignotent, balayage radar, gyrophare. Positions en pixels du sprite 512 ; elles suivent le boss et disparaissent avec la pièce qui les porte (masque du sprite). m : 'pulse' (respi |
-| 65 | `src/data/boss-w2.js` | Les 5 boss du secteur 2 (La Casse lunaire, déco rouge/noir « Mars ») : pièces mobiles, jeu de lumières, attaques scriptées. Moteur : bosses/w2.js (état dans `this.w2`). Les scripts d'attaque sont ceux de la page validée par Bio (s |
-| 66 | `src/scenes/BootScene.js` | Scène de chargement : crée toutes les textures et animations. |
-| 67 | `src/data/enemy-art.js` | Table ENEMY_ART : quelle planche/animation pour quel ennemi. |
-| 68 | `src/scenes/GameScene.js` | Scène principale. Les méthodes sont réparties dans les fichiers suivants (mixin). |
-| 69 | `src/scenes/HomeScene.js` | Accueil : décor animé (canvas) + panneaux HTML (#home). Les méthodes sont dans src/home/ (mixin), comme GameScene. Trois pages côte à côte : HANGAR (-1) · CARTE (0, par défaut) · ARBRE (+1). La partie jouable reste GameScene (scèn |
-| 70 | `src/home/background.js` | — |
-| 71 | `src/home/orbital.js` | Route ouverte, inclinée en 3D puis projetée dans le repère logique 400 × 700. Les traits Phaser et les cibles HTML partagent exactement cette projection. |
-| 72 | `src/home/galaxy.js` | Méthodes de HomeScene — carte stellaire : tous les mondes sur une route sinueuse, défilement au doigt avec inertie, voyage en hyperespace, zoom vers un monde, animation de déblocage d'un nouveau monde. |
-| 73 | `src/home/garage.js` | Garage : décor et assemblage des sprites ; les cinq emplacements de l'atelier (data/rd.js) et leurs améliorations s'achètent ici en composants ◆. |
-| 74 | `src/home/ui.js` | Méthodes de HomeScene — panneaux HTML de l'accueil : pages, carte des niveaux, hangar, arbre, lancement. |
-| 75 | `src/world/background.js` | Méthodes de GameScene — fond étoilé, zones de décor, zoom et limites visibles. |
-| 76 | `src/world/bg-monde.js` | Méthodes de GameScene — fonds propres à un monde : la planète du monde reste visible, un décor par niveau (`bg` dans data/worlds/*.js). Fonds du monde 1 : 'horizon' (le bord de la Terre en bas) · 'debris' (la Terre au loin, la Lun |
-| 77 | `src/world/bg-monde2.js` | Méthodes de GameScene — fonds du MONDE 2, MARS PLANETE POUBELLE (même mécanique que world/bg-monde.js : deux conteneurs derrière / devant les étoiles, `w.update` à chaque image). 'quai' (QUAI DE DECHARGEMENT : portique, grues, ben |
-| 78 | `src/ui/dom.js` | Méthodes de GameScene — interface HTML : menus, boutons, écran de départ. |
-| 79 | `src/ui/motion.js` | Animations des menus (GSAP, vendor/gsap.min.js) : retour tactile des boutons, respiration du CTA, entrée des pages, cartes en cascade, compteurs. Tout est sans effet si GSAP est absent ou si le joueur demande moins d'animations (p |
-| 80 | `src/ui/norma.js` | N.O.R.M.A. — assistante administrative embarquée de l'AGP. Elle parle par transmissions courtes (bandeau en haut de l'écran, jamais bloquant), dans l'accueil (bandeau d'information), au début d'une mission, face à un boss, quand l |
-| 81 | `src/ui/pages.js` | Méthodes de GameScene — pages du menu : classement, stats, bestiaire, collection, pactes, succès, pause. |
-| 82 | `src/systems/achievements.js` | Méthodes de GameScene — succès en cours de partie : kills, paliers, notifications. |
-| 83 | `src/fx/effects.js` | Méthodes de GameScene — effets : explosion kamikaze, toiles, explosions de mort. |
-| 84 | `src/ui/rd-ui.js` | Méthodes de GameScene — page R&D (page de droite de l'accueil) : quatre intercalaires (CANON, CARCASSE, BOUCLIER, PROPULSEURS), une fiche par amélioration (data/rd.js). Chaque fiche : effet, niveau acheté / plafond actuel, bonus t |
-| 85 | `src/game/run.js` | Méthodes de GameScene — cycle d'une partie : démarrage, reprise, fin, mort du joueur. |
-| 86 | `src/game/level.js` | Méthodes de GameScene — niveaux des mondes : objectif, événements du niveau, victoire. `this.lvDef` = définition du niveau en cours (data/worlds), null pour l'ancienne partie infinie (bouton DEMARRER, bac à sable). |
-| 87 | `src/game/tuto.js` | Méthodes de GameScene — TUTO (`w1-tuto`, avant le niveau 1 / bouton DEV) : 3 étapes pédagogiques (bouger, tirer, boss), satellites + débris, boss satellite. Une seule boîte de consigne : N.O.R.M.A. (ui/norma.js). La FINITION (%) d |
-| 88 | `src/game/tuto-boss-fx.js` | Méthodes de GameScene — HABILLAGE VISUEL du boss du tuto (Antenne-Mère) : sprite « vivant », 4 états d'usure, feu et fumée accrochés aux trous, éclats découpés dans le sprite, tirs en boules d'énergie animées, charge du canon, exp |
-| 89 | `src/fx/boss-lights.js` | Méthodes de GameScene — JEU DE LUMIÈRES des boss (voyants, radar, gyrophare). Les définitions sont dans data/boss-lights.js. Usage : `const L = this.blInit('meteo')` à la création du boss, `this.blUpdate(L, delta, { toWorld, solid |
-| 90 | `src/dev/sandbox.js` | Méthodes de GameScene — bac à sable DEV et HUD des événements. |
-| 91 | `src/dev/editor-hook.js` | Pont entre le jeu et l'éditeur de niveaux (editor.html). Inactif sans ?edit dans l'URL. ?edit=play : aperçu jouable dans l'éditeur   ·   ?edit=bot : jeu caché où tourne le joueur automatique (tools/sim/bot.js) |
-| 92 | `src/dev/lab.js` | Laboratoire de test des niveaux (docs/superpowers/specs/2026-10-29-laboratoire-de-test-design.md). Réservé au serveur local (tools/serve.py). - accueil normal : un bouton LABORATOIRE (si /__editor/ping répond) ouvre l'accueil en m |
-| 93 | `src/game/loop.js` | Méthodes de GameScene — boucle principale update(). |
-| 94 | `src/game/difficulty.js` | Méthodes de GameScene — difficulté : cadence d'apparition, niveau d'alerte, multiplicateurs de PV et de dégâts. |
-| 95 | `src/player/weapons.js` | Méthodes de GameScene — armes du joueur : tirs, missiles, drone, nuke, ciblage. |
-| 96 | `src/enemies/spawning.js` | Méthodes de GameScene — apparition des ennemis et des vagues. |
-| 97 | `src/enemies/ai.js` | Méthodes de GameScene — comportement des ennemis : déplacement, tirs, esquive, mines, bombes, soigneur. |
-| 98 | `src/enemies/mob-shots.js` | Méthodes de GameScene — tirs animés des petits mobs (données : data/mob-shots.js). Même mécanique que l'orbe des satellites : tête vers l'avant, additif, collision en cercle sur la tête. |
-| 99 | `src/enemies/mob-fx.js` | Méthodes de GameScene — effets de tir des mobs refaits (turret, tank, bomber) : lueur de charge un peu avant le tir, éclair au moment du tir. L'effet est un sprite posé PAR-DESSUS le mob (couche d'effet seule, centrée sur le sprit |
-| 100 | `src/enemies/mob-wear.js` | Méthodes de GameScene — usure des mobs refaits du monde 2 (data/mob-v2.js : grunt, diver, turret, tank, mine, bomber, kamikaze). Chaque état est un VRAI dessin animé (planche m_<type>_dmg, une ligne par état : abîmé, très abîmé, e |
-| 101 | `src/enemies/bras.js` | Méthodes de GameScene — mob « Bras écartés » (type 'bras') : coque à quatre perches qui chargent en bleu et tirent des orbes bleues. 4 états d'usure dessinés (planche brasSheet) selon la vie ; une perche arrachée ne tire plus ; à  |
-| 102 | `src/enemies/pilleur.js` | Méthodes de GameScene — mob « Le Pilleur de cristaux » (type 'pilleur', niveau `w1-l3`). Drone-collecteur : sa trappe dorsale s'ouvre, il ASPIRE les cristaux qui passent à portée (ceux que tu voulais ramasser), chaque cristal aval |
-| 103 | `src/enemies/eclaireur.js` | Méthodes de GameScene — mob « L'Éclaireur de patrouille » (type 'eclaireur', niveau `w1-l4`, et lancé par les baies du boss L'Anneau). Drone-œil : il patrouille en balayant le sol d'un projecteur violet (dont le bout s'estompe en  |
-| 104 | `src/game/intro.js` | Méthodes de GameScene — cinématique d'intro : décollage depuis la Terre. |
-| 105 | `src/audio/scene-audio.js` | Méthodes de GameScene — sons de mort et ambiance musicale selon la situation. |
-| 106 | `src/bosses/core.js` | Méthodes de GameScene — boss : apparition, phases, tirs, barre de vie, victoire. |
-| 107 | `src/bosses/boss-shots.js` | Méthodes de GameScene — tirs animés des anciens boss (données : data/boss-shots.js). |
-| 108 | `src/bosses/parts.js` | Méthodes de GameScene — pièces de boss : tentacules, têtes, dégâts par pièce, repousse. |
-| 109 | `src/bosses/ai.js` | Méthodes de GameScene — IA spécifique de chaque boss (dread, faucheuse, ruche, prisme, kraken, éclipse, hydre). |
-| 110 | `src/bosses/araignee.js` | Méthodes de GameScene — boss « Araignée de tri » (boss du niveau `w1-l2`, `finalBoss:'araignee'` dans data/worlds/monde-1.js). Autonome comme le boss du tuto : son état est dans `this.ar`. Elle TRIE : BENNES (les trappes des bras  |
-| 111 | `src/bosses/meteo.js` | Méthodes de GameScene — boss « La Météo » (boss de fin du niveau `w1-l1`, `finalBoss:'meteo'` dans data/worlds/monde-1.js). Autonome comme l'Araignée de tri (bosses/araignee.js) : son état est dans `this.mt`. Elle FAIT L'ORAGE : É |
-| 112 | `src/bosses/reacteur.js` | Méthodes de GameScene — boss « Le Réacteur » (boss de fin du niveau `w1-l3`, `finalBoss:'reacteur'` dans data/worlds/monde-1.js). Autonome comme l'Araignée et la Météo : son état est dans `this.rx`. Il IRRADIE : RAYONNEMENT (le cœ |
-| 113 | `src/bosses/anneau.js` | Méthodes de GameScene — boss « L'Anneau » (boss de fin du niveau `w1-l4`, `finalBoss:'anneau'` dans data/worlds/monde-1.js). Autonome comme l'Araignée, la Météo et le Réacteur : son état est dans `this.an`. Une station orbitale do |
-| 114 | `src/bosses/pdg.js` | Méthodes de GameScene — boss final « Le PDG dans sa tour » (boss de fin du niveau `w1-l5`, `finalBoss:'pdg'` dans data/worlds/monde-1.js). Autonome comme les autres boss de fin : son état est dans `this.pd`. Il a quatre attaques e |
-| 115 | `src/bosses/w2.js` | Méthodes de GameScene — les 5 boss du secteur 2 (La Casse lunaire) : Crabe à scies, Incinérateur, Benne folle, Broyeur, Réparateur en chef (`finalBoss:'crabe'/'incinerateur'/'benne'/'broyeur'/'reparateur'`). Autonomes comme l'Arai |
-| 116 | `src/data/tunables.js` | Registre des réglages internes des boss et mobs spéciaux (éditeur de niveaux, JSON `bossTune`). Les constantes AR / MT / RX / AN / PD / BRAS / PIL / EC restent dans leurs modules ; ce fichier ne liste que leurs NOMBRES réglables |
-| 117 | `src/combat/damage.js` | Méthodes de GameScene — collisions et dégâts sur les ennemis, mort des ennemis. |
-| 118 | `src/ui/hud.js` | Méthodes de GameScene — HUD : secousse, rang de style, barres. |
-| 119 | `src/systems/combo.js` | Méthodes de GameScene — combo et rang de style (multiplicateur d'XP). |
-| 120 | `src/systems/overdrive.js` | Méthodes de GameScene — Overdrive. |
-| 121 | `src/systems/relics-fusions.js` | Méthodes de GameScene — choix de reliques et fusions. |
-| 122 | `src/world/pickups.js` | Méthodes de GameScene — cristaux d'XP, soins, mob doré. |
-| 123 | `src/world/composants.js` | Méthodes de GameScene — composants ◆ : lâchés par les machines détruites, ramassés à l'aimant, comptés dans le HUD (règles : data/composants.js). |
-| 124 | `src/world/meteors.js` | Méthodes de GameScene — météorites. |
-| 125 | `src/events/core.js` | Méthodes de GameScene — planification et déroulement des événements, nébuleuse. |
-| 126 | `src/events/types.js` | Méthodes de GameScene — les différents événements : frappes, couloir, éclipse, EMP, glace, plasma, vortex magnétique. |
-| 127 | `src/events/forces.js` | Méthodes de GameScene — puits de gravité et forces. |
-| 128 | `src/enemies/squads-shields.js` | Méthodes de GameScene — escouades, boucliers ennemis, esquive coordonnée. |
-| 129 | `src/systems/skills.js` | Méthodes de GameScene — compétences actives : ralenti, dernier souffle, foudre en chaîne, updateSkills. |
-| 130 | `src/player/damage.js` | Méthodes de GameScene — dégâts subis par le joueur : armure, bouclier, esquive, réflexion. |
-| 131 | `src/player/skin.js` | Méthodes de GameScene — apparence (teinte) de la camionnette. Les effets qui teintent le vaisseau (dégâts, glace) passent par ici pour ne pas effacer l'apparence choisie. |
-| 132 | `src/player/progression.js` | Méthodes de GameScene — montée de niveau, cartes d'amélioration, palier du vaisseau. |
-| 133 | `src/fx/particles.js` | Méthodes de GameScene — particules : bris de bouclier, traînée de réacteur, impacts. |
-| 134 | `src/fx/juice.js` | JUICE — retour de sensation (« game feel ») centralisé. Trois outils, tous réglés ICI : juiceStop(kind)         arrêt sur image très court (hit-stop) : le temps de jeu se fige ~50-110 ms sur les impacts qui comptent |
-| 135 | `src/main.js` | Point d'entrée : configuration Phaser et démarrage. |
+| 8 | `src/data/w3-data.js` | Données du MONDE 3 (LE CIMETIERE DES CONTRATS) : textes, mobs, boss. Tout est repris des planches validées par Bio (onglet Démo d'ATLAS) : mobs : planche « 6 mobs animés » (07/12) · boss : public/demos/ssx-monde3.html (5 boss) et  |
+| 9 | `src/data/bestiary.js` | Bestiaire : liste des ennemis et sauvegarde. |
+| 10 | `src/data/wave-patterns.js` | Registre commun au jeu et à l'éditeur. Les anciens JSON restent valides. |
+| 11 | `src/data/boss-arrival.js` | Arrivée du boss d'un ordre. Le but de tout ordre est de VAINCRE SON BOSS (plus d'objectif de temps, d'éliminations ou de cristaux). Le boss arrive APRÈS les autres mobs de la timeline : dernière vague + marge, fin du dernier événe |
+| 12 | `src/data/achievements.js` | Succès : paliers, poids, progression et bonus. |
+| 13 | `src/data/balance.js` | Constantes d'équilibrage : dégâts, niveau d'alerte, évolution dans le temps. |
+| 14 | `src/data/composants.js` | Composants ◆ : ce que les machines détruites lâchent en mission (ramassés à l'aimant), et ce que le rapport d'intervention en retient. Victoire : tout le ramassé + la prime AGP (moitié des primes du niveau). Défaite ou abandon : l |
+| 15 | `src/data/rd.js` | Améliorations permanentes : la R&D (4 onglets : CANON, CARCASSE, BOUCLIER, PROPULSEURS) et l'atelier (5 emplacements, améliorations de l'aimant et de l'ordinateur de bord). Règles : |
+| 16 | `src/data/events.js` | Événements aléatoires (EVENT_DEFS). |
+| 17 | `src/data/event-params.js` | — |
+| 18 | `src/data/enemy-stats.js` | Registre des stats de base des ennemis, extrait de spawnOneEnemy (src/enemies/spawning.js), plus les deux apparitions secondaires : splitterMini (combat/damage.js, mort d'un splitter) et mineDeployed (enemies/ai.js deployMine). |
+| 19 | `src/ui/pixel-icons.js` | Icônes pixel : réduit les émojis en 16x16 avec contour. |
+| 20 | `src/ui/ui-icons.js` | Icônes d'interface en pixel art (12x12, dessinées par tools/gen_ui_icons.py) : elles remplacent les glyphes / émojis de l'interface. uiIco('lock', 12)  -> HTML <img> prêt à insérer dans un innerHTML (12 px dans le texte, 24 px pou |
+| 21 | `src/ui/surcharge-fx.js` | Surcharge de la R&D et de l'atelier (règles : data/rd.js, rdSurCap / rdPriceAt ; validée par Bio le 04/12/2026) : ce que les deux écrans partagent (fiches de la R&D, ui/rd-ui.js ; lignes de l'atelier, home/garage.js). |
+| 22 | `src/data/meta.js` | Méta-progression (sauvegarde permanente, clé `ssx_meta_v3`, format `v:4`) : composants ◆ et niveaux d'améliorations R&D / atelier (`niv`, data/rd.js) ; niveau d'alerte de la partie infinie. Les sauvegardes d'avant (v2 { fragments, |
+| 23 | `src/data/worlds.js` | Mondes et niveaux : registre + validation. Un monde = un fichier dans data/worlds/, qui s'enregistre avec registerWorld(). Ajouter un monde = ajouter un fichier + une ligne dans scripts.json. |
+| 24 | `src/data/agp-lore.js` | Univers narratif : AGP (Agence Galactique de Propreté), an 2247. Textes de l'interface, des ordres de mission et des transmissions de N.O.R.M.A. Aucun effet sur le jeu : ce fichier ne contient que des textes d'habillage. Les nivea |
+| 25 | `src/data/level-norma.js` | Réactions de N.O.R.M.A. propres à un ordre de mission (bloc `norma` du JSON du niveau, voir docs/editeur-niveaux.md). Fonctions pures : lisent lvDef, ne touchent ni au DOM ni à la scène. Sans bloc `norma`, tout retombe sur AGP_LIN |
+| 26 | `src/data/worlds/level-data.js` | Généré depuis data/levels/*.json par tools/level_files.py ; ne pas éditer. |
+| 27 | `src/data/worlds/monde-1.js` | Monde 1 — BROUILLON : valeurs provisoires pour tester le moteur (étape 8 du plan : contenu et équilibrage). |
+| 28 | `src/data/worlds/monde-2.js` | Monde 2 — BROUILLON : valeurs provisoires (étape 8 du plan : contenu et équilibrage). Boss de fin : le Dreadnought (6e ordre). La Faucheuse passe au monde 3. |
+| 29 | `src/data/worlds/monde-3.js` | Monde 3 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : La Faucheuse. |
+| 30 | `src/data/worlds/monde-4.js` | Monde 4 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : La Ruche. |
+| 31 | `src/data/worlds/monde-5.js` | Monde 5 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : Le Prisme. |
+| 32 | `src/data/worlds/monde-6.js` | Monde 6 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : Le Kraken. |
+| 33 | `src/data/worlds/monde-7.js` | Monde 7 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : L'Éclipse. |
+| 34 | `src/data/worlds/monde-8.js` | Monde 8 — BROUILLON : valeurs provisoires (nom, thème et niveaux à valider). Boss : L'Hydre (dernier boss du jeu). |
+| 35 | `src/data/world-progress.js` | Progression dans les mondes (sauvegarde permanente, clé ssx_worlds_v1 — incluse dans SAVE_KEYS pour la sauvegarde cloud). On ne stocke que les victoires ; les déverrouillages se déduisent : |
+| 36 | `src/data/tuning-defaults.js` | Réglages par défaut du TUTO (niveau w1-tuto). Ce fichier est écrit à la main ; les modifications faites dans l'éditeur (editor.html) sont enregistrées à part dans data/tuning.js (généré) et se superposent à ces valeurs. Rien à cha |
+| 37 | `src/data/tuning.js` | GÉNÉRÉ par l'éditeur de niveaux (editor.html, bouton EXPORTER) — ne contient que les valeurs qui diffèrent des défauts. Peut aussi être modifié à la main. tuto   : surcharges de TUTO_DEFAULTS (data/tuning-defaults.js) |
+| 38 | `src/data/tuning-apply.js` | Applique les réglages (défauts + surcharges de tuning.js) : TUTO_TUNE = réglages vivants du tuto, les niveaux de WORLDS sont modifiés en place. L'éditeur (editor.html) rappelle applyTuning() à chaque essai ; LEVEL_BASE garde les v |
+| 39 | `src/data/completion.js` | FINITION d'un niveau (en %) : plusieurs objectifs pondérés (somme = 100). On garde le MEILLEUR de chaque objectif sur toutes les parties, donc chaque partie (même perdue) peut faire monter le %. Des paliers (25/50/75/100 %) rappor |
+| 40 | `src/data/ship-skins.js` | Apparences de la camionnette (teintes appliquées par le moteur : aucun fichier image). Choisie dans le HANGAR, sauvegardée sous ssx_skin_v1. Ajouter une apparence = ajouter une ligne ici. `tint` = couleur multipliée sur le sprite  |
+| 41 | `src/data/upgrades.js` | Cartes d'amélioration en cours de partie (UPGRADE_POOL). |
+| 42 | `src/data/relics.js` | Reliques. |
+| 43 | `src/data/pacts-style.js` | Pactes, rangs de style, collection (codex). |
+| 44 | `src/data/fusions.js` | Fusions de cartes. |
+| 45 | `src/gfx/pixel-textures.js` | Génération d'une texture à partir de lignes de pixels. |
+| 46 | `src/gfx/sprite-rows.js` | Sprites pixel dessinés en code (vaisseau, ennemis de base, projectiles). |
+| 47 | `src/gfx/procedural.js` | Textures procédurales : auras de bouclier, cristaux, planètes, nébuleuses, galaxies. |
+| 48 | `src/gfx/boss-art.js` | Sprites 8 bits des boss (BOSS_ART). |
+| 49 | `src/gfx/mob-art.js` | Sprites 8 bits des mobs (MOB_ART, MOB_ART2) et planches de pixels. |
+| 50 | `src/data/bosses.js` | Boss : ordre, PV par niveau d'alerte, phases, définitions (BOSS_DEFS). |
+| 51 | `src/gfx/builders.js` | Construction des textures de boss, mobs et fonds au démarrage. |
+| 52 | `src/gfx/planets.js` | Planètes en pixel art générées en code (aucun fichier image) : sphère éclairée par le haut-gauche, relief ou bandes, palette propre à chaque monde. makePlanetTexture(scene, key, { size, seed, palette:[0xRRGGBB… du plus sombre au p |
+| 53 | `src/audio/music-data.js` | Liste des fichiers de musique (MUSIC_FILES). |
+| 54 | `src/audio/volume.js` | Volumes (VOL). |
+| 55 | `src/audio/sfx-engine.js` | Moteur de sons : classe Sfx (synthèse, lecture des sons enregistrés) et outils de matière. |
+| 56 | `src/audio/sfx-files.js` | Sons enregistrés (SFX_FILES) qui remplacent la version synthétique du même nom. |
+| 57 | `src/audio/sfx-lib.js` | Bibliothèque de sons synthétiques (SFX_LIB) et instance globale sfx. |
+| 58 | `src/core/input-guards.js` | Bloque le zoom de la page, le menu contextuel, et réveille l'audio au premier toucher. |
+| 59 | `src/audio/music.js` | Lecture de la musique : MusicLoop, FileMusic, instance globale music. |
+| 60 | `src/data/image-assets.js` | Planches de sprites chargées depuis assets/sprites (constantes *_B64). |
+| 61 | `src/data/mob-shots.js` | Tirs animés des petits mobs (tourelle, tank, bombardier, shooter, élite, charo, sniper), dans la direction artistique des nouveaux mobs : de la LUMIÈRE additive à la couleur du mob. Fabriqués par sprite-factory/tools/mobshots.py ( |
+| 62 | `src/data/boss-shots.js` | Tirs animés des anciens boss (Dreadnought, Faucheuse, Ruche, Prisme, Kraken, Éclipse, Hydre), dans la direction artistique des nouveaux mobs : de la LUMIÈRE additive à la couleur du boss, qui change à chaque PHASE (1, 2, 3). Fabri |
+| 63 | `src/data/mob-v2.js` | Mobs refaits (monde 2) : grunt, diver, turret, tank, mine, bomber, kamikaze. Le dessin d'origine n'est pas modifié ; on lui ajoute : - fly   : vol vivant (flammes d'origine + voyants rouges/orangés qui pulsent en chenille), images |
+| 64 | `src/data/boss-antenne.js` | Boss du tuto (« Antenne-Mère ») : réglages VISUELS seulement (états d'usure, accroches du feu et de la fumée, effets). Les valeurs de jeu (PV, tirs, dégâts) restent dans TUTO_TUNE.boss. |
+| 65 | `src/data/boss-lights.js` | Jeu de lumières des boss : voyants qui pulsent ou clignotent, balayage radar, gyrophare. Positions en pixels du sprite 512 ; elles suivent le boss et disparaissent avec la pièce qui les porte (masque du sprite). m : 'pulse' (respi |
+| 66 | `src/data/boss-w2.js` | Les 5 boss du secteur 2 (La Casse lunaire, déco rouge/noir « Mars ») : pièces mobiles, jeu de lumières, attaques scriptées. Moteur : bosses/w2.js (état dans `this.w2`). Les scripts d'attaque sont ceux de la page validée par Bio (s |
+| 67 | `src/scenes/BootScene.js` | Scène de chargement : crée toutes les textures et animations. |
+| 68 | `src/data/enemy-art.js` | Table ENEMY_ART : quelle planche/animation pour quel ennemi. |
+| 69 | `src/scenes/GameScene.js` | Scène principale. Les méthodes sont réparties dans les fichiers suivants (mixin). |
+| 70 | `src/scenes/HomeScene.js` | Accueil : décor animé (canvas) + panneaux HTML (#home). Les méthodes sont dans src/home/ (mixin), comme GameScene. Trois pages côte à côte : HANGAR (-1) · CARTE (0, par défaut) · ARBRE (+1). La partie jouable reste GameScene (scèn |
+| 71 | `src/home/background.js` | — |
+| 72 | `src/home/orbital.js` | Route ouverte, inclinée en 3D puis projetée dans le repère logique 400 × 700. Les traits Phaser et les cibles HTML partagent exactement cette projection. |
+| 73 | `src/home/galaxy.js` | Méthodes de HomeScene — carte stellaire : tous les mondes sur une route sinueuse, défilement au doigt avec inertie, voyage en hyperespace, zoom vers un monde, animation de déblocage d'un nouveau monde. |
+| 74 | `src/home/garage.js` | Garage : décor et assemblage des sprites ; les cinq emplacements de l'atelier (data/rd.js) et leurs améliorations s'achètent ici en composants ◆. |
+| 75 | `src/home/ui.js` | Méthodes de HomeScene — panneaux HTML de l'accueil : pages, carte des niveaux, hangar, arbre, lancement. |
+| 76 | `src/world/background.js` | Méthodes de GameScene — fond étoilé, zones de décor, zoom et limites visibles. |
+| 77 | `src/world/bg-monde.js` | Méthodes de GameScene — fonds propres à un monde : la planète du monde reste visible, un décor par niveau (`bg` dans data/worlds/*.js). Fonds du monde 1 : 'horizon' (le bord de la Terre en bas) · 'debris' (la Terre au loin, la Lun |
+| 78 | `src/world/bg-monde2.js` | Méthodes de GameScene — fonds du MONDE 2, MARS PLANETE POUBELLE (même mécanique que world/bg-monde.js : deux conteneurs derrière / devant les étoiles, `w.update` à chaque image). 'quai' (QUAI DE DECHARGEMENT : portique, grues, ben |
+| 79 | `src/world/bg-monde3.js` | Méthodes de GameScene — fonds du MONDE 3, LE CIMETIERE DES CONTRATS (même mécanique que world/bg-monde.js : conteneurs derrière / devant les étoiles, `w.update` à chaque image). Reprise de la planche « fonds du monde 3 » validée p |
+| 80 | `src/world/w3-layer.js` | MONDE 3 — couche d'effets dessinée sur UNE toile (texture `w3fxN`, profondeur 4.5 : au-dessus des mobs, sous les tirs du joueur et le vaisseau). Elle porte, comme sur les planches validées : halos et lumières des mobs, fumée, expl |
+| 81 | `src/ui/dom.js` | Méthodes de GameScene — interface HTML : menus, boutons, écran de départ. |
+| 82 | `src/ui/motion.js` | Animations des menus (GSAP, vendor/gsap.min.js) : retour tactile des boutons, respiration du CTA, entrée des pages, cartes en cascade, compteurs. Tout est sans effet si GSAP est absent ou si le joueur demande moins d'animations (p |
+| 83 | `src/ui/norma.js` | N.O.R.M.A. — assistante administrative embarquée de l'AGP. Elle parle par transmissions courtes (bandeau en haut de l'écran, jamais bloquant), dans l'accueil (bandeau d'information), au début d'une mission, face à un boss, quand l |
+| 84 | `src/ui/pages.js` | Méthodes de GameScene — pages du menu : classement, stats, bestiaire, collection, pactes, succès, pause. |
+| 85 | `src/systems/achievements.js` | Méthodes de GameScene — succès en cours de partie : kills, paliers, notifications. |
+| 86 | `src/fx/effects.js` | Méthodes de GameScene — effets : explosion kamikaze, toiles, explosions de mort. |
+| 87 | `src/ui/rd-ui.js` | Méthodes de GameScene — page R&D (page de droite de l'accueil) : quatre intercalaires (CANON, CARCASSE, BOUCLIER, PROPULSEURS), une fiche par amélioration (data/rd.js). Chaque fiche : effet, niveau acheté / plafond actuel, bonus t |
+| 88 | `src/game/run.js` | Méthodes de GameScene — cycle d'une partie : démarrage, reprise, fin, mort du joueur. |
+| 89 | `src/game/level.js` | Méthodes de GameScene — niveaux des mondes : objectif, événements du niveau, victoire. `this.lvDef` = définition du niveau en cours (data/worlds), null pour l'ancienne partie infinie (bouton DEMARRER, bac à sable). |
+| 90 | `src/game/tuto.js` | Méthodes de GameScene — TUTO (`w1-tuto`, avant le niveau 1 / bouton DEV) : 3 étapes pédagogiques (bouger, tirer, boss), satellites + débris, boss satellite. Une seule boîte de consigne : N.O.R.M.A. (ui/norma.js). La FINITION (%) d |
+| 91 | `src/game/tuto-boss-fx.js` | Méthodes de GameScene — HABILLAGE VISUEL du boss du tuto (Antenne-Mère) : sprite « vivant », 4 états d'usure, feu et fumée accrochés aux trous, éclats découpés dans le sprite, tirs en boules d'énergie animées, charge du canon, exp |
+| 92 | `src/fx/boss-lights.js` | Méthodes de GameScene — JEU DE LUMIÈRES des boss (voyants, radar, gyrophare). Les définitions sont dans data/boss-lights.js. Usage : `const L = this.blInit('meteo')` à la création du boss, `this.blUpdate(L, delta, { toWorld, solid |
+| 93 | `src/dev/sandbox.js` | Méthodes de GameScene — bac à sable DEV et HUD des événements. |
+| 94 | `src/dev/editor-hook.js` | Pont entre le jeu et l'éditeur de niveaux (editor.html). Inactif sans ?edit dans l'URL. ?edit=play : aperçu jouable dans l'éditeur   ·   ?edit=bot : jeu caché où tourne le joueur automatique (tools/sim/bot.js) |
+| 95 | `src/dev/lab.js` | Laboratoire de test des niveaux (docs/superpowers/specs/2026-10-29-laboratoire-de-test-design.md). Réservé au serveur local (tools/serve.py). - accueil normal : un bouton LABORATOIRE (si /__editor/ping répond) ouvre l'accueil en m |
+| 96 | `src/game/loop.js` | Méthodes de GameScene — boucle principale update(). |
+| 97 | `src/game/difficulty.js` | Méthodes de GameScene — difficulté : cadence d'apparition, niveau d'alerte, multiplicateurs de PV et de dégâts. |
+| 98 | `src/player/weapons.js` | Méthodes de GameScene — armes du joueur : tirs, missiles, drone, nuke, ciblage. |
+| 99 | `src/enemies/spawning.js` | Méthodes de GameScene — apparition des ennemis et des vagues. |
+| 100 | `src/enemies/ai.js` | Méthodes de GameScene — comportement des ennemis : déplacement, tirs, esquive, mines, bombes, soigneur. |
+| 101 | `src/enemies/mob-shots.js` | Méthodes de GameScene — tirs animés des petits mobs (données : data/mob-shots.js). Même mécanique que l'orbe des satellites : tête vers l'avant, additif, collision en cercle sur la tête. |
+| 102 | `src/enemies/mob-fx.js` | Méthodes de GameScene — effets de tir des mobs refaits (turret, tank, bomber) : lueur de charge un peu avant le tir, éclair au moment du tir. L'effet est un sprite posé PAR-DESSUS le mob (couche d'effet seule, centrée sur le sprit |
+| 103 | `src/enemies/mob-wear.js` | Méthodes de GameScene — usure des mobs refaits du monde 2 (data/mob-v2.js : grunt, diver, turret, tank, mine, bomber, kamikaze). Chaque état est un VRAI dessin animé (planche m_<type>_dmg, une ligne par état : abîmé, très abîmé, e |
+| 104 | `src/enemies/bras.js` | Méthodes de GameScene — mob « Bras écartés » (type 'bras') : coque à quatre perches qui chargent en bleu et tirent des orbes bleues. 4 états d'usure dessinés (planche brasSheet) selon la vie ; une perche arrachée ne tire plus ; à  |
+| 105 | `src/enemies/pilleur.js` | Méthodes de GameScene — mob « Le Pilleur de cristaux » (type 'pilleur', niveau `w1-l3`). Drone-collecteur : sa trappe dorsale s'ouvre, il ASPIRE les cristaux qui passent à portée (ceux que tu voulais ramasser), chaque cristal aval |
+| 106 | `src/enemies/eclaireur.js` | Méthodes de GameScene — mob « L'Éclaireur de patrouille » (type 'eclaireur', niveau `w1-l4`, et lancé par les baies du boss L'Anneau). Drone-œil : il patrouille en balayant le sol d'un projecteur violet (dont le bout s'estompe en  |
+| 107 | `src/enemies/w3-mobs.js` | Méthodes de GameScene — les 6 mobs du MONDE 3 (types 'w3araignee', 'w3radie', 'w3huissier', 'w3forfait' (+ ses options 'w3forfaitMini'), 'w3embaumeur', 'w3porte'). Reprise fidèle de la planche « 6 mobs animés » validée par Bio le  |
+| 108 | `src/game/intro.js` | Méthodes de GameScene — cinématique d'intro : décollage depuis la Terre. |
+| 109 | `src/audio/scene-audio.js` | Méthodes de GameScene — sons de mort et ambiance musicale selon la situation. |
+| 110 | `src/bosses/core.js` | Méthodes de GameScene — boss : apparition, phases, tirs, barre de vie, victoire. |
+| 111 | `src/bosses/boss-shots.js` | Méthodes de GameScene — tirs animés des anciens boss (données : data/boss-shots.js). |
+| 112 | `src/bosses/parts.js` | Méthodes de GameScene — pièces de boss : tentacules, têtes, dégâts par pièce, repousse. |
+| 113 | `src/bosses/ai.js` | Méthodes de GameScene — IA spécifique de chaque boss (dread, faucheuse, ruche, prisme, kraken, éclipse, hydre). |
+| 114 | `src/bosses/araignee.js` | Méthodes de GameScene — boss « Araignée de tri » (boss du niveau `w1-l2`, `finalBoss:'araignee'` dans data/worlds/monde-1.js). Autonome comme le boss du tuto : son état est dans `this.ar`. Elle TRIE : BENNES (les trappes des bras  |
+| 115 | `src/bosses/meteo.js` | Méthodes de GameScene — boss « La Météo » (boss de fin du niveau `w1-l1`, `finalBoss:'meteo'` dans data/worlds/monde-1.js). Autonome comme l'Araignée de tri (bosses/araignee.js) : son état est dans `this.mt`. Elle FAIT L'ORAGE : É |
+| 116 | `src/bosses/reacteur.js` | Méthodes de GameScene — boss « Le Réacteur » (boss de fin du niveau `w1-l3`, `finalBoss:'reacteur'` dans data/worlds/monde-1.js). Autonome comme l'Araignée et la Météo : son état est dans `this.rx`. Il IRRADIE : RAYONNEMENT (le cœ |
+| 117 | `src/bosses/anneau.js` | Méthodes de GameScene — boss « L'Anneau » (boss de fin du niveau `w1-l4`, `finalBoss:'anneau'` dans data/worlds/monde-1.js). Autonome comme l'Araignée, la Météo et le Réacteur : son état est dans `this.an`. Une station orbitale do |
+| 118 | `src/bosses/pdg.js` | Méthodes de GameScene — boss final « Le PDG dans sa tour » (boss de fin du niveau `w1-l5`, `finalBoss:'pdg'` dans data/worlds/monde-1.js). Autonome comme les autres boss de fin : son état est dans `this.pd`. Il a quatre attaques e |
+| 119 | `src/bosses/w2.js` | Méthodes de GameScene — les 5 boss du secteur 2 (La Casse lunaire) : Crabe à scies, Incinérateur, Benne folle, Broyeur, Réparateur en chef (`finalBoss:'crabe'/'incinerateur'/'benne'/'broyeur'/'reparateur'`). Autonomes comme l'Arai |
+| 120 | `src/bosses/w3.js` | Méthodes de GameScene — les boss du MONDE 3 (`finalBoss` : 'greffier' / 'coffre' / 'ossuaire' / 'balance' / 'orgue' pour les ordres 1 à 5, 'faucheuse3' pour l'ordre final). Reprise fidèle des planches validées par Bio (ATLAS publi |
+| 121 | `src/data/tunables.js` | Registre des réglages internes des boss et mobs spéciaux (éditeur de niveaux, JSON `bossTune`). Les constantes AR / MT / RX / AN / PD / BRAS / PIL / EC restent dans leurs modules ; ce fichier ne liste que leurs NOMBRES réglables |
+| 122 | `src/combat/damage.js` | Méthodes de GameScene — collisions et dégâts sur les ennemis, mort des ennemis. |
+| 123 | `src/ui/hud.js` | Méthodes de GameScene — HUD : secousse, rang de style, barres. |
+| 124 | `src/systems/combo.js` | Méthodes de GameScene — combo et rang de style (multiplicateur d'XP). |
+| 125 | `src/systems/overdrive.js` | Méthodes de GameScene — Overdrive. |
+| 126 | `src/systems/relics-fusions.js` | Méthodes de GameScene — choix de reliques et fusions. |
+| 127 | `src/world/pickups.js` | Méthodes de GameScene — cristaux d'XP, soins, mob doré. |
+| 128 | `src/world/composants.js` | Méthodes de GameScene — composants ◆ : lâchés par les machines détruites, ramassés à l'aimant, comptés dans le HUD (règles : data/composants.js). |
+| 129 | `src/world/meteors.js` | Méthodes de GameScene — météorites. |
+| 130 | `src/events/core.js` | Méthodes de GameScene — planification et déroulement des événements, nébuleuse. |
+| 131 | `src/events/types.js` | Méthodes de GameScene — les différents événements : frappes, couloir, éclipse, EMP, glace, plasma, vortex magnétique. |
+| 132 | `src/events/forces.js` | Méthodes de GameScene — puits de gravité et forces. |
+| 133 | `src/events/w3-events.js` | Méthodes de GameScene — les 5 événements du MONDE 3, un par ordre (validés par Bio le 05/12, planche « monde 3 », sprite-factory/assets/images/mobw3anim/planche_ssx-monde3_boss15.html) : 'toile'    TOILE MORTELLE : des toiles d'ar |
+| 134 | `src/enemies/squads-shields.js` | Méthodes de GameScene — escouades, boucliers ennemis, esquive coordonnée. |
+| 135 | `src/systems/skills.js` | Méthodes de GameScene — compétences actives : ralenti, dernier souffle, foudre en chaîne, updateSkills. |
+| 136 | `src/player/damage.js` | Méthodes de GameScene — dégâts subis par le joueur : armure, bouclier, esquive, réflexion. |
+| 137 | `src/player/skin.js` | Méthodes de GameScene — apparence (teinte) de la camionnette. Les effets qui teintent le vaisseau (dégâts, glace) passent par ici pour ne pas effacer l'apparence choisie. |
+| 138 | `src/player/progression.js` | Méthodes de GameScene — montée de niveau, cartes d'amélioration, palier du vaisseau. |
+| 139 | `src/fx/particles.js` | Méthodes de GameScene — particules : bris de bouclier, traînée de réacteur, impacts. |
+| 140 | `src/fx/juice.js` | JUICE — retour de sensation (« game feel ») centralisé. Trois outils, tous réglés ICI : juiceStop(kind)         arrêt sur image très court (hit-stop) : le temps de jeu se fige ~50-110 ms sur les impacts qui comptent |
+| 141 | `src/main.js` | Point d'entrée : configuration Phaser et démarrage. |
 
-**135 fichiers listés** (+ `src/boot.js`, chargeur). Les tailles et numéros de ligne ne sont volontairement pas affichés : ils changeraient à chaque modification et provoqueraient des conflits entre collaborateurs (retrouver un nom avec Grep).
+**141 fichiers listés** (+ `src/boot.js`, chargeur). Les tailles et numéros de ligne ne sont volontairement pas affichés : ils changeraient à chaque modification et provoqueraient des conflits entre collaborateurs (retrouver un nom avec Grep).
 
 ## Détail par fichier
 
@@ -180,6 +186,10 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 **`player-stats.js`** — Statistiques de départ du joueur (makeDefaultStats).
 
 - Définit : `makeDefaultStats`, `applyGlobalGear`, `computeStartingStatsPreview`
+
+**`w3-data.js`** — Données du MONDE 3 (LE CIMETIERE DES CONTRATS) : textes, mobs, boss. Tout est repris des planches validées par Bio (onglet Démo d'ATLAS) : mobs : planche « 6 mobs animés » (07/12) · boss : public/demos/ssx-monde3.html (5 boss) et 
+
+- Définit : `W3_TXT`, `W3_MOB_K`, `W3_MOBS`, `W3_SHARDS`, `W3_BOSSES`, `W3_BOSS_META`, `W3_FAU_META`, `W3_DECOR`, `w3Textures`
 
 **`bestiary.js`** — Bestiaire : liste des ennemis et sauvegarde.
 
@@ -353,7 +363,7 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 
 **`hud.js`** — Méthodes de GameScene — HUD : secousse, rang de style, barres.
 
-- Méthodes ajoutées à `GameScene` (mixin) : `shakeHud`, `updateStyleHud`, `hudFlash`, `updateHud`
+- Méthodes ajoutées à `GameScene` (mixin) : `shakeHud`, `updateStyleHud`, `hudFlash`, `updatePoisonHud`, `updateHud`
 
 ### `src/data/worlds/`
 
@@ -507,6 +517,16 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 - Définit : `WBG2_CLUSTERS`, `wbg2WallEdge`
 - Méthodes ajoutées à `GameScene` (mixin) : `wbg2Poly`, `wbg2PaintCrate`, `wbg2PaintScrap`, `wbg2PaintSign`, `wbg2PaintLattice`, `wbg2PaintMars`, `wbg2PaintLamp`, `wbg2Lamp`, `wbg2LampAt`, `wbg2PaintScan`, `wbg2PaintCrane`, `wbg2Steam`, `wbg2SteamEmit`, `wbg2SteamUpdate`, `wbgBuild_quai`, `wbg2PaintBelt`, `wbg2PaintCone`, `wbgBuild_tri`, `wbg2PaintPlate`, `wbg2PaintCube`, `wbgBuild_compactage`, `wbg2PaintWall`, `wbg2PaintBeam`, `wbg2PaintCrystal`, `wbgBuild_benne`, `wbg2PaintGear`, `wbg2PaintSaw`, `wbg2PaintChain`, `wbg2PaintJaw`, `wbgBuild_broyeur`
 
+**`bg-monde3.js`** — Méthodes de GameScene — fonds du MONDE 3, LE CIMETIERE DES CONTRATS (même mécanique que world/bg-monde.js : conteneurs derrière / devant les étoiles, `w.update` à chaque image). Reprise de la planche « fonds du monde 3 » validée p
+
+- Définit : `WBG3_TOMBS`, `WBG3`, `WBG3_SIDE`
+- Méthodes ajoutées à `GameScene` (mixin) : `wbg3Shade`, `wbg3Tex`, `wbg3Build`, `wbg3Far`, `wbg3Near`, `wbgBuild_registre`, `wbgBuild_archives`, `wbgBuild_fosse`, `wbgBuild_audit`, `wbgBuild_cortege`, `wbgBuild_mausolee`
+
+**`w3-layer.js`** — MONDE 3 — couche d'effets dessinée sur UNE toile (texture `w3fxN`, profondeur 4.5 : au-dessus des mobs, sous les tirs du joueur et le vaisseau). Elle porte, comme sur les planches validées : halos et lumières des mobs, fumée, expl
+
+- Définit : `W3_ROT_H`, `W3FX`
+- Méthodes ajoutées à `GameScene` (mixin) : `w3Reset`, `w3Layer`, `w3Update`, `w3PoisonExpose`, `w3PoisonStep`, `w3PoisonHalo`, `w3RotSurface`, `w3RotStep`
+
 **`pickups.js`** — Méthodes de GameScene — cristaux d'XP, soins, mob doré.
 
 - Méthodes ajoutées à `GameScene` (mixin) : `spawnGemAt`, `spawnGolden`, `goldJackpot`, `onCollectGem`, `onCollectHeal`, `spawnGemBurst`
@@ -568,7 +588,7 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 
 **`level.js`** — Méthodes de GameScene — niveaux des mondes : objectif, événements du niveau, victoire. `this.lvDef` = définition du niveau en cours (data/worlds), null pour l'ancienne partie infinie (bouton DEMARRER, bac à sable).
 
-- Méthodes ajoutées à `GameScene` (mixin) : `levelInit`, `levelBossDown`, `levelUpdate`, `lvWarmup`, `levelSpawnWave`, `levelZoom`, `levelProgress`, `levelComp`, `levelWin`
+- Méthodes ajoutées à `GameScene` (mixin) : `levelInit`, `levelBossDown`, `levelUpdate`, `lvWarmup`, `levelSpawnWave`, `levelZoom`, `levelProgress`, `levelComp`, `levelWin`, `levelWinStep`
 
 **`tuto.js`** — Méthodes de GameScene — TUTO (`w1-tuto`, avant le niveau 1 / bouton DEV) : 3 étapes pédagogiques (bouger, tirer, boss), satellites + débris, boss satellite. Une seule boîte de consigne : N.O.R.M.A. (ui/norma.js). La FINITION (%) d
 
@@ -659,6 +679,9 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 - Définit : `EC`
 - Méthodes ajoutées à `GameScene` (mixin) : `ecInit`, `ecP`, `ecPix`, `ecSolid`, `ecWAlive`, `ecFx`, `ecUpdate`, `ecStep`, `ecSfx`, `ecVolley`, `ecSummon`, `ecDraw`, `ecLockUpdate`, `ecPiece`, `ecLaunch`, `ecShards`, `ecWound`, `ecDeath`
 
+**`w3-mobs.js`** — Méthodes de GameScene — les 6 mobs du MONDE 3 (types 'w3araignee', 'w3radie', 'w3huissier', 'w3forfait' (+ ses options 'w3forfaitMini'), 'w3embaumeur', 'w3porte'). Reprise fidèle de la planche « 6 mobs animés » validée par Bio le 
+
+
 **`squads-shields.js`** — Méthodes de GameScene — escouades, boucliers ennemis, esquive coordonnée.
 
 - Méthodes ajoutées à `GameScene` (mixin) : `coordRole`, `coordResist`, `leadAngle`, `squadShift`, `shieldShatter`, `auraTexFor`, `enemyOnScreenLoose`, `updateEnemyShields`, `updateDodge`, `updateSquads`
@@ -709,6 +732,9 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 **`w2.js`** — Méthodes de GameScene — les 5 boss du secteur 2 (La Casse lunaire) : Crabe à scies, Incinérateur, Benne folle, Broyeur, Réparateur en chef (`finalBoss:'crabe'|'incinerateur'|'benne'|'broyeur'|'reparateur'`). Autonomes comme l'Arai
 
 
+**`w3.js`** — Méthodes de GameScene — les boss du MONDE 3 (`finalBoss` : 'greffier' | 'coffre' | 'ossuaire' | 'balance' | 'orgue' pour les ordres 1 à 5, 'faucheuse3' pour l'ordre final). Reprise fidèle des planches validées par Bio (ATLAS publi
+
+
 ### `src/combat/`
 
 **`damage.js`** — Méthodes de GameScene — collisions et dégâts sur les ennemis, mort des ennemis.
@@ -728,6 +754,9 @@ L'ordre est celui de `src/scripts.json` : un fichier ne peut utiliser au démarr
 **`forces.js`** — Méthodes de GameScene — puits de gravité et forces.
 
 - Méthodes ajoutées à `GameScene` (mixin) : `addWell`, `removeWell`, `clearWells`, `updateForces`
+
+**`w3-events.js`** — Méthodes de GameScene — les 5 événements du MONDE 3, un par ordre (validés par Bio le 05/12, planche « monde 3 », sprite-factory/assets/images/mobw3anim/planche_ssx-monde3_boss15.html) : 'toile'    TOILE MORTELLE : des toiles d'ar
+
 
 ### `src/`
 

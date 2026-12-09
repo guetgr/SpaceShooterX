@@ -185,6 +185,8 @@ mixin(GameScene, {
       e.x = e.baseX + Math.sin(e.wobble/1100 + e.ph)*24; e.rotation = Math.sin(e.wobble/1600 + e.ph)*0.2;
       const f = e.hp / e.maxHp, fr = f > 0.8 ? 0 : f > 0.62 ? 1 : f > 0.46 ? 2 : f > 0.32 ? 3 : f > 0.18 ? 4 : 5;      // l'état du satellite suit sa vie
       if (e._fr !== fr){ e._fr = fr; e.setFrame(fr); }
+    } else if (e._w3){                  // monde 3 (enemies/w3-mobs.js)
+      this.w3MobUpdate(e, delta);
     } else if (e.enemyType === 'bras'){
       this.brasUpdate(e, delta);
     } else if (e.enemyType === 'pilleur'){

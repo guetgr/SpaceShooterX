@@ -74,9 +74,9 @@
   };
 
   // boss de fin / mobs spéciaux -> id du registre TUNABLES (src/data/tunables.js)
-  const BOSS_TUNE_ID = { araignee:'ar', meteo:'mt', reacteur:'rx', anneau:'an', pdg:'pd', crabe:'cb', incinerateur:'ic', benne:'bn', broyeur:'by', reparateur:'rp' };
+  const BOSS_TUNE_ID = { araignee:'ar', meteo:'mt', reacteur:'rx', anneau:'an', pdg:'pd', crabe:'cb', incinerateur:'ic', benne:'bn', broyeur:'by', reparateur:'rp', greffier:'gf', coffre:'cs', ossuaire:'os', balance:'bl', orgue:'og', faucheuse3:'fc' };
   const MOB_TUNE_ID = { bras:'bras', pilleur:'pil', eclaireur:'ec' };
-  const TUNE_LABEL = { ar:'Araignée de tri', mt:'La Météo', rx:'Le Réacteur', an:'L\'Anneau', pd:'Le PDG dans sa tour', cb:'Le Crabe à scies', ic:"L'Incinérateur", bn:'La Benne folle', by:'Le Broyeur', rp:'Le Réparateur en chef', bras:'Bras écartés', pil:'Pilleur de cristaux', ec:'Éclaireur de patrouille' };
+  const TUNE_LABEL = { ar:'Araignée de tri', mt:'La Météo', rx:'Le Réacteur', an:'L\'Anneau', pd:'Le PDG dans sa tour', cb:'Le Crabe à scies', ic:"L'Incinérateur", bn:'La Benne folle', by:'Le Broyeur', rp:'Le Réparateur en chef', gf:'Le Greffier', cs:'Le Coffre scellé', os:'L\'Ossuaire', bl:'La Balance', og:'L\'Orgue funèbre', fc:'La Faucheuse', bras:'Bras écartés', pil:'Pilleur de cristaux', ec:'Éclaireur de patrouille' };
   const NORMA_POOL_LABEL = { start:'Début de mission', boss:'Arrivée du boss', progress:'Avancement', banter:'Vannes', lowhp:'Coque faible', win:'Victoire', lose:'Défaite' };
   const NORMA_WHEN = [['levelStart', 'Début de mission'], ['time', 'À une date (s)'], ['eventStart', 'Début d\'un événement'], ['eventEnd', 'Fin d\'un événement'], ['bossStart', 'Arrivée du boss'], ['win', 'Victoire'], ['lose', 'Défaite']];
   const NORMA_TUTO_KEYS = ['move', 'shoot', 'boss', 'aim', 'ring', 'p2', 'p3', 'win', 'lose'];
@@ -114,7 +114,7 @@
   const evName = (catalogs, kind)=> { const e = ((catalogs && catalogs.eventCatalog) || []).find(x=> x.id === kind); return e ? e.name : kind; };
 
   // types connus d'ENEMY_STATS (src/data/enemy-stats.js) : repli quand mobCatalog est absent (le test vérifie l'égalité avec le registre)
-  const KNOWN_MOBS = ['grunt', 'shooter', 'drone', 'tank', 'swarmer', 'diver', 'turret', 'splitter', 'splitterMini', 'shieldedGrunt', 'mine', 'sat', 'satgun', 'bras', 'pilleur', 'eclaireur', 'bomber', 'sniper', 'healer', 'ghost', 'elite', 'mothership', 'vortex', 'golden', 'kamikaze', 'spider', 'mineDeployed', 'charo'];
+  const KNOWN_MOBS = ['grunt', 'shooter', 'drone', 'tank', 'swarmer', 'diver', 'turret', 'splitter', 'splitterMini', 'shieldedGrunt', 'mine', 'sat', 'satgun', 'bras', 'pilleur', 'eclaireur', 'bomber', 'sniper', 'healer', 'ghost', 'elite', 'mothership', 'vortex', 'golden', 'kamikaze', 'spider', 'mineDeployed', 'charo', 'w3araignee', 'w3radie', 'w3huissier', 'w3forfait', 'w3forfaitMini', 'w3embaumeur', 'w3porte'];
   function mobTypes(doc, catalogs){
     const cat = (catalogs && catalogs.mobCatalog) || [], known = cat.length ? cat.map(m=> m.type) : KNOWN_MOBS, seen = [];
     (doc.spawns || []).concat(doc.waves || []).forEach(r=>{ if (r && typeof r.type === 'string' && known.indexOf(r.type) >= 0 && seen.indexOf(r.type) < 0) seen.push(r.type); });

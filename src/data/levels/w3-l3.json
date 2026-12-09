@@ -9,8 +9,8 @@
   },
   "events": [
     {
-      "kind": "goldrush",
-      "at": 15
+      "kind": "puanteur",
+      "at": 22
     }
   ],
   "world": "w3",
@@ -20,117 +20,39 @@
   "spawnClock": "difficulty",
   "spawns": [
     {
-      "type": "grunt",
-      "from": -1,
-      "w": 38
+      "type": "w3araignee",
+      "from": 0,
+      "w": 30
     },
     {
-      "type": "diver",
-      "from": 8,
-      "w": 16
+      "type": "w3radie",
+      "from": 0,
+      "w": 24
     },
     {
-      "type": "shooter",
-      "from": 12,
-      "w": 22
+      "type": "w3huissier",
+      "from": 0,
+      "w": 20
     },
     {
-      "type": "turret",
-      "from": 20,
-      "w": 12
-    },
-    {
-      "type": "drone",
-      "from": 28,
-      "w": 16
-    },
-    {
-      "type": "splitter",
-      "from": 35,
-      "w": 14
-    },
-    {
-      "type": "shieldedGrunt",
-      "from": 45,
-      "w": 12
-    },
-    {
-      "type": "mine",
-      "from": 50,
-      "w": 10
-    },
-    {
-      "type": "tank",
-      "from": 55,
-      "w": 12
-    },
-    {
-      "type": "bomber",
-      "from": 65,
-      "w": 12
-    },
-    {
-      "type": "sniper",
-      "from": 75,
-      "w": 10
-    },
-    {
-      "type": "swarmer",
-      "from": 80,
+      "type": "w3forfait",
+      "from": 0,
       "w": 18
-    },
-    {
-      "type": "healer",
-      "from": 95,
-      "w": 9
-    },
-    {
-      "type": "ghost",
-      "from": 110,
-      "w": 12
-    },
-    {
-      "type": "elite",
-      "from": 130,
-      "w": 8
-    },
-    {
-      "type": "mothership",
-      "from": 140,
-      "w": 8
-    },
-    {
-      "type": "vortex",
-      "from": 150,
-      "w": 7
-    },
-    {
-      "type": "charo",
-      "from": 100,
-      "w": 11
-    },
-    {
-      "type": "kamikaze",
-      "from": 22,
-      "w": 14
-    },
-    {
-      "type": "spider",
-      "from": 30,
-      "w": 11
     }
   ],
-  "bg": null,
+  "bg": "fosse",
   "intro": null,
-  "boss": "dread",
-  "finalBoss": null,
-  "bossName": null,
+  "boss": null,
+  "finalBoss": "ossuaire",
+  "bossName": "L'OSSUAIRE",
+  "maxMobs": 7,
+  "spawnPace": 1.5,
   "hpMul": 1,
   "dmgMul": 1,
   "timelineOnly": 0,
   "zoom": {
     "start": 1.31,
-    "end": 0.8400000000000001,
+    "end": 0.84,
     "seconds": 70
   },
   "ambient": {

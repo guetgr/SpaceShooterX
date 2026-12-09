@@ -63,7 +63,7 @@ Object.keys(c4.TUNABLES).forEach(id=> { tunablesCatalog[id] = c4.TUNABLES[id].ma
 
 const files = fs.readdirSync(path.join(SRC, 'data/levels')).filter(f=> /^w\d-.*\.json$/.test(f));
 const documents = {}; files.forEach(f=> { const d = JSON.parse(fs.readFileSync(path.join(SRC, 'data/levels', f), 'utf8')); documents[d.id] = d; });
-assert.strictEqual(Object.keys(documents).length, 42);
+assert.strictEqual(Object.keys(documents).length, 43);
 
 /* ---------- contexte de l'éditeur ---------- */
 const ctx = { document, console, JSON, Math, Object, Array, String, Number, Error, isFinite };

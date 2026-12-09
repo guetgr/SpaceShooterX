@@ -32,3 +32,5 @@ const ENEMY_ART = {
   eclaireur:{ tex:'ecSheet', scale:0.27, anim:null, flipY:false, body:[330,300], boomTex:'anFxBoomM', boom:'anBoomM', boomScale:0.8 },                          // « L'Éclaireur de patrouille » : drone-œil dont le projecteur te repère et te verrouille (enemies/eclaireur.js)
   sniper:  { tex:'sniperIdle',  scale:0.55,  anim:'sniperFly',   body:[90,110], boomTex:'sniperExpl',     boom:'explodeSniper',  boomScale:0.5, bulletTex:'sniperBullet', bulletScale:0.45 },
 };
+// monde 3 : planches animées w3a_<id> (cases de 110 px, déjà dans le sens du jeu) ; échelle, explosion et tirs gérés par enemies/w3-mobs.js (pas de boomTex : l'explosion est dessinée)
+Object.keys(W3_MOBS).forEach(k=>{ ENEMY_ART[k] = { tex:'w3a_' + W3_MOBS[k].id, scale:1, anim:null, flipY:false, body:W3_MOBS[k].body }; });

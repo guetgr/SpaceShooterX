@@ -617,6 +617,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `levelUp` | méthode | `src/player/progression.js` | `GameScene` |
 | `levelUpdate` | méthode | `src/game/level.js` | `GameScene` |
 | `levelWin` | méthode | `src/game/level.js` | `GameScene` |
+| `levelWinStep` | méthode | `src/game/level.js` | `GameScene` |
 | `levelZoom` | méthode | `src/game/level.js` | `GameScene` |
 | `load` | méthode | `src/audio/music.js` | `FileMusic` |
 | `loadFiles` | méthode | `src/audio/sfx-engine.js` | `Sfx` |
@@ -1229,6 +1230,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `updateNebula` | méthode | `src/events/core.js` | `GameScene` |
 | `updateOrbitalUi` | méthode | `src/home/orbital.js` | `HomeScene` |
 | `updateOverdrive` | méthode | `src/systems/overdrive.js` | `GameScene` |
+| `updatePoisonHud` | méthode | `src/ui/hud.js` | `GameScene` |
 | `updateSettingsLabels` | méthode | `src/ui/dom.js` | `GameScene` |
 | `updateShipDamage` | méthode | `src/player/damage.js` | `GameScene` |
 | `updateShipTier` | méthode | `src/player/progression.js` | `GameScene` |
@@ -1260,6 +1262,25 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `W2_CRABE_B64` | const | `src/data/image-assets.js` |  |
 | `W2_INCINERATEUR_B64` | const | `src/data/image-assets.js` |  |
 | `W2_REPARATEUR_B64` | const | `src/data/image-assets.js` |  |
+| `W3_BOSS_META` | const | `src/data/w3-data.js` |  |
+| `W3_BOSSES` | const | `src/data/w3-data.js` |  |
+| `W3_DECOR` | const | `src/data/w3-data.js` |  |
+| `W3_FAU_META` | const | `src/data/w3-data.js` |  |
+| `W3_MOB_K` | const | `src/data/w3-data.js` |  |
+| `W3_MOBS` | const | `src/data/w3-data.js` |  |
+| `W3_ROT_H` | const | `src/world/w3-layer.js` |  |
+| `W3_SHARDS` | const | `src/data/w3-data.js` |  |
+| `W3_TXT` | const | `src/data/w3-data.js` |  |
+| `W3FX` | const | `src/world/w3-layer.js` |  |
+| `w3Layer` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonExpose` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonHalo` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonStep` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3Reset` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3RotStep` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3RotSurface` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3Textures` | fonction | `src/data/w3-data.js` |  |
+| `w3Update` | méthode | `src/world/w3-layer.js` | `GameScene` |
 | `WARMUP_GROUP` | const | `src/data/boss-arrival.js` |  |
 | `WARMUP_GROUP_MS` | const | `src/data/boss-arrival.js` |  |
 | `warpPulse` | méthode | `src/home/galaxy.js` | `HomeScene` |
@@ -1292,16 +1313,30 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `wbg2SteamEmit` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbg2SteamUpdate` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbg2WallEdge` | fonction | `src/world/bg-monde2.js` |  |
+| `WBG3` | const | `src/world/bg-monde3.js` |  |
+| `WBG3_SIDE` | const | `src/world/bg-monde3.js` |  |
+| `WBG3_TOMBS` | const | `src/world/bg-monde3.js` |  |
+| `wbg3Build` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Far` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Near` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Shade` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Tex` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgAtmosphere` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_archives` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbgBuild_audit` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_benne` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgBuild_broyeur` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgBuild_compactage` | méthode | `src/world/bg-monde2.js` | `GameScene` |
+| `wbgBuild_cortege` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_cristaux` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_debris` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_direction` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_fosse` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_horizon` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_mausolee` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_patrouille` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_quai` | méthode | `src/world/bg-monde2.js` | `GameScene` |
+| `wbgBuild_registre` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_station` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_tri` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgEarthTexture` | méthode | `src/world/bg-monde.js` | `GameScene` |
@@ -1325,4 +1360,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1318 symboles.
+1353 symboles.

@@ -117,7 +117,7 @@ mixin(GameScene, {
           enemy.clearTint();
           this.shieldShatter(enemy, false); enemy._shInv = this.time.now + 2000;
           sfx.shieldBreak({ pan:this.panOf(enemy.x) });
-        } else if (enemy.setTint){ enemy.setTint(0x666677); enemy.shieldDown = true; sfx.shieldBreak({ pan:this.panOf(enemy.x) }); }
+        } else if (enemy.setTint && !enemy._w3){ enemy.setTint(0x666677); enemy.shieldDown = true; sfx.shieldBreak({ pan:this.panOf(enemy.x) }); }
       }
       return;
     }
@@ -166,6 +166,7 @@ mixin(GameScene, {
     if (enemy.enemyType === 'bras') this.brasDeath(enemy);
     if (enemy.enemyType === 'pilleur') this.pilDeath(enemy);
     if (enemy.enemyType === 'eclaireur') this.ecDeath(enemy);
+    if (enemy._w3) this.w3MobDeath(enemy);                 // monde 3 : explosion dessinée (enemies/w3-mobs.js)
     // SANGSUE: un kill à proximité du vaisseau soigne une petite zone autour de lui
     if (this.sangsueOwned && this.player.active){
       const radius = 90 + (this.stats.sangsueRadiusBonus||0);
@@ -180,7 +181,7 @@ mixin(GameScene, {
     const deathArt = ENEMY_ART[enemy.enemyType];
     const nowB = this.time.now;
     if (nowB - (this._boomT || 0) > 100){ this._boomT = nowB; this._boomN = 0; }
-    if (deathArt && (isBoss || this._boomN++ < 10)){            // budget d'animations d'explosion par 100 ms
+    if (deathArt && deathArt.boomTex && (isBoss || this._boomN++ < 10)){            // budget d'animations d'explosion par 100 ms
       const boom = this.add.sprite(enemy.x, enemy.y, deathArt.boomTex);
       boom.setDepth(6);
       boom.setScale(deathArt.boomScale * (enemy.boomMul || 1));

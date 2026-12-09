@@ -12,6 +12,9 @@
 #hud .hp-bar-ghost{ background:#b8bda3; opacity:.7; }
 .hp-meter::after{ content:''; position:absolute; inset:0; pointer-events:none; background:url('../assets/hud/segments.svg') left top/100% 100%; }
 #hud .hp-low .hp-bar-fill{ background:#c35f50; }
+/* vie rouge du poison (puanteur du monde 3) : la fin de la barre, qui remonte hors du gaz */
+.hp-poison{ position:absolute; top:0; left:0; width:0; height:100%; background:#e0303a; box-shadow:0 0 6px #ff3b48; animation:hpPoison .5s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes hpPoison{ from{ opacity:.65; } to{ opacity:1; } }
 #hud .hp-low .hp-txt{ color:#f4b5a3; }
 #hud .xp-wrap{ display:flex; align-items:center; gap:6px; height:12px; }
 .xp-level{ flex:none; color:#c7b477; font:normal 6px/1 'SSX Label',monospace; letter-spacing:.5px; }
@@ -43,6 +46,10 @@ body.at-home #norma{ display:none; }
 #boss-hp-wrap{ top:151px; }
 #boss-hp-wrap2{ top:187px; }
 #boss-hp-wrap3{ top:223px; }
+/* Monde 3 (bosses/w3.js) : jauge fine entre la barre de vie du vaisseau et l'ordre de mission, sans étiquette (le nom est dans l'ordre) : elle ne passe plus sur le dessin du boss (comme sur les planches, jauge tout en haut). */
+#game-container #boss-hp-wrap.w3{ top:70px; left:40px; right:40px; }
+#game-container #boss-hp-wrap.w3 .boss-hp-label{ display:none; }
+#game-container #boss-hp-wrap.w3 .boss-hp-track{ height:5px; }
 .boss-hp-label{ border:0; background:#171211cc; font-size:7px; letter-spacing:1px; padding:2px 5px; }
 .boss-hp-track{ height:6px; border:1px solid #53342e; border-radius:0; background:#211713; }
 .boss-hp-fill{ background:#b86250; }
