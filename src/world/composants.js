@@ -1,11 +1,11 @@
 "use strict";
 // Méthodes de GameScene — composants ◆ : lâchés par les machines détruites, ramassés à l'aimant, comptés dans le HUD (règles : data/composants.js).
 mixin(GameScene, {
-  // un composant posé dans le monde : petit (compS) ou gros (compL) ; sprite = l'icône ◆ de l'interface (écrou AGP)
-  spawnComposantAt(x, y, kind, vy){
-    const c = this.comps.create(x, y, 'uiFrag');
-    c.setDepth(3); c.setScale(kind === 'compL' ? 2.5 : 1.5);
-    c.compValue = kind === 'compL' ? COMP.bigValue : COMP.smallValue; c.ph = Math.random()*6.2832;
+  // un composant posé dans le monde : UN SEUL format, petit (plus de gros composants : on en gagnait trop) ; sprite = un engrenage rouillé (compGearS, 20 px, à la taille d'affichage), qui tourne doucement ; l'icône ◆ de l'interface (ui_frag.png) est le même engrenage en 24 px
+  spawnComposantAt(x, y, _kind, vy){
+    const c = this.comps.create(x, y, 'compGearS');
+    c.setDepth(3); c.spin = Math.random() < 0.5 ? 1 : -1; c.setAngle(Math.random()*360);
+    c.compValue = COMP.smallValue; c.ph = Math.random()*6.2832;
     c.body.velocity.y = vy === undefined ? 30 : vy;
   },
 
@@ -17,8 +17,8 @@ mixin(GameScene, {
   },
 
   // pluie de gros composants (boss, Trésorin) : dispersés autour du point, ils descendent vers la camionnette comme la pluie de cristaux des boss
-  composantShower(x, y, nBig){
-    for (let i=0;i<nBig;i++) this.spawnComposantAt(x + Phaser.Math.Between(-70, 70), y + Phaser.Math.Between(-30, 40), 'compL', Phaser.Math.Between(60, 120));
+  composantShower(x, y, n){      // pluie de n petits composants
+    for (let i=0;i<n;i++) this.spawnComposantAt(x + Phaser.Math.Between(-70, 70), y + Phaser.Math.Between(-30, 40), 'compS', Phaser.Math.Between(60, 120));
   },
 
   onCollectComposant(player, c){
@@ -34,6 +34,7 @@ mixin(GameScene, {
     const storm = this.elapsed < (this._magnetUntil||0) || this._compVacuum;
     this.comps.children.iterate(c=>{
       if (!c) return;
+      c.angle += c.spin*delta*0.05;
       if (storm || Phaser.Math.Distance.Between(c.x, c.y, this.player.x, this.player.y) < this.stats.magnetRadius) this.juiceMagnet(c, delta, storm);
     });
   },

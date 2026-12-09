@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonds du monde 1</title>
+<style>
+@font-face{font-family:CP;src:url(../../assets/fonts/ChakraPetch-400.woff2);font-weight:400}
+@font-face{font-family:CP;src:url(../../assets/fonts/ChakraPetch-600.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070d;color:#e8edf2;font-family:CP,sans-serif;padding:14px;min-height:100vh}
+h1{font-size:18px;letter-spacing:.08em;font-weight:600}
+.sub{font-size:12px;color:#9aa6b2;margin:4px 0 12px;letter-spacing:.04em}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:12px;color:#9aa6b2}
+.bar button{background:#12181f;border:1px solid #3a424b;color:#e8edf2;padding:6px 12px;font:600 12px CP;letter-spacing:.08em;cursor:pointer;border-radius:3px}
+.bar button.on{border-color:#f6b21a;color:#f6b21a}
+.grid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.v{width:min(31vw,340px);min-width:250px;flex:1 1 250px;max-width:340px}
+.v canvas{width:100%;aspect-ratio:400/700;display:block;border:1px solid #2c343c;background:#04060c;image-rendering:auto}
+.v h2{font-size:14px;margin:8px 0 2px;letter-spacing:.06em}.v h2 b{color:#f6b21a}
+.v p{font-size:11.5px;line-height:1.35;color:#aab3bd}
+</style></head><body>
+<h1>MONDE 1 — ORBITE TERRESTRE : 3 FONDS DE NIVEAU</h1>
+<div class="sub">Même zone de jeu 400×700 que le jeu, avec la vraie camionnette et un satellite armé par-dessus pour juger la lisibilité.</div>
+<div class="bar"><button id="spr" class="on">SPRITES : OUI</button><button id="pause">PAUSE</button><span>La planète du monde reste toujours visible.</span></div>
+<div class="grid">
+ <div class="v"><canvas id="c0" width="800" height="1400"></canvas><h2><b>A</b> · HORIZON</h2><p>On vole le long de la Terre : elle occupe tout le bas de l'écran, avec le liseré d'atmosphère et un lever de soleil qui éblouit le bord. La planète est énorme et toujours là.</p></div>
+ <div class="v"><canvas id="c1" width="800" height="1400"></canvas><h2><b>B</b> · DEBRIS</h2><p>La Terre au loin en haut à droite avec la Lune, et au premier plan la pollution du secteur : épaves, panneaux solaires et tôles qui défilent sur trois profondeurs.</p></div>
+ <div class="v"><canvas id="c2" width="800" height="1400"></canvas><h2><b>C</b> · STATION AGP</h2><p>La Terre en haut à gauche, et une immense station de l'agence qui traverse le fond, sombre, avec ses voyants orange qui clignotent. Ambiance industrielle AGP.</p></div>
+</div>
+<script>
+const W=400,H=700;
+const img=src=>{const i=new Image();i.src=src;return i};
+const EARTH=img('terre.webp'),PLAYER=img('player.webp'),SAT=img('sat.webp');
+let showSpr=true,paused=false,T=0;
+document.getElementById('spr').onclick=e=>{showSpr=!showSpr;e.target.classList.toggle('on',showSpr);e.target.textContent='SPRITES : '+(showSpr?'OUI':'NON')};
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.classList.toggle('on',paused)};
+// aléa déterministe
+function rng(seed){let s=seed>>>0;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
+// --- étoiles : 3 profondeurs
+function mkStars(seed,n){const r=rng(seed);return Array.from({length:n},()=>{const k=r();return{x:r()*W,y:r()*H,d:k<.55?0:k<.88?1:2,p:r()*6,v:.6+r()*1.6}})}
+const SPEED=[14,30,56],SIZE=[.8,1.1,1.8];
+function drawStars(c,st,t,tint){for(const s of st){const y=((s.y+t*SPEED[s.d])%H+H)%H;c.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.v+s.p));c.fillStyle=s.d===2?'#dcebff':tint||'#8fb0e8';c.fillRect(s.x,y,SIZE[s.d],SIZE[s.d])}c.globalAlpha=1}
+function nebula(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+// --- Terre : disque pixel-art + volume (ombre côté nuit) + liseré d'atmosphère additif
+const earthCache={};
+function earthDisc(size,shadeDir){const key=size+'_'+shadeDir;if(earthCache[key])return earthCache[key];
+ const o=document.createElement('canvas');o.width=o.height=size;const c=o.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(EARTH,0,0,size,size);
+ c.globalCompositeOperation='source-atop';const g=c.createRadialGradient(size*(.5-shadeDir*.28),size*.45,size*.15,size*.5,size*.5,size*.55);
+ g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,4,20,.35)');g.addColorStop(1,'rgba(0,2,14,.8)');c.fillStyle=g;c.fillRect(0,0,size,size);return earthCache[key]=o}
+function atmosphere(c,cx,cy,r,a,col){c.save();c.globalCompositeOperation='lighter';
+ for(const [w,al] of [[22,.05],[10,.09],[4,.17],[1.6,.42]]){c.strokeStyle=`rgba(${col||'90,170,255'},${al*a})`;c.lineWidth=w;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()}c.restore()}
+// --- premier plan commun : camionnette + satellite armé + tirs
+function sprites(c,t){if(!showSpr)return;
+ c.imageSmoothingEnabled=true;
+ const px=200+Math.sin(t*.9)*60;c.drawImage(PLAYER,px-27,560,54,60);
+ c.globalAlpha=.9;c.fillStyle='#5fd0ff';for(let i=0;i<4;i++){const y=((540-t*260-i*140)%560+560)%560+20;c.fillRect(px-1.5,y,3,16)}c.globalAlpha=1;
+ for(const [ox,oy,k] of [[110,0,0],[290,60,1.7],[200,-60,3.1]]){const y=((oy+t*40)%900)-100,x=ox+Math.sin(t*.7+k)*24;c.drawImage(SAT,x-34,y-34,68,68)}}
+// ================== A · HORIZON ==================
+const sA=mkStars(11,150);
+function drawA(c,t){
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03050d');g.addColorStop(.6,'#0a1434');g.addColorStop(1,'#16346e');c.fillStyle=g;c.fillRect(0,0,W,H);
+ nebula(c,320,200,220,'60,40,140',.35);
+ drawStars(c,sA,t);
+ // la Terre : disque énorme dont on ne voit que le haut (le bord = l'horizon)
+ const R=620,cx=200,cy=H-250+Math.sin(t*.35)*5+R;                                   // sommet du disque vers y=550
+ const d=earthDisc(1000,.0);c.imageSmoothingEnabled=false;c.drawImage(d,cx-R,cy-R,2*R,2*R);
+ atmosphere(c,cx,cy,R,2.2,'90,170,255');
+ // lever de soleil : éblouissement sur le bord droit de l'horizon, qui pulse doucement
+ const sx=330,sy=cy-Math.sqrt(R*R-(sx-cx)*(sx-cx)),pul=.85+.15*Math.sin(t*1.3);
+ c.save();c.globalCompositeOperation='lighter';
+ let gg=c.createRadialGradient(sx,sy,0,sx,sy,170*pul);gg.addColorStop(0,'rgba(255,240,200,.9)');gg.addColorStop(.12,'rgba(255,190,110,.55)');gg.addColorStop(.4,'rgba(255,120,60,.16)');gg.addColorStop(1,'rgba(255,100,40,0)');c.fillStyle=gg;c.fillRect(sx-200,sy-200,400,400);
+ c.strokeStyle='rgba(255,220,160,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(sx-60,sy);c.lineTo(sx+60,sy);c.stroke();c.restore();
+ // voile d'atmosphère qui monte au-dessus de l'horizon
+ g=c.createLinearGradient(0,cy-R-90,0,cy-R+30);g.addColorStop(0,'rgba(60,140,255,0)');g.addColorStop(1,'rgba(60,140,255,.22)');c.fillStyle=g;c.fillRect(0,cy-R-90,W,120);
+ sprites(c,t)}
+// ================== B · DEBRIS ==================
+const sB=mkStars(23,120);
+const rB=rng(5),debris=Array.from({length:26},(_,i)=>{const L=i%3;return{x:rB()*W,y:rB()*H,L,w:(L===0?10:L===1?18:34)+rB()*(L===2?40:16),h:(L===0?4:L===1?7:12)+rB()*(L===2?20:8),a:rB()*6,va:(rB()-.5)*(L===2?.5:.3),k:rB()}});
+const SPD_D=[18,34,62];
+function drawB(c,t){
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04101c');g.addColorStop(1,'#071a2e');c.fillStyle=g;c.fillRect(0,0,W,H);
+ nebula(c,90,420,240,'30,120,150',.30);nebula(c,330,120,200,'70,60,160',.28);
+ drawStars(c,sB,t,'#9fd0e8');
+ // la Terre, loin, en haut à droite, découpée par le bord de l'écran
+ const R=118,cx=318,cy=140+Math.sin(t*.4)*3;
+ nebula(c,cx,cy,R*1.9,'60,140,255',.22);
+ c.imageSmoothingEnabled=false;c.drawImage(earthDisc(1000,.35),cx-R,cy-R,2*R,2*R);atmosphere(c,cx,cy,R,.8);
+ // la Lune, petite, devant
+ const mx=70,my=250+Math.sin(t*.5+1)*3;
+ let mg=c.createRadialGradient(mx-8,my-8,2,mx,my,24);mg.addColorStop(0,'#c9cdd3');mg.addColorStop(1,'#444b57');c.fillStyle=mg;c.beginPath();c.arc(mx,my,24,0,7);c.fill();
+ c.fillStyle='rgba(60,66,78,.55)';for(const [dx,dy,rr] of [[-8,-4,5],[7,6,6],[-2,11,3],[9,-9,3]]){c.beginPath();c.arc(mx+dx,my+dy,rr,0,7);c.fill()}
+ c.fillStyle='rgba(0,0,10,.45)';c.beginPath();c.arc(mx,my,24,Math.PI*.55,Math.PI*1.55);c.fill();
+ // débris : silhouettes sombres sur 3 profondeurs, liseré chaud côté soleil
+ for(const d of debris){const y=((d.y+t*SPD_D[d.L])%(H+120)+(H+120))%(H+120)-60;const a=d.a+t*d.va;const al=d.L===0?.5:d.L===1?.75:.95;
+  c.save();c.translate(d.x+Math.sin(t*.2+d.k*9)*6,y);c.rotate(a);c.globalAlpha=al;
+  const col=d.L===0?'#0b1a2c':d.L===1?'#08121f':'#050b14';c.fillStyle=col;
+  if(d.k<.4){c.fillRect(-d.w/2,-d.h/2,d.w,d.h);c.strokeStyle='rgba(255,170,90,.55)';c.lineWidth=d.L===2?1.6:1;c.strokeRect(-d.w/2,-d.h/2,d.w,d.h);
+   if(d.L>0){c.strokeStyle='rgba(60,100,150,.4)';c.lineWidth=.7;for(let k=1;k<4;k++){c.beginPath();c.moveTo(-d.w/2+d.w*k/4,-d.h/2);c.lineTo(-d.w/2+d.w*k/4,d.h/2);c.stroke()}}}
+  else if(d.k<.75){c.beginPath();c.moveTo(-d.w/2,d.h/3);c.lineTo(-d.w/5,-d.h/2);c.lineTo(d.w/2,-d.h/4);c.lineTo(d.w/3,d.h/2);c.closePath();c.fill();c.strokeStyle='rgba(255,160,80,.5)';c.lineWidth=d.L===2?1.5:.9;c.stroke()}
+  else{c.fillRect(-d.w/2,-d.h/5,d.w,d.h/2.5);c.beginPath();c.arc(-d.w/2,0,d.h/2.2,0,7);c.fill();c.strokeStyle='rgba(255,170,90,.45)';c.lineWidth=1;c.strokeRect(-d.w/2,-d.h/5,d.w,d.h/2.5)}
+  c.restore()}
+ sprites(c,t)}
+// ================== C · STATION AGP ==================
+const sC=mkStars(37,130);
+function drawStation(c,t){
+ const SP=16,Y=(t*SP)%1500-700;                                     // la station défile lentement et revient
+ c.save();c.translate(0,Y);
+ const dark='#080c18',rim='rgba(255,150,70,.28)';c.globalAlpha=.8;
+ const rect=(x,y,w,h,fill=dark)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);c.strokeStyle=rim;c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1)};
+ c.save();c.translate(235,330);c.rotate(-.33);
+ rect(-20,-420,40,840);                                                   // mât central
+ for(let k=-3;k<=3;k++)rect(-34,k*110-30,68,60);                            // modules
+ for(const sg of [-1,1]){for(let k=-3;k<=3;k+=2){                              // grands panneaux solaires
+   const x=sg>0?34:-34-120;rect(x,k*110-40,120,80,'#060f20');c.strokeStyle='rgba(70,120,190,.22)';c.lineWidth=.8;
+   for(let q=1;q<6;q++){c.beginPath();c.moveTo(x+q*20,k*110-40);c.lineTo(x+q*20,k*110+40);c.stroke()}c.beginPath();c.moveTo(x,k*110);c.lineTo(x+120,k*110);c.stroke()}}
+ rect(-70,-455,140,26);rect(-8,-500,16,48);                                    // antenne
+ c.fillStyle='#f6b21a';c.fillRect(-14,-14,28,18);c.fillStyle='#0a0f1c';c.fillRect(-9,-9,18,8);   // plaque AGP
+ // voyants qui clignotent à des rythmes différents
+ const lamps=[[-34,-300],[34,-190],[-34,-80],[34,30],[-34,140],[34,250],[0,-470],[-70,-442],[70,-442]];
+ c.globalCompositeOperation='lighter';
+ lamps.forEach(([x,y],i)=>{const on=Math.sin(t*(1.4+i*.37)+i*2)>.15;const col=i%3===0?'255,70,50':'255,170,60';if(!on)return;
+  const g=c.createRadialGradient(x,y,0,x,y,16);g.addColorStop(0,`rgba(${col},.95)`);g.addColorStop(.25,`rgba(${col},.45)`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-16,y-16,32,32)});
+ c.restore();c.restore()}
+function drawC(c,t){
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0716');g.addColorStop(1,'#10081a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ nebula(c,320,520,260,'150,60,60',.22);nebula(c,70,330,230,'80,50,170',.30);
+ drawStars(c,sC,t,'#c3b4ee');
+ // la Terre, grosse, en haut à gauche, coupée par l'écran
+ const R=210,cx=40,cy=150+Math.sin(t*.3)*4;
+ nebula(c,cx,cy,R*1.6,'70,130,255',.18);
+ c.imageSmoothingEnabled=false;c.drawImage(earthDisc(1000,.4),cx-R,cy-R,2*R,2*R);atmosphere(c,cx,cy,R,.9);
+ drawStation(c,t);
+ // lueur d'alerte AGP qui balaie le bas
+ c.save();c.globalCompositeOperation='lighter';const a=.06+.05*Math.max(0,Math.sin(t*1.1));g=c.createLinearGradient(0,H-160,0,H);g.addColorStop(0,'rgba(255,120,40,0)');g.addColorStop(1,`rgba(255,120,40,${a})`);c.fillStyle=g;c.fillRect(0,H-160,W,160);c.restore();
+ sprites(c,t)}
+// --- boucle
+const V=[['c0',drawA],['c1',drawB],['c2',drawC]].map(([id,f])=>{const cv=document.getElementById(id),c=cv.getContext('2d');return{c,f}});
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused)T+=dt;
+ for(const v of V){v.c.setTransform(2,0,0,2,0,0);v.c.globalAlpha=1;v.c.globalCompositeOperation='source-over';v.f(v.c,T)}requestAnimationFrame(loop)}
+Promise.all([EARTH,PLAYER,SAT].map(i=>i.decode&&i.decode().catch(()=>0))).then(()=>requestAnimationFrame(loop));
+</script></body></html>

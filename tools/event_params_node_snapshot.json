@@ -153,6 +153,41 @@
   ],
   "tickMs": null
  },
+ "1:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "tickMs": null
+ },
+ "1:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "1:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "1:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "tickMs": null
+ },
+ "1:cortege": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
  "5:crystal": {
   "dur": [
    21965,
@@ -307,6 +342,41 @@
   ],
   "tickMs": null
  },
+ "5:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "tickMs": null
+ },
+ "5:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "5:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "5:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "tickMs": null
+ },
+ "5:cortege": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
  "10:crystal": {
   "dur": [
    21912,
@@ -458,6 +528,41 @@
   "dur": [
    11000,
    11000
+  ],
+  "tickMs": null
+ },
+ "10:toile": {
+  "dur": [
+   22000,
+   22000
+  ],
+  "tickMs": null
+ },
+ "10:froid": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "10:puanteur": {
+  "dur": [
+   20000,
+   20000
+  ],
+  "tickMs": null
+ },
+ "10:tampons": {
+  "dur": [
+   16000,
+   16000
+  ],
+  "tickMs": null
+ },
+ "10:cortege": {
+  "dur": [
+   20000,
+   20000
   ],
   "tickMs": null
  }

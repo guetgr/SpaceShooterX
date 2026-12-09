@@ -44,10 +44,18 @@ mixin(GameScene, {
     clearTimeout(el['_f' + cls]); el['_f' + cls] = setTimeout(()=> el.classList.remove(cls), ms);
   },
 
+  // vie ROUGE (poison de la puanteur, events/w3-events.js) : la fin de la barre de vie, celle qui sera perdue si le joueur reste dans le gaz
+  updatePoisonHud(){
+    const el = document.getElementById('hpPoison'); if (!el) return;
+    const max = this.stats ? this.stats.maxHp : 1, hp = Math.max(0, this.hp || 0), p = Math.min(hp, Math.max(0, this.poison || 0));
+    if (p <= 0){ if (el.style.width !== '0%') el.style.width = '0%'; return; }
+    el.style.left = ((hp - p)/max*100) + '%'; el.style.width = (p/max*100) + '%';
+  },
+
   /* ---------- HUD ---------- */
   updateHud(force){
     const hpPct = Math.max(0, Math.min(100, this.hp/this.stats.maxHp*100));
-    document.getElementById('hpFill').style.width = hpPct + '%';
+    document.getElementById('hpFill').style.width = hpPct + '%'; this.updatePoisonHud();
     { const t = String(Math.max(0, Math.ceil(this.hp))); if (this._hpTxt !== t){ this._hpTxt = t; document.getElementById('hpTxt').textContent = t; } }
     Motion.hudHp(hpPct);
     { const hw = document.querySelector('.hp-wrap'); hw.classList.toggle('hp-low', hpPct > 0 && hpPct < 30); hw.classList.toggle('hp-mid', hpPct >= 30 && hpPct < 60);

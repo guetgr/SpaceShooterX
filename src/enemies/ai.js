@@ -43,7 +43,7 @@ mixin(GameScene, {
       b.setDepth(4);
       b.damage = this.waveDamage(e, 7);
       const ang = baseAngle + off;
-      if (e.bulletTex){
+      if (this.mobShotSkin(b, e, ang)){ /* tir animé */ } else if (e.bulletTex){
         b.setScale(e.bulletScale);
         b.rotation = ang + Math.PI/2;
         b.body.setSize(b.width*0.5, b.width*0.5);
@@ -101,6 +101,7 @@ mixin(GameScene, {
   waveDamage(e, amount){ return amount*((e && e.waveDmgMul)||1); },
 
   updateEnemyBehavior(e, delta){
+    if (MOB_V2[e.enemyType]) this.mobWearUpdate(e);      // usure dessinée des mobs refaits (enemies/mob-wear.js)
     if (e.enemyType === 'shooter'){
       if (e.y >= e.stopY && e.body.velocity.y !== 0){
         e.body.velocity.y = 0;
@@ -184,6 +185,8 @@ mixin(GameScene, {
       e.x = e.baseX + Math.sin(e.wobble/1100 + e.ph)*24; e.rotation = Math.sin(e.wobble/1600 + e.ph)*0.2;
       const f = e.hp / e.maxHp, fr = f > 0.8 ? 0 : f > 0.62 ? 1 : f > 0.46 ? 2 : f > 0.32 ? 3 : f > 0.18 ? 4 : 5;      // l'état du satellite suit sa vie
       if (e._fr !== fr){ e._fr = fr; e.setFrame(fr); }
+    } else if (e._w3){                  // monde 3 (enemies/w3-mobs.js)
+      this.w3MobUpdate(e, delta);
     } else if (e.enemyType === 'bras'){
       this.brasUpdate(e, delta);
     } else if (e.enemyType === 'pilleur'){
@@ -268,7 +271,7 @@ mixin(GameScene, {
             b.setDepth(4);
             b.damage = this.waveDamage(e, 9);
             const ang = baseAngle+off;
-            if (e.bulletTex){
+            if (this.mobShotSkin(b, e, ang)){ /* tir animé */ } else if (e.bulletTex){
               b.setScale(e.bulletScale);
               b.rotation = ang + Math.PI/2;
               b.body.setSize(b.width*0.5, b.width*0.5);
@@ -424,7 +427,8 @@ mixin(GameScene, {
     b.setDepth(4);
     b.damage = this.waveDamage(e, 7);
     const angle = this.leadAngle(e, 210);
-    if (e.bulletTex){
+    this.mobMuzzle(e);
+    if (this.mobShotSkin(b, e, angle)){ /* tir animé */ } else if (e.bulletTex){
       b.setScale(e.bulletScale);
       b.rotation = angle + Math.PI/2; // art points up, so turn it to lead with its tip
       b.body.setSize(b.width*0.5, b.width*0.5);
@@ -439,7 +443,8 @@ mixin(GameScene, {
     b.setDepth(4);
     b.damage = this.waveDamage(e, 18);
     const angle = Phaser.Math.Angle.Between(e.x,e.y,this.player.x,this.player.y);
-    if (e.bulletTex){
+    this.mobMuzzle(e);
+    if (this.mobShotSkin(b, e, angle)){ /* tir animé */ } else if (e.bulletTex){
       b.setScale(e.bulletScale);
       b.rotation = angle + Math.PI/2;
       b.body.setSize(b.width*0.5, b.width*0.5);
@@ -472,15 +477,17 @@ mixin(GameScene, {
     if (this._bLoad > BULLET_CAP) return;
     // les bombes sortent des RÉACTEURS (à l'arrière du bomber, en haut de l'écran) : trois sorties, une bombe par sortie à tour de rôle
     this.mobFx(e, 'flash');
-    const bomb = this.enemyBullets.create(e.x + [-55.5, -1.7, 51.7][(i || 0) % 3] * e.scaleX, e.y - 4, 'bomb');
-    bomb.setDepth(4);
+    const bomb = this.enemyBullets.create(e.x + [-55.5, -1.7, 51.7][(i || 0) % 3] * e.scaleX, e.y - 4, 'ms_bomb', 0), BC = MOB_SHOT.bomb;      // boule de lave animée (data/mob-shots.js)
+    bomb.setDepth(4).setScale(BC.sc).setOrigin(BC.head[0]/64, BC.head[1]/128).setBlendMode(Phaser.BlendModes.ADD).play('ms_bomb');
     bomb.damage = this.waveDamage(e, 10);
+    { const r = BC.r / BC.sc; bomb.body.setCircle(r, BC.head[0] - r, BC.head[1] - r); }
     bomb.body.velocity.y = 90;
     this.time.delayedCall(1600, ()=>{
       if (!bomb.active) return;
       const bx = bomb.x, by = bomb.y;
       bomb.destroy();
       this.spawnHitParticles(bx, by, 14);
+      this.acFx('msIm_bomb', 'msIm_bomb', bx, by, BC.im, { depth:7 }); this.cameras.main.shake(120, 0.004);      // grosse boule de feu orange
       sfx.bombBoom({ pan:this.panOf(e.x) });
       const d = Phaser.Math.Distance.Between(bx, by, this.player.x, this.player.y);
       if (d < 70){
@@ -523,7 +530,8 @@ mixin(GameScene, {
     b.setDepth(4);
     b.damage = this.waveDamage(e, 20);
     const angle = Phaser.Math.Angle.Between(e.x,e.y,this.player.x,this.player.y);
-    if (e.bulletTex){
+    this.mobMuzzle(e);
+    if (this.mobShotSkin(b, e, angle)){ /* tir animé */ } else if (e.bulletTex){
       b.setScale(e.bulletScale);
       b.rotation = angle + Math.PI/2;
       b.body.setSize(b.width*0.4, b.width*0.4);

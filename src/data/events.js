@@ -3,7 +3,8 @@
 
 /* EVENEMENTS ALEATOIRES. GROS (sans small): programmés après chaque boss, un seul à la fois. PETITS (small:true): minuteur à part, n'importe quand, même par-dessus un gros événement; le boss bonus ne compte pas comme un vrai boss.
     Aucun événement avant le 1er boss; ensuite au moins 1 entre chaque boss, plus s'il y a le temps. min = niveau d'alerte minimal; w(alerte, pvBas) = poids de tirage; dur(alerte) = durée (ms);
-   tickMs(alerte) + tick(scene, visibleX, visibleY) = effet répété; start(scene) = effet au démarrage. Pour en ajouter un: une entrée ici. */
+   tickMs(alerte) + tick(scene, visibleX, visibleY) = effet répété; start(scene) = effet au démarrage. Pour en ajouter un: une entrée ici.
+   off:true = retiré du tirage au hasard (reste dans le bac à sable DEV et l'éditeur) : la marée d'essaims, retirée par Bio le 04/12/2026, à remettre plus tard. */
 const evRndX = (sc, m)=>{ const v = sc.visibleXRange(m||20); return Phaser.Math.Between(v.min, v.max); };
 
 const EVENT_DEFS = {
@@ -14,7 +15,7 @@ const EVENT_DEFS = {
               end:(sc)=>{ sc._meteorStyle = undefined; },
               tick:(sc,vx,vy)=>{ sc.spawnBgMeteor(); sc.spawnBgMeteor(); const n = evParam(sc,'meteors','perTick'), s0 = evParam(sc,'meteors','speedMin'), s1 = evParam(sc,'meteors','speedMax'); for (let i=0;i<n;i++){ const ang = Math.PI/2 + Phaser.Math.FloatBetween(-0.35, 0.35), spd = Phaser.Math.Between(s0, s1);
                                  sc.spawnMeteor(Phaser.Math.Between(vx.min, vx.max), vy.min - 30 - i*40, 2, Math.cos(ang)*spd, Math.sin(ang)*spd, sc._meteorStyle); } } },
-  swarm:    { min:2, small:true, name:"MAREE D'ESSAIMS", sub:'Ils arrivent par dizaines !', w:()=>8, dur:(a,sc)=>evDur(sc,'swarm'), tickMs:(a,sc)=>evParam(sc,'swarm','tickMs'),
+  swarm:    { off:true, min:2, small:true, name:"MAREE D'ESSAIMS", sub:'Ils arrivent par dizaines !', w:()=>8, dur:(a,sc)=>evDur(sc,'swarm'), tickMs:(a,sc)=>evParam(sc,'swarm','tickMs'),
               tick:(sc,vx)=>{ if (sc.enemies.countActive(true) > ENEMY_CAP - 8) return; const n = evParam(sc,'swarm','perWave'), cx = evRndX(sc, 60), sp = Math.min(26, (vx.max-vx.min)/n);
                               for (let i=0;i<n;i++) sc.spawnOneEnemy('swarmer', Phaser.Math.Clamp(cx + (i-(n-1)/2)*sp, vx.min, vx.max)); } },
   mines:    { min:3, name:'CHAMP DE MINES', sub:'Ne les touche pas !', w:()=>7, dur:(a,sc)=>evDurRange(sc,'mines'), tickMs:(a,sc)=>evParam(sc,'mines','tickMs'),
@@ -86,4 +87,10 @@ const EVENT_DEFS = {
               start:(sc)=>sc.startIce(), tick:(sc)=>sc.tickIce(), end:(sc)=>sc.endIce() },
   shieldwall:{ min:4, small:true, name:'INVADERS', sub:'Trouve la brèche !', w:()=>6, dur:(a,sc)=>evDur(sc,'shieldwall'), start:(sc)=>sc.spawnShieldWall() },
   plasma:   { min:5, small:true, name:'BOULE DE PLASMA', sub:'Invulnérable : laisse-la passer', w:()=>5, dur:(a,sc)=>evDur(sc,'plasma'), start:(sc)=>sc.spawnPlasma(), end:(sc)=>sc.killPlasma() },
+  // MONDE 3 (events/w3-events.js) : un événement à thème par ordre, placé par le niveau (min:99 + off:true = jamais tiré au hasard ; textes du monde 3 ici, comme pour tous les événements)
+  toile:    { off:true, min:99, name:'TOILE MORTELLE', sub:'Des toiles se tendent : ne te fais pas prendre', w:()=>0, dur:(a,sc)=>evDur(sc,'toile'), start:(sc)=>sc.w3EvStart('toile'), end:(sc)=>sc.w3EvEnd('toile') },
+  froid:    { off:true, min:99, name:'CHAMBRE FROIDE', sub:'Tout gèle... tout glisse', w:()=>0, dur:(a,sc)=>evDur(sc,'froid'), start:(sc)=>sc.w3EvStart('froid'), end:(sc)=>sc.w3EvEnd('froid') },
+  puanteur: { off:true, min:99, name:'PUANTEUR DE LA FOSSE', sub:'Garde ton bouclier', w:()=>0, dur:(a,sc)=>evDur(sc,'puanteur'), start:(sc)=>sc.w3EvStart('puanteur'), end:(sc)=>sc.w3EvEnd('puanteur') },
+  tampons:  { off:true, min:99, name:'TAMPONS DE RESILIATION', sub:'Fuis les cercles rouges !', w:()=>0, dur:(a,sc)=>evDur(sc,'tampons'), start:(sc)=>sc.w3EvStart('tampons'), end:(sc)=>sc.w3EvEnd('tampons') },
+  cortege:  { off:true, min:99, name:'LE CORTEGE', sub:'Trouve la brèche !', w:()=>0, dur:(a,sc)=>evDur(sc,'cortege'), start:(sc)=>sc.w3EvStart('cortege'), end:(sc)=>sc.w3EvEnd('cortege') },
 };

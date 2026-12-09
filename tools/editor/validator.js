@@ -8,7 +8,7 @@
 //   bestiary [{type}] (types permis dans spawns / waves), decorCatalog [{kind}], musicCatalog { level:[], boss:[] }.
 // Les règles partagées avec le serveur sont écrites une fois dans tools/fixtures/invalid_levels.json (lu par editor_validator_test.js ET level_files_test.py).
 (function(root){
-  const FINAL_BOSSES = ['meteo', 'araignee', 'reacteur', 'anneau', 'pdg', 'crabe', 'incinerateur', 'benne', 'broyeur', 'reparateur'];                              // level_files.py : « Boss final inconnu »
+  const FINAL_BOSSES = ['meteo', 'araignee', 'reacteur', 'anneau', 'pdg', 'crabe', 'incinerateur', 'benne', 'broyeur', 'reparateur', 'greffier', 'coffre', 'ossuaire', 'balance', 'orgue', 'faucheuse3'];                              // level_files.py : « Boss final inconnu »
   const BOSSES = ['dread', 'faucheuse', 'ruche', 'prisme', 'kraken', 'eclipse', 'hydre'];               // level_files.py : « Boss inconnu »
   const NORMA_POOLS = ['start', 'boss', 'progress', 'banter', 'lowhp', 'win', 'lose'];
   const NORMA_WHEN = ['levelStart', 'time', 'eventStart', 'eventEnd', 'bossStart', 'win', 'lose'];
@@ -168,7 +168,7 @@
     // ----- avertissements (jamais bloquants) -----
     if (errors.length) return { errors, warnings };
     const events = doc.events, threat = doc.threat, evCat = id=> (cat.eventCatalog || []).find(e=> e.id === id);
-    const secs = doc.type === 'mission' && typeof doc.bossAt === 'number' ? doc.bossAt : null;          // seule une date fixée à la main peut précéder des événements (sinon le boss arrive après tout)
+    const secs = (doc.type === 'mission' || doc.type === 'boss') && typeof doc.bossAt === 'number' ? doc.bossAt : null;          // seule une date fixée à la main peut précéder des événements (sinon le boss arrive après tout) ; ordre « boss » : date fixée = échauffement (src/data/boss-arrival.js)
     // alerte : en mission, GameScene.alertLevel = lvDef.threat et ne monte jamais (loop.js : montée seulement sans lvDef) ; un événement programmé démarre sans test de `min` (level.js)
     events.forEach(e=>{
       const c = evCat(e.kind);

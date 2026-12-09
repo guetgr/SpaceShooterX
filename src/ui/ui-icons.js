@@ -9,7 +9,8 @@ const UI_ICONS = {};
 
 function uiIco(name, px){
   const s = px || 12;
-  return '<img class="uii" alt="" draggable="false" src="' + UI_ICONS[name] + '" style="width:' + s + 'px;height:' + s + 'px">';
+  const smooth = name === 'frag' ? ';image-rendering:auto' : '';       // le ◆ est l'engrenage de ferraille 24 px (usine à sprites), réduit en douceur à 12 px ; les autres icônes restent en pixels nets
+  return '<img class="uii" alt="" draggable="false" src="' + UI_ICONS[name] + '" style="width:' + s + 'px;height:' + s + 'px' + smooth + '">';
 }
 
 function uiIconsInit(root){

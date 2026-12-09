@@ -80,7 +80,9 @@ mixin(GameScene, {
     if (compRec && compRec.fragments) this.meta.composants += compRec.fragments;
     const bank = composantsBank({ picked: this.runComposants + (victory ? this.composantsOnScreenValue() : 0), victory: !!victory, fragmentBonus: this.stats.fragmentBonus, pactMul: this.pactBonusMul || 1, prime });
     const nxt = (this.lvDef && victory) ? nextLevelOf(this.lvDef.id) : null;
-    this.lvResult = { victory: !!victory, rec, bank, clearBonus: bank.prime, progress: this.lvDef ? (victory ? 1 : this.levelProgress().frac) : 0, next: nxt && isLevelUnlocked(nxt.id) ? nxt.id : null };
+    const wl = this.lvDef && worldById(this.lvDef.world), firstWorldWin = !!(victory && wl && rec && rec.first && wl.levels[wl.levels.length - 1].id === this.lvDef.id);      // 1re victoire sur le boss final d'un monde
+    this.lvResult = { victory: !!victory, rec, bank, clearBonus: bank.prime, progress: this.lvDef ? (victory ? 1 : this.levelProgress().frac) : 0, next: (!firstWorldWin && nxt && isLevelUnlocked(nxt.id)) ? nxt.id : null, firstWorldWin };
+    if (firstWorldWin){ const h = this.scene.get('home'); if (h) h._worldFinalWin = this.lvDef.world; }      // l'accueil s'ouvre alors sur la carte des mondes, avec l'animation du nouveau secteur
     this.meta.composants += bank.total;
     setMeta(this.meta);
 

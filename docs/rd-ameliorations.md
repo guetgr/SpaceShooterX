@@ -2,6 +2,7 @@
 
 > Généré par `node tools/rd_table.js` depuis `src/data/rd.js`. **Valeurs PROVISOIRES** (à régler avec `tools/sim_balance.py`).
 > Plafond = 4 × (secteur atteint − secteur de déblocage + 1), secteur 9 au plus ; `max` borne les valeurs entières. Prix du niveau n : linéaire `c0 × (1 + 0,15 (n−1))`, géométrique pour les valeurs entières.
+> **Surcharge** : au-delà du plafond, on peut encore acheter jusqu’au double du plafond (sans dépasser le max), chaque niveau en surcharge coûtant 2 × son prix. Les colonnes ci-dessous ne comptent pas la surcharge.
 
 ## CANON
 

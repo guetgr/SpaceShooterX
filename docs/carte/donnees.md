@@ -36,6 +36,10 @@ Où est défini chaque élément de contenu (carte d'amélioration, relique, com
 
 `firerate`, `damage`, `speed`, `magnet`, `life`, `shield`, `pierce`, `bulletspeed`
 
+## `src/data/w3-data.js` (7)
+
+`araignee`, `radie`, `huissiers`, `forfait`, `forfait`, `embaumeur`, `porte`
+
 ## `src/data/worlds/monde-1.js` (1)
 
 `w1`
@@ -68,4 +72,4 @@ Où est défini chaque élément de contenu (carte d'amélioration, relique, com
 
 `w8`
 
-108 ids au total.
+115 ids au total.

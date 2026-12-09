@@ -55,7 +55,12 @@ with sync_playwright() as pw:
     ck('NIV 1 / 4' in p.locator('.rdu[data-id=c_puissance]').inner_text() and '+2' in p.locator('.rdu[data-id=c_puissance]').inner_text(),'fiche : niveau, plafond et bonus actuel mis à jour')
     p.evaluate("(()=>{ localStorage.setItem('ssx_meta_v3', JSON.stringify({v:4,composants:5000,niv:{c_puissance:4}})); window.__ssxScene.renderRd(); return 0; })()"); p.wait_for_timeout(300)
     bt=p.locator('.rdu[data-id=c_puissance] .rdu-buy')
-    ck(bt.is_disabled() and 'PLAFOND' in bt.inner_text() and 'secteur 2' in bt.inner_text(),'plafond du secteur 1 atteint : prochain secteur indiqué')
+    ck(not bt.is_disabled() and 'SURCHARGE' in bt.inner_text() and '26' in bt.inner_text(),'plafond du secteur 1 atteint : achat en SURCHARGE proposé, au double du prix (26)')
+    p.evaluate("(()=>{ localStorage.setItem('ssx_meta_v3', JSON.stringify({v:4,composants:5000,niv:{c_puissance:6}})); window.__ssxScene.renderRd(); return 0; })()"); p.wait_for_timeout(300)
+    ck('SURCHARGE' in p.locator('.rdu[data-id=c_puissance] .rdu-lv').inner_text() and p.evaluate("document.querySelector('.rdu[data-id=c_puissance]').classList.contains('is-sur')"),'fiche en surcharge : étiquette SURCHARGE et éclairs')
+    p.evaluate("(()=>{ localStorage.setItem('ssx_meta_v3', JSON.stringify({v:4,composants:5000,niv:{c_puissance:8}})); window.__ssxScene.renderRd(); return 0; })()"); p.wait_for_timeout(300)
+    bt=p.locator('.rdu[data-id=c_puissance] .rdu-buy')
+    ck(bt.is_disabled() and 'SURCHARGE AU MAXIMUM' in bt.inner_text() and 'secteur 2' in bt.inner_text(),'surcharge au maximum (double du plafond) : prochain secteur indiqué')
     p.locator('#treeTabs > *').nth(2).click(); p.wait_for_timeout(400)
     ck(p.evaluate("document.querySelectorAll('#treeScroll .rdu').length")==6 and 'SECTEUR 2 REQUIS' in p.locator('.rdu[data-id=b_reprise] .rdu-buy').inner_text(),'BOUCLIER : 6 fiches, la reprise attend le secteur 2')
     # Garage : cinq emplacements ; laser et aimant équipés dès le départ ; améliorations de l'aimant et de l'ordinateur achetables

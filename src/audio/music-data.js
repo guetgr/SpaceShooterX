@@ -71,6 +71,29 @@ const MUSIC_FILES = {
   w1b_anneau_b: asset('audio/music/w1b_anneau_b.mp3'),
   w1b_pdg_a: asset('audio/music/w1b_pdg_a.mp3'),
   w1b_pdg_b: asset('audio/music/w1b_pdg_b.mp3'),
+  // monde 3 (le cimetière des contrats) : 2 morceaux par ordre (w3_<ordre>_a/b) et par boss (w3b_<boss>_a/b), choisis par Bio parmi 4 propositions de l'usine à musique (La Faucheuse : valse de la mort + fanfare des Balkans)
+  w3_l1_a: asset('audio/music/w3_l1_a.mp3'),
+  w3_l1_b: asset('audio/music/w3_l1_b.mp3'),
+  w3_l2_a: asset('audio/music/w3_l2_a.mp3'),
+  w3_l2_b: asset('audio/music/w3_l2_b.mp3'),
+  w3_l3_a: asset('audio/music/w3_l3_a.mp3'),
+  w3_l3_b: asset('audio/music/w3_l3_b.mp3'),
+  w3_l4_a: asset('audio/music/w3_l4_a.mp3'),
+  w3_l4_b: asset('audio/music/w3_l4_b.mp3'),
+  w3_l5_a: asset('audio/music/w3_l5_a.mp3'),
+  w3_l5_b: asset('audio/music/w3_l5_b.mp3'),
+  w3b_greffier_a: asset('audio/music/w3b_greffier_a.mp3'),
+  w3b_greffier_b: asset('audio/music/w3b_greffier_b.mp3'),
+  w3b_coffre_a: asset('audio/music/w3b_coffre_a.mp3'),
+  w3b_coffre_b: asset('audio/music/w3b_coffre_b.mp3'),
+  w3b_ossuaire_a: asset('audio/music/w3b_ossuaire_a.mp3'),
+  w3b_ossuaire_b: asset('audio/music/w3b_ossuaire_b.mp3'),
+  w3b_balance_a: asset('audio/music/w3b_balance_a.mp3'),
+  w3b_balance_b: asset('audio/music/w3b_balance_b.mp3'),
+  w3b_orgue_a: asset('audio/music/w3b_orgue_a.mp3'),
+  w3b_orgue_b: asset('audio/music/w3b_orgue_b.mp3'),
+  w3b_faucheuse_a: asset('audio/music/w3b_faucheuse_a.mp3'),
+  w3b_faucheuse_b: asset('audio/music/w3b_faucheuse_b.mp3'),
   // menus : 4 morceaux par monde affiché (menu_terre = monde 1, menu_mars = monde 2) et la carte des secteurs (dezoom), choisis par Bio
   menu_terre_a: asset('audio/music/menu_terre_a.mp3'),
   menu_terre_b: asset('audio/music/menu_terre_b.mp3'),
@@ -89,5 +112,5 @@ const MUSIC_FILES = {
   dezoom_g: asset('audio/music/dezoom_g.mp3'),
 };
 
-// durée (s) des boucles du monde 1 : nombre entier de mesures de 2 s (les autres morceaux : 48 s, ou 56 s pour les boss historiques)
-const MUSIC_LEN = { w2b_crabe_a:24, w2b_crabe_b:40, w2b_incinerateur_a:40, w2b_incinerateur_b:40, w2b_benne_a:40, w2b_benne_b:44, w2b_broyeur_a:40, w2b_broyeur_b:40, w2b_reparateur_a:24, w2b_reparateur_b:40, w2_l1_a:40, w2_l2_a:32, w2_l3_a:40, w2_l4_a:24, w2_l5_a:40, w2_l1_b:40, w2_l2_b:40, w2_l3_b:24, w2_l4_b:32, w2_l5_b:40, menu_terre_a:24, menu_terre_b:40, menu_terre_c:32, menu_terre_d:40, menu_mars_a:32, menu_mars_b:40, menu_mars_c:32, menu_mars_d:32, dezoom_a:32, dezoom_b:24, dezoom_c:32, dezoom_d:40, dezoom_e:32, dezoom_f:24, dezoom_g:40, w1_tuto_a:40, w1_tuto_b:32, w1_l1_a:40, w1_l1_b:40, w1_l2_a:24, w1_l2_b:24, w1_l3_a:40, w1_l3_b:32, w1_l4_a:40, w1_l4_b:40, w1b_antenne_a:32, w1b_antenne_b:32, w1b_meteo_a:32, w1b_meteo_b:24, w1b_araignee_a:24, w1b_araignee_b:40, w1b_reacteur_a:24, w1b_reacteur_b:40, w1b_anneau_a:32, w1b_anneau_b:40, w1b_pdg_a:40, w1b_pdg_b:32 };
+// durée (s) des boucles : nombre entier de mesures de 2 s (les autres morceaux : 48 s, ou 56 s pour les boss historiques) ; bossd_a / bossd_b recoupées le 04/12/2026 par tools/reloop_music.py (le silence du début faisait un trou à chaque boucle)
+const MUSIC_LEN = { w3_l1_a:40, w3_l1_b:40, w3_l2_a:40, w3_l2_b:32, w3_l3_a:40, w3_l3_b:40, w3_l4_a:24, w3_l4_b:32, w3_l5_a:24, w3_l5_b:40, w3b_greffier_a:32, w3b_greffier_b:24, w3b_coffre_a:32, w3b_coffre_b:24, w3b_ossuaire_a:40, w3b_ossuaire_b:32, w3b_balance_a:32, w3b_balance_b:40, w3b_orgue_a:24, w3b_orgue_b:32, w3b_faucheuse_a:32, w3b_faucheuse_b:24, bossd_a:40, bossd_b:32, w2b_crabe_a:24, w2b_crabe_b:40, w2b_incinerateur_a:40, w2b_incinerateur_b:40, w2b_benne_a:40, w2b_benne_b:44, w2b_broyeur_a:40, w2b_broyeur_b:40, w2b_reparateur_a:24, w2b_reparateur_b:40, w2_l1_a:40, w2_l2_a:32, w2_l3_a:40, w2_l4_a:24, w2_l5_a:40, w2_l1_b:40, w2_l2_b:40, w2_l3_b:24, w2_l4_b:32, w2_l5_b:40, menu_terre_a:24, menu_terre_b:40, menu_terre_c:32, menu_terre_d:40, menu_mars_a:32, menu_mars_b:40, menu_mars_c:32, menu_mars_d:32, dezoom_a:32, dezoom_b:24, dezoom_c:32, dezoom_d:40, dezoom_e:32, dezoom_f:24, dezoom_g:40, w1_tuto_a:40, w1_tuto_b:32, w1_l1_a:40, w1_l1_b:40, w1_l2_a:24, w1_l2_b:24, w1_l3_a:40, w1_l3_b:32, w1_l4_a:40, w1_l4_b:40, w1b_antenne_a:32, w1b_antenne_b:32, w1b_meteo_a:32, w1b_meteo_b:24, w1b_araignee_a:24, w1b_araignee_b:40, w1b_reacteur_a:24, w1b_reacteur_b:40, w1b_anneau_a:32, w1b_anneau_b:40, w1b_pdg_a:40, w1b_pdg_b:32 };

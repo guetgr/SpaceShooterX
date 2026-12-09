@@ -3,11 +3,13 @@
 // Règles :
 //  - une amélioration se DEBLOQUE en atteignant son secteur (`from`) ; elle s'ACHETE niveau par niveau en composants ◆ ; chaque achat apporte tout de suite son bénéfice.
 //  - plafond de niveaux = 4 × (secteur atteint − secteur de déblocage + 1), secteur atteint ≤ RD_WORLD_MAX (rdCap) ; `max` borne les améliorations à valeurs entières.
+//  - SURCHARGE (validée par Bio le 04/12/2026) : au-delà du plafond, on peut encore acheter jusqu'au DOUBLE du plafond (rdSurCap), chaque niveau en surcharge coûtant RD_SURCHARGE_MUL fois son prix (rdPriceAt).
 //  - le bonus est calculé depuis la valeur de départ (`apply(stats, L)` appelé UNE fois sur makeDefaultStats() par applyGlobalGear), jamais cumulé par multiplications successives.
 // Valeurs et prix PROVISOIRES : tableau d'équilibrage dans docs/rd-ameliorations.md (régénéré par `node tools/rd_table.js`), à régler avec tools/sim_balance.py.
 
 const RD_WORLD_MAX = 9;
 const RD_PER_WORLD = 4;
+const RD_SURCHARGE_MUL = 2;           // prix d'un niveau en surcharge = 2 × son prix normal
 
 const RD_TABS = [
   { id:'canon',       name:'CANON' },
@@ -120,21 +122,28 @@ function rdCap(u, world){
   return Math.min(rdAbsMax(u), RD_PER_WORLD*(Math.min(world, RD_WORLD_MAX) - u.from + 1));
 }
 
+// plafond de la surcharge : le double du plafond du secteur, sans dépasser le niveau maximal absolu
+function rdSurCap(u, world){ return Math.min(rdAbsMax(u), 2*rdCap(u, world)); }
+
 // prix du niveau `n` (le niveau 1 coûte c0) : progression linéaire de 15 % de c0 par niveau, géométrique pour les valeurs entières
 function rdPrice(u, n){
   return Math.max(1, Math.round(u.geo ? u.c0*Math.pow(u.geo, n - 1) : u.c0*(1 + 0.15*(n - 1))));
 }
 
+// prix réel du niveau `n` quand le secteur `world` est atteint : au-delà du plafond, c'est un niveau en surcharge (prix × RD_SURCHARGE_MUL)
+function rdPriceAt(u, n, world){ return rdPrice(u, n)*(n > rdCap(u, world) ? RD_SURCHARGE_MUL : 1); }
+
 // fiche d'une amélioration pour l'interface : tout ce qu'il faut afficher et si l'achat est possible
-// state : 'locked' (secteur non atteint) | 'needs' (dépend d'une autre amélioration) | 'cap' (plafond actuel) | 'max' (niveau maximal) | 'poor' (composants insuffisants) | 'buy'
+// state : 'locked' (secteur non atteint) | 'needs' (dépend d'une autre amélioration) | 'cap' (plafond de la surcharge atteint) | 'max' (niveau maximal) | 'poor' (composants insuffisants) | 'buy'
+// sur = plafond de la surcharge ; inSur = niveau acheté au-delà du plafond (fiche en surcharge) ; nextSur = le prochain achat est un niveau en surcharge
 function rdView(meta, u, world){
   world = world || rdWorldReached();
-  const L = rdLevel(meta, u.id), cap = rdCap(u, world), abs = rdAbsMax(u);
-  const v = { u, level:L, cap, abs, from:u.from, total:L > 0 ? u.show(L) : 'aucun', next:null, price:null, state:'buy', nextWorld:null, need:null };
+  const L = rdLevel(meta, u.id), cap = rdCap(u, world), sur = rdSurCap(u, world), abs = rdAbsMax(u);
+  const v = { u, level:L, cap, sur, abs, inSur:L > cap, nextSur:false, from:u.from, total:L > 0 ? u.show(L) : 'aucun', next:null, price:null, state:'buy', nextWorld:null, need:null };
   if (world < u.from){ v.state = 'locked'; return v; }
   if (L >= abs){ v.state = 'max'; return v; }
-  if (L >= cap){ v.state = 'cap'; v.nextWorld = world < RD_WORLD_MAX ? world + 1 : null; return v; }
-  v.next = u.show(L + 1); v.price = rdPrice(u, L + 1);
+  if (L >= sur){ v.state = 'cap'; v.nextWorld = world < RD_WORLD_MAX ? world + 1 : null; return v; }
+  v.nextSur = L + 1 > cap; v.next = u.show(L + 1); v.price = rdPriceAt(u, L + 1, world);
   if (u.needs && rdLevel(meta, u.needs) < 1){ v.state = 'needs'; v.need = RD_BY_ID[u.needs]; return v; }
   if (meta.composants < v.price) v.state = 'poor';
   return v;
@@ -154,16 +163,17 @@ function rdCanBuy(meta, id, world){
 
 // achète le niveau suivant : débite `meta`, renvoie true ; sinon false sans rien modifier
 function rdBuy(meta, id, world){
+  world = world || rdWorldReached();
   if (!rdCanBuy(meta, id, world).ok) return false;
   const u = RD_BY_ID[id], L = rdLevel(meta, id);
-  meta.composants -= rdPrice(u, L + 1);
+  meta.composants -= rdPriceAt(u, L + 1, world);
   if (!meta.niv) meta.niv = {};
   meta.niv[id] = L + 1;
   return true;
 }
 
-// coût cumulé déjà investi dans une amélioration au niveau L
-function rdInvested(u, L){ let s = 0; for (let n = 1; n <= L; n++) s += rdPrice(u, n); return s; }
+// coût cumulé déjà investi dans une amélioration au niveau L (avec `world` : niveaux en surcharge comptés à leur prix réel)
+function rdInvested(u, L, world){ let s = 0; for (let n = 1; n <= L; n++) s += world ? rdPriceAt(u, n, world) : rdPrice(u, n); return s; }
 
 // vrai si au moins une amélioration de la liste est achetable maintenant (point doré des onglets)
 function rdAnyBuyable(meta, list, world){ return (list || RD_UPGRADES).some(u=> rdCanBuy(meta, u.id, world).ok); }

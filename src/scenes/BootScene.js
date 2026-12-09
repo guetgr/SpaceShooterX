@@ -41,6 +41,9 @@ class BootScene extends Phaser.Scene{
       { key:'planetSrcW3',  src:PLANET_W3_B64,     fw:0,   fh:0,   n:0 },
       { key:'cloudsEarth',  src:CLOUDS_EARTH_B64,  fw:0,   fh:0,   n:0 },
       { key:'uiFrag',       src:UI_ICONS.frag,    fw:0,   fh:0,   n:0 },
+      ...MOB_SHOT_TEX,      // tirs animés des petits mobs (data/mob-shots.js)
+      ...BOSS_SHOT_TEX,     // tirs animés des anciens boss, par phase (data/boss-shots.js)
+      { key:'compGearS',    src:COMP_GEAR_S_B64,  fw:0,   fh:0,   n:0 },
       { key:'uiStar',       src:UI_ICONS.star,    fw:0,   fh:0,   n:0 },
       { key:'orbitW1',      src:ORBIT_W1_B64,      fw:0,   fh:0,   n:0 },
       { key:'playerBase',   src:PLAYER_BASE_B64,   fw:0,   fh:0,   n:0 },
@@ -103,6 +106,7 @@ class BootScene extends Phaser.Scene{
       { key:'kamiCharge', src:KAMI_CHARGE_B64, fw:65, fh:102, n:9 },
       { key:'kamiBoom', src:KAMI_BOOM_B64, fw:106, fh:119, n:4 },
       ...mobV2Textures(),                                  // mobs refaits du monde 2 (data/mob-v2.js)
+      ...w3Textures(),                                     // monde 3 : mobs animés, décors des fonds, vignettes des boss (data/w3-data.js)
       { key:'vortexIdle', src:VORTEX_IDLE_B64, fw:87, fh:96, n:7 },
       { key:'vortexArrive', src:VORTEX_ARRIVE_B64, fw:94, fh:113, n:7 },
       { key:'vortexDeath', src:VORTEX_DEATH_B64, fw:122, fh:166, n:4 },
@@ -187,7 +191,7 @@ class BootScene extends Phaser.Scene{
     const onTextureAdded = (key)=>{
       const t = byKey[key];
       if (!t) return;
-      if (t.n > 0) this.sliceIntoFrames(key, t.fw, t.fh, t.n);
+      if (t.n > 0) this.sliceIntoFrames(key, t.fw, t.fh, t.n, t.cols);
       this.pendingCustomTextures -= 1;
       if (this.pendingCustomTextures <= 0){
         this.textures.off('addtexture', onTextureAdded);
@@ -198,10 +202,10 @@ class BootScene extends Phaser.Scene{
     CUSTOM_TEXTURES.forEach(t=> this.textures.addBase64(t.key, t.src));
   }
 
-  sliceIntoFrames(key, frameWidth, frameHeight, count){
-    const tex = this.textures.get(key);
+  sliceIntoFrames(key, frameWidth, frameHeight, count, cols){
+    const tex = this.textures.get(key), c = cols || count;      // planche en grille : `cols` images par ligne (sans `cols` : une seule ligne)
     for (let i=0;i<count;i++){
-      tex.add(i, 0, i*frameWidth, 0, frameWidth, frameHeight);
+      tex.add(i, 0, (i % c)*frameWidth, Math.floor(i / c)*frameHeight, frameWidth, frameHeight);
     }
   }
 
@@ -226,6 +230,9 @@ class BootScene extends Phaser.Scene{
     this.anims.create({ key:'satgunIdle', frames:this.anims.generateFrameNumbers('satgunSheet', {start:0,end:4}), frameRate:6, repeat:-1 });
     this.anims.create({ key:'satgunCharge', frames:this.anims.generateFrameNumbers('satgunSheet', {start:5,end:6}), frameRate:9, repeat:-1 });
     this.anims.create({ key:'satgunRecoil', frames:this.anims.generateFrameNumbers('satgunSheet', {start:7,end:8}), frameRate:10, repeat:0 });
+    BOSS_SHOT_TEX.forEach(t=> this.anims.create({ key:t.key, frames:this.anims.generateFrameNumbers(t.key, { start:0, end:t.n - 1 }), frameRate:t.key.indexOf('msbMz_') === 0 ? 30 : (t.key.indexOf('msbIm_') === 0 ? 28 : 14), repeat:t.key.indexOf('msb_') === 0 ? -1 : 0 }));      // tirs des anciens boss : projectile en boucle, éclat, impact
+    Object.keys(MOB_SHOT).forEach(m=>[['ms_' + m, 'ms_' + m, 7, 14, -1], ['msMz_' + m, 'msMz_' + m, 5, 30, 0], ['msIm_' + m, 'msIm_' + m, 7, 28, 0]]
+      .forEach(a=> this.anims.create({ key:a[0], frames:this.anims.generateFrameNumbers(a[1], { start:0, end:a[2] }), frameRate:a[3], repeat:a[4] })));      // tirs des petits mobs : projectile en boucle, éclat de départ et impact
     [['brOrb', 'brFxOrb', 7, 16, -1], ['brCharge', 'brFxCharge', 11, 26, 0], ['brMuzzle', 'brFxMuzzle', 5, 30, 0], ['explodeBras', 'brFxBoom', 13, 24, 0], ['brImpact', 'brFxImpact', 7, 28, 0]]
       .forEach(a=> this.anims.create({ key:a[0], frames:this.anims.generateFrameNumbers(a[1], { start:0, end:a[2] }), frameRate:a[3], repeat:a[4] }));      // mob « Bras écartés » (enemies/bras.js)
     [['arMissile', 'arFxMissile', 7, 16, -1], ['arBoomL', 'arFxBoomL', 13, 24, 0], ['arShock', 'arFxShock', 9, 22, 0]]

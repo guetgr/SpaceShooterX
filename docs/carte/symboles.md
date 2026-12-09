@@ -238,6 +238,10 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `BOSS_ROWS` | const | `src/gfx/sprite-rows.js` |  |
 | `BOSS_RUN_ALERT_HP` | const | `src/data/balance.js` |  |
 | `BOSS_RUSH` | const | `src/data/boss-arrival.js` |  |
+| `BOSS_SHOT` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_OF_TEX` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_PHASE_SC` | const | `src/data/boss-shots.js` |  |
+| `BOSS_SHOT_TEX` | const | `src/data/boss-shots.js` |  |
 | `BOSS_SPRITES` | const | `src/data/bosses.js` |  |
 | `BOSS_TIER_DMG` | const | `src/data/bosses.js` |  |
 | `BOSS_TIER_HP` | const | `src/data/bosses.js` |  |
@@ -255,6 +259,8 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `bossPhaseThresholds` | fonction | `src/data/bosses.js` |  |
 | `bossSecondForm` | méthode | `src/bosses/core.js` | `GameScene` |
 | `bossShot` | méthode | `src/bosses/core.js` | `GameScene` |
+| `bossShotOwner` | méthode | `src/bosses/boss-shots.js` | `GameScene` |
+| `bossShotSkin` | méthode | `src/bosses/boss-shots.js` | `GameScene` |
 | `BR_FX_B64` | const | `src/data/image-assets.js` |  |
 | `BRAS` | const | `src/enemies/bras.js` |  |
 | `BRAS_SHEET_B64` | const | `src/data/image-assets.js` |  |
@@ -314,6 +320,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `COLLISION_DMG_MUL` | const | `src/data/balance.js` |  |
 | `comboKill` | méthode | `src/systems/combo.js` | `GameScene` |
 | `COMP` | const | `src/data/composants.js` |  |
+| `COMP_GEAR_S_B64` | const | `src/data/image-assets.js` |  |
 | `COMPLETION_STEPS` | const | `src/data/completion.js` |  |
 | `completionDefs` | fonction | `src/data/completion.js` |  |
 | `completionNext` | fonction | `src/data/completion.js` |  |
@@ -360,6 +367,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `DIVER_ROWS` | const | `src/gfx/sprite-rows.js` |  |
 | `DOUBLE_BOSS_HP_MUL` | const | `src/data/bosses.js` |  |
 | `drawCards` | méthode | `src/player/progression.js` | `GameScene` |
+| `drawGalRoute` | méthode | `src/home/galaxy.js` | `HomeScene` |
 | `drawGemFacets` | fonction | `src/gfx/procedural.js` |  |
 | `drawHomeOrbit` | méthode | `src/home/background.js` | `HomeScene` |
 | `DRONE2_EXPL_B64` | const | `src/data/image-assets.js` |  |
@@ -598,6 +606,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `LEVEL_ICONS` | const | `src/data/image-assets.js` |  |
 | `LEVEL_TYPES` | const | `src/data/worlds.js` |  |
 | `levelBossAt` | fonction | `src/data/boss-arrival.js` |  |
+| `levelBossDown` | méthode | `src/game/level.js` | `GameScene` |
 | `levelById` | fonction | `src/data/worlds.js` |  |
 | `levelComp` | méthode | `src/game/level.js` | `GameScene` |
 | `levelCompletionDefs` | fonction | `src/data/completion.js` |  |
@@ -608,11 +617,13 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `levelUp` | méthode | `src/player/progression.js` | `GameScene` |
 | `levelUpdate` | méthode | `src/game/level.js` | `GameScene` |
 | `levelWin` | méthode | `src/game/level.js` | `GameScene` |
+| `levelWinStep` | méthode | `src/game/level.js` | `GameScene` |
 | `levelZoom` | méthode | `src/game/level.js` | `GameScene` |
 | `load` | méthode | `src/audio/music.js` | `FileMusic` |
 | `loadFiles` | méthode | `src/audio/sfx-engine.js` | `Sfx` |
 | `loopSet` | méthode | `src/audio/sfx-engine.js` | `Sfx` |
 | `LT_B64` | const | `src/data/image-assets.js` |  |
+| `lvWarmup` | méthode | `src/game/level.js` | `GameScene` |
 | `makeBossPart` | méthode | `src/bosses/parts.js` | `GameScene` |
 | `makeDefaultStats` | fonction | `src/data/player-stats.js` |  |
 | `makePlanetTexture` | fonction | `src/gfx/planets.js` |  |
@@ -635,11 +646,17 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `mkCanvas` | fonction | `src/gfx/procedural.js` |  |
 | `MOB_ART` | const | `src/gfx/mob-art.js` |  |
 | `MOB_ART2` | const | `src/gfx/mob-art.js` |  |
+| `MOB_SHOT` | const | `src/data/mob-shots.js` |  |
+| `MOB_SHOT_TEX` | const | `src/data/mob-shots.js` |  |
 | `MOB_V2` | const | `src/data/mob-v2.js` |  |
+| `MOB_WEAR` | const | `src/enemies/mob-wear.js` |  |
 | `mobCharge` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
 | `mobFx` | méthode | `src/enemies/mob-fx.js` | `GameScene` |
+| `mobMuzzle` | méthode | `src/enemies/mob-shots.js` | `GameScene` |
+| `mobShotSkin` | méthode | `src/enemies/mob-shots.js` | `GameScene` |
 | `mobV2CreateAnims` | fonction | `src/data/mob-v2.js` |  |
 | `mobV2Textures` | fonction | `src/data/mob-v2.js` |  |
+| `mobWearUpdate` | méthode | `src/enemies/mob-wear.js` | `GameScene` |
 | `MOTHER_CHARGE_B64` | const | `src/data/image-assets.js` |  |
 | `MOTHER_DEATH_B64` | const | `src/data/image-assets.js` |  |
 | `MOTHER_IDLE_B64` | const | `src/data/image-assets.js` |  |
@@ -866,6 +883,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `rawSet` | fonction | `src/core/cloud-save.js` |  |
 | `RD_BY_ID` | const | `src/data/rd.js` |  |
 | `RD_PER_WORLD` | const | `src/data/rd.js` |  |
+| `RD_SURCHARGE_MUL` | const | `src/data/rd.js` |  |
 | `RD_TABS` | const | `src/data/rd.js` |  |
 | `RD_UPGRADES` | const | `src/data/rd.js` |  |
 | `RD_WORLD_MAX` | const | `src/data/rd.js` |  |
@@ -880,13 +898,24 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `rdCardHtml` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdInvested` | fonction | `src/data/rd.js` |  |
 | `rdLevel` | fonction | `src/data/rd.js` |  |
+| `rdLvText` | fonction | `src/ui/surcharge-fx.js` |  |
 | `rdMoreUpdate` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdOfGroup` | const | `src/data/rd.js` |  |
 | `rdPrice` | fonction | `src/data/rd.js` |  |
+| `rdPriceAt` | fonction | `src/data/rd.js` |  |
+| `rdSurAttr` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdSurCap` | fonction | `src/data/rd.js` |  |
+| `rdSurK` | fonction | `src/ui/surcharge-fx.js` |  |
 | `rdTab` | méthode | `src/ui/rd-ui.js` | `GameScene` |
 | `rdU` | fonction | `src/data/rd.js` |  |
 | `rdView` | fonction | `src/data/rd.js` |  |
 | `rdWorldReached` | fonction | `src/data/rd.js` |  |
+| `rdZapArc` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapDraw` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapPath` | const | `src/ui/surcharge-fx.js` |  |
+| `rdZapStart` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapTick` | fonction | `src/ui/surcharge-fx.js` |  |
+| `rdZapTimer` | const | `src/ui/surcharge-fx.js` |  |
 | `realBossAlive` | méthode | `src/events/core.js` | `GameScene` |
 | `recordCompletion` | fonction | `src/data/completion.js` |  |
 | `recordLevelClear` | fonction | `src/data/world-progress.js` |  |
@@ -1201,6 +1230,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `updateNebula` | méthode | `src/events/core.js` | `GameScene` |
 | `updateOrbitalUi` | méthode | `src/home/orbital.js` | `HomeScene` |
 | `updateOverdrive` | méthode | `src/systems/overdrive.js` | `GameScene` |
+| `updatePoisonHud` | méthode | `src/ui/hud.js` | `GameScene` |
 | `updateSettingsLabels` | méthode | `src/ui/dom.js` | `GameScene` |
 | `updateShipDamage` | méthode | `src/player/damage.js` | `GameScene` |
 | `updateShipTier` | méthode | `src/player/progression.js` | `GameScene` |
@@ -1209,6 +1239,7 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `updateSpecials` | méthode | `src/events/types.js` | `GameScene` |
 | `updateSquads` | méthode | `src/enemies/squads-shields.js` | `GameScene` |
 | `updateStyleHud` | méthode | `src/ui/hud.js` | `GameScene` |
+| `updateWarmupSpawns` | méthode | `src/enemies/spawning.js` | `GameScene` |
 | `updateWebs` | méthode | `src/fx/effects.js` | `GameScene` |
 | `updateWorldBg` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `UPGRADE_POOL` | const | `src/data/upgrades.js` |  |
@@ -1231,6 +1262,27 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `W2_CRABE_B64` | const | `src/data/image-assets.js` |  |
 | `W2_INCINERATEUR_B64` | const | `src/data/image-assets.js` |  |
 | `W2_REPARATEUR_B64` | const | `src/data/image-assets.js` |  |
+| `W3_BOSS_META` | const | `src/data/w3-data.js` |  |
+| `W3_BOSSES` | const | `src/data/w3-data.js` |  |
+| `W3_DECOR` | const | `src/data/w3-data.js` |  |
+| `W3_FAU_META` | const | `src/data/w3-data.js` |  |
+| `W3_MOB_K` | const | `src/data/w3-data.js` |  |
+| `W3_MOBS` | const | `src/data/w3-data.js` |  |
+| `W3_ROT_H` | const | `src/world/w3-layer.js` |  |
+| `W3_SHARDS` | const | `src/data/w3-data.js` |  |
+| `W3_TXT` | const | `src/data/w3-data.js` |  |
+| `W3FX` | const | `src/world/w3-layer.js` |  |
+| `w3Layer` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonExpose` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonHalo` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3PoisonStep` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3Reset` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3RotStep` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3RotSurface` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `w3Textures` | fonction | `src/data/w3-data.js` |  |
+| `w3Update` | méthode | `src/world/w3-layer.js` | `GameScene` |
+| `WARMUP_GROUP` | const | `src/data/boss-arrival.js` |  |
+| `WARMUP_GROUP_MS` | const | `src/data/boss-arrival.js` |  |
 | `warpPulse` | méthode | `src/home/galaxy.js` | `HomeScene` |
 | `wasWorldSeen` | fonction | `src/data/world-progress.js` |  |
 | `waveDamage` | méthode | `src/enemies/ai.js` | `GameScene` |
@@ -1261,16 +1313,30 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `wbg2SteamEmit` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbg2SteamUpdate` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbg2WallEdge` | fonction | `src/world/bg-monde2.js` |  |
+| `WBG3` | const | `src/world/bg-monde3.js` |  |
+| `WBG3_SIDE` | const | `src/world/bg-monde3.js` |  |
+| `WBG3_TOMBS` | const | `src/world/bg-monde3.js` |  |
+| `wbg3Build` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Far` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Near` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Shade` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbg3Tex` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgAtmosphere` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_archives` | méthode | `src/world/bg-monde3.js` | `GameScene` |
+| `wbgBuild_audit` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_benne` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgBuild_broyeur` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgBuild_compactage` | méthode | `src/world/bg-monde2.js` | `GameScene` |
+| `wbgBuild_cortege` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_cristaux` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_debris` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_direction` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_fosse` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_horizon` | méthode | `src/world/bg-monde.js` | `GameScene` |
+| `wbgBuild_mausolee` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_patrouille` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_quai` | méthode | `src/world/bg-monde2.js` | `GameScene` |
+| `wbgBuild_registre` | méthode | `src/world/bg-monde3.js` | `GameScene` |
 | `wbgBuild_station` | méthode | `src/world/bg-monde.js` | `GameScene` |
 | `wbgBuild_tri` | méthode | `src/world/bg-monde2.js` | `GameScene` |
 | `wbgEarthTexture` | méthode | `src/world/bg-monde.js` | `GameScene` |
@@ -1294,4 +1360,4 @@ Cherchez un nom (Ctrl+F) pour savoir où il est défini. « méthode » = métho
 | `ZOOM_END` | const | `src/core/constants.js` |  |
 | `ZOOM_START` | const | `src/core/constants.js` |  |
 
-1287 symboles.
+1353 symboles.

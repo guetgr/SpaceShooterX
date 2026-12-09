@@ -136,6 +136,32 @@ const EVENT_PARAMS = {
     { key:'bulletDmg', label:'Dégâts des tirs', min:0, max:100, step:1, unit:'dégâts', def:(a)=>5 + Math.floor(a/2) },
     { key:'contactDmg', label:'Dégâts au contact', min:0, max:100, step:1, unit:'dégâts', def:(a)=>12 + a },
   ],
+  // monde 3 (events/w3-events.js)
+  toile: [
+    { key:'dur', label:'Durée', min:0.5, max:300, step:0.5, unit:'s', def:22 },
+    { key:'every', label:'Une toile toutes les', min:0.3, max:20, step:0.1, unit:'s', def:2.4 },
+    { key:'webHp', label:'Solidité d\'une toile', min:1, max:200, step:1, unit:'tirs', int:true, def:9 },
+  ],
+  froid: [
+    { key:'dur', label:'Durée', min:0.5, max:300, step:0.5, unit:'s', def:20 },
+    { key:'slide', label:'Glissade des mobs', min:0, max:2000, step:10, unit:'px/s', def:900 },
+  ],
+  puanteur: [
+    { key:'dur', label:'Durée', min:0.5, max:300, step:0.5, unit:'s', def:20 },
+    { key:'lane', label:'Largeur du chemin sans gaz', min:40, max:300, step:5, unit:'px', def:100 },
+    { key:'poison', label:'Vie rouge par seconde dans le gaz', min:0, max:100, step:0.5, unit:'PV/s', def:8 },
+    { key:'recover', label:'Vie rouge rendue par seconde hors du gaz', min:0, max:100, step:0.5, unit:'PV/s', def:12 },
+    { key:'hold', label:'Temps dans le gaz avant la vraie perte', min:0.5, max:30, step:0.5, unit:'s', def:4 },
+  ],
+  tampons: [
+    { key:'dur', label:'Durée', min:0.5, max:300, step:0.5, unit:'s', def:16 },
+    { key:'every', label:'Un tampon toutes les', min:0.2, max:10, step:0.05, unit:'s', def:0.85 },
+    { key:'damage', label:'Dégâts d\'un tampon', min:0, max:100, step:1, unit:'dégâts', def:12 },
+  ],
+  cortege: [
+    { key:'dur', label:'Durée', min:0.5, max:300, step:0.5, unit:'s', def:20 },
+    { key:'every', label:'Une rangée toutes les', min:0.5, max:20, step:0.1, unit:'s', def:3.4 },
+  ],
 };
 
 // valeur d'un paramètre pour la scène : params de l'événement programmé en cours > eventTune du niveau > valeur d'origine (selon l'alerte)

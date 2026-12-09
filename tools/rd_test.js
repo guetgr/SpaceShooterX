@@ -33,6 +33,11 @@ ok(cap('c_perfo', 3) === 10 || cap('c_perfo', 3) === 4, 'perforation : 4 au sect
 ok(run("rdCap(RD_BY_ID['k_nano'], 4)") === 4 && run("rdCap(RD_BY_ID['k_nano'], 9)") === 24, 'secteur 4 : 4 puis 24 au secteur 9');
 ok(cap('c_perfo', 9) === 10 && cap('p_charges', 9) === 6, 'les valeurs entières sont bornées par `max`');
 ok(cap('c_puissance', 14) === 36, 'jamais au-delà du secteur 9');
+const sur = (id, w)=> run("rdSurCap(RD_BY_ID['" + id + "'], " + w + ")");
+ok(sur('c_puissance', 1) === 8 && sur('c_puissance', 2) === 16 && sur('c_vitesse', 1) === 0 && sur('c_vitesse', 2) === 8, 'surcharge : jusqu’au double du plafond du secteur');
+ok(sur('c_double', 1) === 8 && sur('c_double', 2) === 8 && sur('c_puissance', 9) === 36, 'surcharge : jamais au-delà du niveau maximal absolu');
+ok(run("rdPriceAt(RD_BY_ID.c_puissance, 4, 1)") === 12 && run("rdPriceAt(RD_BY_ID.c_puissance, 5, 1)") === 26 && run("rdPriceAt(RD_BY_ID.c_puissance, 5, 2)") === 13, 'prix : normal jusqu’au plafond, doublé en surcharge');
+ok(run("rdInvested(RD_BY_ID.c_puissance, 5, 1)") === run("rdInvested(RD_BY_ID.c_puissance, 4)") + 26 && run("rdInvested(RD_BY_ID.c_puissance, 5)") === run("rdInvested(RD_BY_ID.c_puissance, 4)") + 13, 'investi : la surcharge comptée à son prix réel quand le secteur est donné');
 
 // ---- achat : jamais de modification quand il est impossible
 const mk = (c, niv)=> "({ v:4, composants:" + c + ", niv:" + JSON.stringify(niv || {}) + " })";
@@ -43,8 +48,13 @@ const mk = (c, niv)=> "({ v:4, composants:" + c + ", niv:" + JSON.stringify(niv 
   ok(run("rdBuy(m, 'c_vitesse', 1)") === false && run("rdCanBuy(m, 'c_vitesse', 1).reason") === 'secteur', 'secteur non atteint : refus');
   ok(run("rdBuy(m, 'b_reprise', 2)") === false && run("rdCanBuy(m, 'b_reprise', 2).reason") === 'dependance', 'bouclier : la reprise exige la capacité');
   ctx.m = run(mk(100, { c_puissance:4 }));
-  ok(run("rdBuy(m, 'c_puissance', 1)") === false && run("rdCanBuy(m, 'c_puissance', 1).reason") === 'plafond', 'plafond du secteur atteint : refus');
-  ok(run("rdBuy(m, 'c_puissance', 2)") === true && ctx.m.niv.c_puissance === 5, 'le secteur suivant ouvre 4 niveaux de plus');
+  ok(run("rdBuy(m, 'c_puissance', 2)") === true && ctx.m.niv.c_puissance === 5 && ctx.m.composants === 87, 'le secteur suivant ouvre 4 niveaux de plus, au prix normal');
+  // ---- surcharge (04/12/2026) : au-delà du plafond, jusqu'au double, chaque niveau au double du prix
+  ctx.m = run(mk(100, { c_puissance:4 }));
+  ok(run("rdView(m, RD_BY_ID.c_puissance, 1).nextSur") === true && run("rdBuy(m, 'c_puissance', 1)") === true && ctx.m.niv.c_puissance === 5 && ctx.m.composants === 74 && run("rdView(m, RD_BY_ID.c_puissance, 1).inSur") === true, 'plafond du secteur atteint : achat en surcharge au double du prix (26)');
+  ctx.m = run(mk(1000, { c_puissance:8 }));
+  ok(run("rdBuy(m, 'c_puissance', 1)") === false && JSON.stringify(ctx.m.niv) === '{"c_puissance":8}' && run("rdCanBuy(m, 'c_puissance', 1).reason") === 'plafond', 'surcharge au maximum (double du plafond) : refus, meta intacte');
+  ok(run("rdBuy(m, 'c_puissance', 2)") === true && ctx.m.niv.c_puissance === 9 && ctx.m.composants === 1000 - 2*run("rdPrice(RD_BY_ID.c_puissance, 9)"), 'secteur 2 : le niveau 9 dépasse le plafond (8), il est en surcharge');
   ctx.m = run(mk(8));
   ok(run("rdBuy(m, 'c_puissance', 1)") === true && ctx.m.composants === 0 && ctx.m.niv.c_puissance === 1, 'achat niveau 1 : 8 composants débités');
 }

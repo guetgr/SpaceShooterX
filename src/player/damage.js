@@ -65,12 +65,14 @@ mixin(GameScene, {
     }
   },
 
-  damagePlayer(amount){
+  // opt.exact : montant déjà final (poison de la puanteur, events/w3-events.js : la vie rouge affichée est exactement ce qui sera perdu) — ni multiplicateur de dégâts ennemis ni blindage
+  damagePlayer(amount, opt){
     if (this.hitCooldown > 0 || !this.running) return;
+    const exact = !!(opt && opt.exact);
     if (this.odActive > 0){                         // OVERDRIVE: bouclier jaune sans limite de dégâts — tout est absorbé pendant toute la durée
       this.hitCooldown = 180; this.cameras.main.flash(70, 255, 210, 74, false); sfx.shieldHit(); return;
     }
-    amount *= this.enemyDmgMul();
+    if (!exact) amount *= this.enemyDmgMul();
     if (this.dodgeInvuln > 0) return; // mid-dash immunity from ESQUIVE
     this.runHits = (this.runHits || 0) + 1;      // objectif de finition « sans te faire toucher » (tous les niveaux, y compris le tuto)
     this.hitCooldown = 350 + (this.stats.hitGrace || 0); // short cooldown — damage still feels continuous under sustained contact (RESILIENCE l'allonge)
@@ -108,7 +110,7 @@ mixin(GameScene, {
       return;
     }
 
-    const finalAmount = amount * (1 - this.stats.armorPct);
+    const finalAmount = exact ? amount : amount * (1 - this.stats.armorPct);
     this.hp -= finalAmount;
     // RESERVE DE SECOURS : une fois par mission, quand les PV passent sous 30 %, la réserve se libère en bouclier (peut dépasser la capacité)
     if (this.stats.shieldReserve > 0 && !this.reserveUsed && this.hp > 0 && this.hp < this.stats.maxHp*0.30){

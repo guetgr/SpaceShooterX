@@ -1,6 +1,7 @@
 "use strict";
 // Méthodes de GameScene — page R&D (page de droite de l'accueil) : quatre intercalaires (CANON, CARCASSE, BOUCLIER, PROPULSEURS), une fiche par amélioration (data/rd.js).
 // Chaque fiche : effet, niveau acheté / plafond actuel, bonus total, bénéfice du prochain achat, prix, bouton. Les lignes bloquées restent visibles.
+// Au-delà du plafond, les achats sont en SURCHARGE (prix doublé, jusqu'au double du plafond) : bouton jaune, fiche entourée d'éclairs (ui/surcharge-fx.js).
 
 mixin(GameScene, {
   // intercalaire affiché (CANON par défaut)
@@ -9,21 +10,22 @@ mixin(GameScene, {
   // bouton d'une fiche : { html, can }
   rdButton(v){
     const ic = uiIco('frag');
+    if (v.state === 'buy' && v.nextSur) return { html:'SURCHARGE · NIVEAU ' + (v.level + 1) + '<small>' + ic + ' ' + v.price + ' (prix x' + RD_SURCHARGE_MUL + ')</small>', can:true, sur:true };
     if (v.state === 'buy') return { html:'ACHETER · NIVEAU ' + (v.level + 1) + '<small>' + ic + ' ' + v.price + '</small>', can:true };
     if (v.state === 'poor') return { html:'IL MANQUE ' + (v.price - this.meta.composants) + ' ' + ic + '<small>' + v.price + ' pour le niveau ' + (v.level + 1) + '</small>', can:false };
-    if (v.state === 'cap') return { html:'PLAFOND ATTEINT<small>' + (v.nextWorld ? 'secteur ' + v.nextWorld + ' : +' + RD_PER_WORLD + ' niveaux' : 'plafond de la campagne') + '</small>', can:false };
+    if (v.state === 'cap') return { html:'SURCHARGE AU MAXIMUM<small>' + (v.nextWorld ? 'secteur ' + v.nextWorld + ' : +' + RD_PER_WORLD + ' niveaux, +' + RD_PER_WORLD + ' en surcharge' : 'plafond de la campagne') + '</small>', can:false };
     if (v.state === 'needs') return { html:'REQUIERT ' + v.need.name + '<small>niveau 1 minimum</small>', can:false };
     if (v.state === 'max') return { html:'NIVEAU MAXIMAL', can:false };
     return { html:'SECTEUR ' + v.from + ' REQUIS', can:false };
   },
 
   rdCardHtml(meta, u, world){
-    const v = rdView(meta, u, world), b = this.rdButton(v), locked = v.state === 'locked';
-    const lv = locked ? '<span class="rdu-lv">SECTEUR ' + v.from + '</span>' : '<span class="rdu-lv">NIV ' + v.level + ' / ' + v.cap + '</span>';
+    const v = rdView(meta, u, world), b = this.rdButton(v), locked = v.state === 'locked', sa = rdSurAttr(v);
+    const lv = locked ? '<span class="rdu-lv">SECTEUR ' + v.from + '</span>' : '<span class="rdu-lv">' + rdLvText(v) + '</span>';
     const fx = locked ? '' : '<div class="rdu-fx"><span>BONUS ACTUEL <b>' + v.total + '</b></span>' + (v.next ? '<span>PROCHAIN ACHAT <b>' + v.next + '</b></span>' : '') + '</div>';
-    return '<article class="rdu st-' + v.state + (b.can ? ' aff' : '') + '" data-id="' + u.id + '"><div class="rdu-head"><b class="rdu-nm">' + u.name + '</b>' + lv + '</div>' +
+    return '<article class="rdu st-' + v.state + (b.can ? ' aff' : '') + sa.cls + '"' + sa.style + ' data-id="' + u.id + '"><div class="rdu-head"><b class="rdu-nm">' + u.name + '</b>' + lv + '</div>' +
       '<div class="rdu-desc">' + u.desc + '</div>' + fx +
-      '<button class="rdu-buy"' + (b.can ? '' : ' disabled') + '>' + b.html + '</button></article>';
+      '<button class="rdu-buy' + (b.sur ? ' buy-sur' : '') + '"' + (b.can ? '' : ' disabled') + '>' + b.html + '</button></article>';
   },
 
   renderRd(){
@@ -46,6 +48,7 @@ mixin(GameScene, {
     const scroll = document.getElementById('treeScroll'), y = scroll.scrollTop;
     scroll.innerHTML = list.map(u=> this.rdCardHtml(meta, u, world)).join('');
     scroll.scrollTop = y;
+    rdZapStart();
     this.rdMoreUpdate(); setTimeout(()=> this.rdMoreUpdate(), 500);      // la page peut encore être masquée / en glissement : on remesure après
   },
 

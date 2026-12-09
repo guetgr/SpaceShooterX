@@ -68,6 +68,12 @@ const EXPECTED = {
   ice:      a=>({ dur:14, slide:220 }),
   shieldwall:a=>({ dur:3, cols:7, rows:mx(1, mn(6, 1 + fl((a - 4)/2))), speed:36 + 3*a, fireMin:1800, fireMax:3200 }),
   plasma:   a=>({ dur:11, crossSec:10.5, shotMs:520, perShot:10 + fl(a/2), bulletSpeed:130 + a*4, bulletDmg:5 + fl(a/2), contactDmg:12 + a }),
+  // monde 3 (events/w3-events.js) : pas de code d'avant le registre, valeurs choisies à l'intégration
+  toile:    a=>({ dur:22, every:2.4, webHp:9 }),
+  froid:    a=>({ dur:20, slide:900 }),
+  puanteur: a=>({ dur:20, lane:100, poison:8, recover:12, hold:4 }),
+  tampons:  a=>({ dur:16, every:0.85, damage:12 }),
+  cortege:  a=>({ dur:20, every:3.4 }),
 };
 same(Object.keys(ctx.EVENT_PARAMS).sort(), Object.keys(ctx.EVENT_DEFS).sort(), 'un événement sans entrée dans EVENT_PARAMS (ou l\'inverse)');
 let n = 0;

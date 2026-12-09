@@ -242,7 +242,8 @@ made = {}
 for name, (pal, rows) in ICONS.items():
     made[name] = render(pal, rows)
 made['arrow_l'] = made['arrow_r'].transpose(Image.FLIP_LEFT_RIGHT)
-for name, im in made.items(): im.save('assets/sprites/ui_%s.png' % name)
+for name, im in made.items():
+    if name != 'frag': im.save('assets/sprites/ui_%s.png' % name)      # 'frag' (◆) = engrenage de ferraille fait depuis l'usine à sprites (assets/sprites/ui_frag.png, 24 px) : ne pas l'écraser
 print(len(made), 'icônes :', ' '.join(made))
 
 # planche d'aperçu (fond sombre, x6)

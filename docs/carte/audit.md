@@ -77,6 +77,7 @@ Un nom présent une seule fois dans tout le dépôt (src, index.html, editor.htm
 - `tools/perks_test.py` — Atouts GLOBAUX (R&D, permanents) vs atouts de MISSION (cartes de la partie) : les modules R&D sont appliqués au décollage et listés séparément en paus
 - `tools/rd_table.js` — Génère docs/rd-ameliorations.md : tableau d'équilibrage des améliorations R&D et atelier (data/rd.js). node tools/rd_table.js
 - `tools/rd_test.js` — Vérifie la R&D et l'atelier (data/rd.js, data/meta.js), sans navigateur : node tools/rd_test.js
+- `tools/reloop_music.py` — Recoupe une BOUCLE PROPRE dans une musique du jeu qui boucle mal (silence au début, ou fin qui ne raccorde pas au début).
 - `tools/serve.py` — Serveur local de développement (sans cache : tu modifies un fichier, tu rafraîchis la page, c'est pris en compte).
 - `tools/sim/bot.js` — Simulateur d'équilibrage : joueur automatique + avance rapide, injecté dans la page par tools/sim_balance.py
 - `tools/sim_balance.py` — Simulateur d'équilibrage des niveaux : un joueur automatique joue les niveaux en avance rapide (~60x le temps réel), sans affichage ni son.

@@ -74,6 +74,8 @@ const ORBIT_W1_B64 = asset('sprites/orbit_w1.webp');
 const LEVEL_ICONS = {
   'w1-tuto': asset('sprites/lvl_w1_tuto.webp'), 'w1-l1': asset('sprites/lvl_w1_l1.webp'), 'w1-l2': asset('sprites/lvl_w1_l2.webp'),
   'w1-l3': asset('sprites/lvl_w1_l3.webp'), 'w1-l4': asset('sprites/lvl_w1_l4.webp'), 'w1-l5': asset('sprites/lvl_w1_l5.webp'),
+  'w2-l1': asset('sprites/lvl_w2_l1.webp'), 'w2-l2': asset('sprites/lvl_w2_l2.webp'), 'w2-l3': asset('sprites/lvl_w2_l3.webp'), 'w2-l4': asset('sprites/lvl_w2_l4.webp'), 'w2-l5': asset('sprites/lvl_w2_l5.webp'), 'w2-l6': asset('sprites/lvl_w2_l6.webp'),
+  'w3-l1': asset('sprites/lvl_w3_l1.webp'), 'w3-l2': asset('sprites/lvl_w3_l2.webp'), 'w3-l3': asset('sprites/lvl_w3_l3.webp'), 'w3-l4': asset('sprites/lvl_w3_l4.webp'), 'w3-l5': asset('sprites/lvl_w3_l5.webp'), 'w3-l6': asset('sprites/lvl_w3_l6.webp'),
 };
 
 const PLAYER_BULLET_B64 = asset('sprites/player_bullet.png');
@@ -321,3 +323,5 @@ const W2_INCINERATEUR_B64 = asset('sprites/w2_incinerateur.webp');
 const W2_BENNE_B64 = asset('sprites/w2_benne.webp');
 const W2_BROYEUR_B64 = asset('sprites/w2_broyeur.webp');
 const W2_REPARATEUR_B64 = asset('sprites/w2_reparateur.webp');
+// composant ◆ ramassable (engrenage rouillé, choisi par Bio) : 20 px, déjà à la taille d'affichage
+const COMP_GEAR_S_B64 = asset('sprites/comp_gear_s.webp');

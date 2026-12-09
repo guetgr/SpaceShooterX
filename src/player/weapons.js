@@ -43,13 +43,12 @@ mixin(GameScene, {
 
     const isLaser = mode === 'laser';
     const n = this.stats.spreadCount;
-    const spreadAngle = n > 1 ? Math.min(14, 150/(n-1)) : 14; // degrees between shots (l'éventail se resserre quand il y a beaucoup de projectiles: jamais plus de 150°)
-    const baseAngle = -90;
-    const startOffset = -((n-1)/2) * spreadAngle;
+    // tirs PARALLÈLES, tout droit (choix de Bio, comme la planche Démo) : plus d'éventail ; l'écart se resserre pour ne jamais dépasser 72 px de large
+    const gap = n > 1 ? Math.min(12, 72/(n-1)) : 0;
+    const rad = Phaser.Math.DegToRad(-90);
     for (let i=0;i<n;i++){
-      const angleDeg = baseAngle + startOffset + i*spreadAngle;
-      const rad = Phaser.Math.DegToRad(angleDeg);
-      const b = this.playerBullets.create(this.player.x, this.player.y-20, isLaser ? 'laser' : 'bulletP2');
+      const ox = (i - (n-1)/2) * gap;
+      const b = this.playerBullets.create(this.player.x + ox, this.player.y-20, isLaser ? 'laser' : 'bulletP2');
       b.setDepth(5);
       if (!isLaser) b.setScale(0.34);
       b.pierceLeft = isLaser ? 999 : this.stats.pierce;

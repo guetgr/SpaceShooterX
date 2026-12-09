@@ -2,8 +2,19 @@
 // Méthodes de GameScene — apparition des ennemis et des vagues.
 mixin(GameScene, {
   /* ---------- SPAWNING ---------- */
+  // échauffement d'un ordre « boss » (data/boss-arrival.js) : un petit groupe de mobs de la liste du niveau à intervalle fixe, sans les renforts du mode sans fin
+  updateWarmupSpawns(delta){
+    this.spawnTimer -= delta;
+    if (this.spawnTimer > 0) return;
+    this.spawnTimer = WARMUP_GROUP_MS;
+    const n = WARMUP_GROUP[0] + Math.floor(Math.random()*(WARMUP_GROUP[1] - WARMUP_GROUP[0] + 1));
+    for (let i = 0; i < n; i++) this.spawnEnemy();
+  },
   spawnEnemy(){
     if (this.lvDef && this.lvDef.timelineOnly === 1) return;
+    // `maxMobs` du niveau : jamais plus d'ennemis que ça en même temps (échauffement du boss compris)
+    const room = (this.lvDef && this.lvDef.maxMobs) ? this.lvDef.maxMobs - this.enemies.countActive(true) : Infinity;
+    if (room <= 0) return;
     // niveau d'alerte élevé = les types d'ennemis plus vicieux arrivent plus tôt
     const t = this.elapsed + (this.alertLevel-1)*12;
     // pool of available types grows over time — more variety the longer you survive
@@ -31,9 +42,10 @@ mixin(GameScene, {
     // le kamikaze vient à plusieurs aux hauts niveaux ; les araignées viennent TOUJOURS en groupe serré (elles tissent entre elles)
     if (type === 'kamikaze') count = this.alertLevel >= 7 ? 3 : (this.alertLevel >= 4 ? 2 : 1);
     if (type === 'spider')   count = this.alertLevel >= 8 ? 4 : (this.alertLevel >= 4 ? 3 : 2);
+    if (type === 'w3huissier') count = this.alertLevel >= 8 ? 3 : 2;            // monde 3 : les huissiers viennent à plusieurs
     let cx = null;
-    if (type === 'spider'){ const vx = this.visibleXRange(150); cx = Phaser.Math.Between(vx.min, vx.max); }
-    for (let i=0;i<count;i++){
+    if (type === 'spider' || type === 'w3huissier'){ const vx = this.visibleXRange(150); cx = Phaser.Math.Between(vx.min, vx.max); }
+    for (let i=0;i<Math.min(count, room);i++){
       this.spawnOneEnemy(type, cx === null ? undefined : cx + (i-(count-1)/2)*Phaser.Math.Between(55,75));
     }
   },
@@ -42,7 +54,7 @@ mixin(GameScene, {
     if (this.enemies.countActive(true) >= ENEMY_HARD_CAP) return null;   // plafond absolu (fluidité)
     // certains ennemis se balancent latéralement après leur spawn — on leur laisse
     // assez de marge pour que le wobble ne les sorte pas de la zone visible (zoom)
-    const wobbleMargin = { drone:46, swarmer:70, bomber:40, sat:40, satgun:34, bras:36, pilleur:40, eclaireur:64 }[type] || 0;
+    const wobbleMargin = { drone:46, swarmer:70, bomber:40, sat:40, satgun:34, bras:36, pilleur:40, eclaireur:64, w3huissier:50, w3radie:42, w3forfait:42, w3forfaitMini:28, w3embaumeur:42, w3porte:42 }[type] || 0;
     const vis = this.visibleXRange(30 + wobbleMargin);
     let x = (xOverride !== undefined) ? Phaser.Math.Clamp(xOverride, vis.min, vis.max) : Phaser.Math.Between(vis.min, vis.max);
     const art = ENEMY_ART[type];
@@ -260,6 +272,8 @@ mixin(GameScene, {
       e.fireCd = Phaser.Math.Between(800,1500);
       e.scoreValue = st.score;
       e.contactDamage = st.dmg;
+    } else if (W3_MOBS[type]){          // monde 3 : araignée, radié, huissiers, forfait, embaumeur, porte-cercueil (enemies/w3-mobs.js)
+      this.w3MobInit(e, x, st, hpScale, speedScale);
     }
 
     // niveau 4+ : une partie des mobs entre par les côtés et traverse l'écran (de quoi te faire bouger)

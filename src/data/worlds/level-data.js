@@ -144,7 +144,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 60
   },
@@ -201,7 +201,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 75
   },
@@ -264,7 +264,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -328,7 +328,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -465,7 +465,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w2-l1": {
@@ -515,7 +515,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 75
   },
@@ -566,7 +566,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -632,7 +632,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 80
   },
@@ -707,7 +707,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -783,7 +783,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -814,38 +814,13 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
         "type": "diver",
         "from": 0,
         "w": 16
-      },
-      {
-        "type": "turret",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "tank",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 0,
-        "w": 10
-      },
-      {
-        "type": "bomber",
-        "from": 0,
-        "w": 12
-      },
-      {
-        "type": "kamikaze",
-        "from": 0,
-        "w": 14
       }
     ],
     "bg": "broyeur",
     "boss": "dread",
     "finalBoss": null,
     "bossName": null,
-    "hpMul": 1,
+    "hpMul": 0.4,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
@@ -855,8 +830,9 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
-    }
+      "smallEvents": false
+    },
+    "bossAt": 40
   },
   "w3-l1": {
     "id": "w3-l1",
@@ -870,7 +846,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "events": [
       {
-        "kind": "spiders",
+        "kind": "toile",
         "at": 20
       }
     ],
@@ -881,121 +857,33 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "spawnClock": "difficulty",
     "spawns": [
       {
-        "type": "grunt",
-        "from": -1,
-        "w": 38
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
       },
       {
-        "type": "diver",
-        "from": 8,
-        "w": 16
-      },
-      {
-        "type": "shooter",
-        "from": 12,
-        "w": 22
-      },
-      {
-        "type": "turret",
-        "from": 20,
-        "w": 12
-      },
-      {
-        "type": "drone",
-        "from": 28,
-        "w": 16
-      },
-      {
-        "type": "splitter",
-        "from": 35,
-        "w": 14
-      },
-      {
-        "type": "shieldedGrunt",
-        "from": 45,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 50,
-        "w": 10
-      },
-      {
-        "type": "tank",
-        "from": 55,
-        "w": 12
-      },
-      {
-        "type": "bomber",
-        "from": 65,
-        "w": 12
-      },
-      {
-        "type": "sniper",
-        "from": 75,
-        "w": 10
-      },
-      {
-        "type": "swarmer",
-        "from": 80,
-        "w": 18
-      },
-      {
-        "type": "healer",
-        "from": 95,
-        "w": 9
-      },
-      {
-        "type": "ghost",
-        "from": 110,
-        "w": 12
-      },
-      {
-        "type": "elite",
-        "from": 130,
-        "w": 8
-      },
-      {
-        "type": "mothership",
-        "from": 140,
-        "w": 8
-      },
-      {
-        "type": "vortex",
-        "from": 150,
-        "w": 7
-      },
-      {
-        "type": "charo",
-        "from": 100,
-        "w": 11
-      },
-      {
-        "type": "kamikaze",
-        "from": 22,
-        "w": 14
-      },
-      {
-        "type": "spider",
-        "from": 30,
-        "w": 11
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
       }
     ],
-    "bg": null,
-    "boss": "dread",
-    "finalBoss": null,
-    "bossName": null,
+    "bg": "registre",
+    "boss": null,
+    "finalBoss": "greffier",
+    "bossName": "LE GREFFIER",
+    "maxMobs": 6,
+    "spawnPace": 1.5,
     "hpMul": 1,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
       "start": 1.35,
-      "end": 0.9299999999999999,
+      "end": 0.93,
       "seconds": 81
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1012,128 +900,50 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "schemaVersion": 2,
     "tuto": false,
     "waves": [],
-    "events": [],
+    "events": [
+      {
+        "kind": "froid",
+        "at": 14
+      }
+    ],
     "spawnClock": "difficulty",
     "spawns": [
       {
-        "type": "grunt",
-        "from": -1,
-        "w": 38
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
       },
       {
-        "type": "diver",
-        "from": 8,
-        "w": 16
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
       },
       {
-        "type": "shooter",
-        "from": 12,
-        "w": 22
-      },
-      {
-        "type": "turret",
-        "from": 20,
-        "w": 12
-      },
-      {
-        "type": "drone",
-        "from": 28,
-        "w": 16
-      },
-      {
-        "type": "splitter",
-        "from": 35,
-        "w": 14
-      },
-      {
-        "type": "shieldedGrunt",
-        "from": 45,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 50,
-        "w": 10
-      },
-      {
-        "type": "tank",
-        "from": 55,
-        "w": 12
-      },
-      {
-        "type": "bomber",
-        "from": 65,
-        "w": 12
-      },
-      {
-        "type": "sniper",
-        "from": 75,
-        "w": 10
-      },
-      {
-        "type": "swarmer",
-        "from": 80,
-        "w": 18
-      },
-      {
-        "type": "healer",
-        "from": 95,
-        "w": 9
-      },
-      {
-        "type": "ghost",
-        "from": 110,
-        "w": 12
-      },
-      {
-        "type": "elite",
-        "from": 130,
-        "w": 8
-      },
-      {
-        "type": "mothership",
-        "from": 140,
-        "w": 8
-      },
-      {
-        "type": "vortex",
-        "from": 150,
-        "w": 7
-      },
-      {
-        "type": "charo",
-        "from": 100,
-        "w": 11
-      },
-      {
-        "type": "kamikaze",
-        "from": 22,
-        "w": 14
-      },
-      {
-        "type": "spider",
-        "from": 30,
-        "w": 11
+        "type": "w3huissier",
+        "from": 0,
+        "w": 20
       }
     ],
-    "bg": null,
+    "bg": "archives",
     "intro": null,
-    "boss": "dread",
-    "finalBoss": null,
-    "bossName": null,
+    "boss": null,
+    "finalBoss": "coffre",
+    "bossName": "LE COFFRE SCELLE",
+    "maxMobs": 7,
+    "spawnPace": 1.5,
     "hpMul": 1,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
       "start": 1.33,
       "end": 0.885,
-      "seconds": 70
+      "seconds": 50
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
-    "bossAt": 90
+    "bossAt": 55
   },
   "w3-l3": {
     "id": "w3-l3",
@@ -1146,8 +956,8 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "events": [
       {
-        "kind": "goldrush",
-        "at": 15
+        "kind": "puanteur",
+        "at": 22
       }
     ],
     "world": "w3",
@@ -1157,122 +967,44 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "spawnClock": "difficulty",
     "spawns": [
       {
-        "type": "grunt",
-        "from": -1,
-        "w": 38
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
       },
       {
-        "type": "diver",
-        "from": 8,
-        "w": 16
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
       },
       {
-        "type": "shooter",
-        "from": 12,
-        "w": 22
+        "type": "w3huissier",
+        "from": 0,
+        "w": 20
       },
       {
-        "type": "turret",
-        "from": 20,
-        "w": 12
-      },
-      {
-        "type": "drone",
-        "from": 28,
-        "w": 16
-      },
-      {
-        "type": "splitter",
-        "from": 35,
-        "w": 14
-      },
-      {
-        "type": "shieldedGrunt",
-        "from": 45,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 50,
-        "w": 10
-      },
-      {
-        "type": "tank",
-        "from": 55,
-        "w": 12
-      },
-      {
-        "type": "bomber",
-        "from": 65,
-        "w": 12
-      },
-      {
-        "type": "sniper",
-        "from": 75,
-        "w": 10
-      },
-      {
-        "type": "swarmer",
-        "from": 80,
+        "type": "w3forfait",
+        "from": 0,
         "w": 18
-      },
-      {
-        "type": "healer",
-        "from": 95,
-        "w": 9
-      },
-      {
-        "type": "ghost",
-        "from": 110,
-        "w": 12
-      },
-      {
-        "type": "elite",
-        "from": 130,
-        "w": 8
-      },
-      {
-        "type": "mothership",
-        "from": 140,
-        "w": 8
-      },
-      {
-        "type": "vortex",
-        "from": 150,
-        "w": 7
-      },
-      {
-        "type": "charo",
-        "from": 100,
-        "w": 11
-      },
-      {
-        "type": "kamikaze",
-        "from": 22,
-        "w": 14
-      },
-      {
-        "type": "spider",
-        "from": 30,
-        "w": 11
       }
     ],
-    "bg": null,
+    "bg": "fosse",
     "intro": null,
-    "boss": "dread",
-    "finalBoss": null,
-    "bossName": null,
+    "boss": null,
+    "finalBoss": "ossuaire",
+    "bossName": "L'OSSUAIRE",
+    "maxMobs": 7,
+    "spawnPace": 1.5,
     "hpMul": 1,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
       "start": 1.31,
-      "end": 0.8400000000000001,
+      "end": 0.84,
       "seconds": 70
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1287,12 +1019,8 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "events": [
       {
-        "kind": "elite",
-        "at": 20
-      },
-      {
-        "kind": "bombard",
-        "at": 50
+        "kind": "tampons",
+        "at": 24
       }
     ],
     "world": "w3",
@@ -1302,250 +1030,182 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     "spawnClock": "difficulty",
     "spawns": [
       {
-        "type": "grunt",
-        "from": -1,
-        "w": 38
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
       },
       {
-        "type": "diver",
-        "from": 8,
-        "w": 16
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
       },
       {
-        "type": "shooter",
-        "from": 12,
-        "w": 22
+        "type": "w3huissier",
+        "from": 0,
+        "w": 20
       },
       {
-        "type": "turret",
-        "from": 20,
-        "w": 12
-      },
-      {
-        "type": "drone",
-        "from": 28,
-        "w": 16
-      },
-      {
-        "type": "splitter",
-        "from": 35,
-        "w": 14
-      },
-      {
-        "type": "shieldedGrunt",
-        "from": 45,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 50,
-        "w": 10
-      },
-      {
-        "type": "tank",
-        "from": 55,
-        "w": 12
-      },
-      {
-        "type": "bomber",
-        "from": 65,
-        "w": 12
-      },
-      {
-        "type": "sniper",
-        "from": 75,
-        "w": 10
-      },
-      {
-        "type": "swarmer",
-        "from": 80,
+        "type": "w3forfait",
+        "from": 0,
         "w": 18
       },
       {
-        "type": "healer",
-        "from": 95,
-        "w": 9
-      },
-      {
-        "type": "ghost",
-        "from": 110,
+        "type": "w3embaumeur",
+        "from": 0,
         "w": 12
-      },
-      {
-        "type": "elite",
-        "from": 130,
-        "w": 8
-      },
-      {
-        "type": "mothership",
-        "from": 140,
-        "w": 8
-      },
-      {
-        "type": "vortex",
-        "from": 150,
-        "w": 7
-      },
-      {
-        "type": "charo",
-        "from": 100,
-        "w": 11
-      },
-      {
-        "type": "kamikaze",
-        "from": 22,
-        "w": 14
-      },
-      {
-        "type": "spider",
-        "from": 30,
-        "w": 11
       }
     ],
-    "bg": null,
+    "bg": "audit",
     "intro": null,
-    "boss": "dread",
-    "finalBoss": null,
-    "bossName": null,
+    "boss": null,
+    "finalBoss": "balance",
+    "bossName": "LA BALANCE",
+    "maxMobs": 8,
+    "spawnPace": 1.5,
     "hpMul": 1,
     "dmgMul": 1,
     "timelineOnly": 0,
     "zoom": {
       "start": 1.29,
-      "end": 0.7949999999999999,
-      "seconds": 90
+      "end": 0.795,
+      "seconds": 80
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
-    "bossAt": 100
+    "bossAt": 95
   },
   "w3-l5": {
     "id": "w3-l5",
-    "name": "LA FAUCHEUSE",
-    "type": "boss",
+    "name": "CORTEGE FUNEBRE",
+    "type": "mission",
     "threat": 8,
-    "boss": "faucheuse",
-    "bossName": null,
+    "boss": null,
+    "bossName": "L'ORGUE FUNEBRE",
     "reward": {
-      "clear": 140,
-      "first": 330
+      "clear": 90,
+      "first": 180
     },
     "world": "w3",
     "schemaVersion": 2,
     "tuto": false,
     "waves": [],
-    "events": [],
+    "events": [
+      {
+        "kind": "cortege",
+        "at": 24
+      }
+    ],
     "spawnClock": "difficulty",
     "spawns": [
       {
-        "type": "grunt",
-        "from": -1,
-        "w": 38
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
       },
       {
-        "type": "diver",
-        "from": 8,
-        "w": 16
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
       },
       {
-        "type": "shooter",
-        "from": 12,
-        "w": 22
+        "type": "w3huissier",
+        "from": 0,
+        "w": 20
       },
       {
-        "type": "turret",
-        "from": 20,
-        "w": 12
-      },
-      {
-        "type": "drone",
-        "from": 28,
-        "w": 16
-      },
-      {
-        "type": "splitter",
-        "from": 35,
-        "w": 14
-      },
-      {
-        "type": "shieldedGrunt",
-        "from": 45,
-        "w": 12
-      },
-      {
-        "type": "mine",
-        "from": 50,
-        "w": 10
-      },
-      {
-        "type": "tank",
-        "from": 55,
-        "w": 12
-      },
-      {
-        "type": "bomber",
-        "from": 65,
-        "w": 12
-      },
-      {
-        "type": "sniper",
-        "from": 75,
-        "w": 10
-      },
-      {
-        "type": "swarmer",
-        "from": 80,
+        "type": "w3forfait",
+        "from": 0,
         "w": 18
       },
       {
-        "type": "healer",
-        "from": 95,
-        "w": 9
-      },
-      {
-        "type": "ghost",
-        "from": 110,
+        "type": "w3embaumeur",
+        "from": 0,
         "w": 12
       },
       {
-        "type": "elite",
-        "from": 130,
-        "w": 8
-      },
-      {
-        "type": "mothership",
-        "from": 140,
-        "w": 8
-      },
-      {
-        "type": "vortex",
-        "from": 150,
-        "w": 7
-      },
-      {
-        "type": "charo",
-        "from": 100,
-        "w": 11
-      },
-      {
-        "type": "kamikaze",
-        "from": 22,
+        "type": "w3porte",
+        "from": 0,
         "w": 14
-      },
-      {
-        "type": "spider",
-        "from": 30,
-        "w": 11
       }
     ],
-    "bg": null,
+    "bg": "cortege",
     "intro": null,
-    "finalBoss": null,
+    "finalBoss": "orgue",
+    "maxMobs": 8,
+    "spawnPace": 1.5,
     "hpMul": 1,
     "dmgMul": 1,
     "timelineOnly": 0,
+    "zoom": {
+      "start": 1.27,
+      "end": 0.75,
+      "seconds": 80
+    },
+    "ambient": {
+      "golden": true,
+      "smallEvents": false
+    },
+    "bossAt": 100
+  },
+  "w3-l6": {
+    "id": "w3-l6",
+    "name": "LA FAUCHEUSE",
+    "type": "boss",
+    "threat": 8,
+    "intro": null,
+    "reward": {
+      "clear": 140,
+      "first": 330
+    },
+    "events": [],
+    "world": "w3",
+    "schemaVersion": 2,
+    "tuto": false,
+    "waves": [],
+    "spawnClock": "difficulty",
+    "spawns": [
+      {
+        "type": "w3araignee",
+        "from": 0,
+        "w": 30
+      },
+      {
+        "type": "w3radie",
+        "from": 0,
+        "w": 24
+      },
+      {
+        "type": "w3huissier",
+        "from": 0,
+        "w": 20
+      },
+      {
+        "type": "w3forfait",
+        "from": 0,
+        "w": 18
+      },
+      {
+        "type": "w3embaumeur",
+        "from": 0,
+        "w": 12
+      },
+      {
+        "type": "w3porte",
+        "from": 0,
+        "w": 14
+      }
+    ],
+    "bg": "mausolee",
+    "boss": "faucheuse",
+    "finalBoss": "faucheuse3",
+    "bossName": "LA FAUCHEUSE",
+    "maxMobs": 5,
+    "spawnPace": 1.5,
+    "hpMul": 1,
+    "dmgMul": 1,
+    "timelineOnly": 1,
     "zoom": {
       "start": 1.27,
       "end": 0.75,
@@ -1553,8 +1213,9 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
-    }
+      "smallEvents": false
+    },
+    "bossAt": 8
   },
   "w4-l1": {
     "id": "w4-l1",
@@ -1693,7 +1354,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1829,7 +1490,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -1970,7 +1631,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2115,7 +1776,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 105
   },
@@ -2251,7 +1912,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w5-l1": {
@@ -2391,7 +2052,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 95
   },
@@ -2527,7 +2188,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2668,7 +2329,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -2813,7 +2474,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 105
   },
@@ -2949,7 +2610,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w6-l1": {
@@ -3089,7 +2750,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 95
   },
@@ -3225,7 +2886,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -3366,7 +3027,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -3511,7 +3172,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 110
   },
@@ -3647,7 +3308,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w7-l1": {
@@ -3787,7 +3448,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 100
   },
@@ -3923,7 +3584,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4064,7 +3725,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4209,7 +3870,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 110
   },
@@ -4345,7 +4006,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   },
   "w8-l1": {
@@ -4485,7 +4146,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 100
   },
@@ -4621,7 +4282,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4762,7 +4423,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 90
   },
@@ -4907,7 +4568,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     },
     "bossAt": 115
   },
@@ -5043,7 +4704,7 @@ const LEVEL_FILES = (typeof window !== "undefined" && window.__LEVEL_FILES) || {
     },
     "ambient": {
       "golden": true,
-      "smallEvents": true
+      "smallEvents": false
     }
   }
 };

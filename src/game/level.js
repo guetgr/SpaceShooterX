@@ -5,9 +5,10 @@
 mixin(GameScene, {
   // appelé à la fin de create() : remet à zéro l'état du niveau
   levelInit(){
-    this.lvT = 0; this.lvBossAt = 0; this.lvGems = 0; this.lvEnding = false; this.lvBossOut = false; this.lvResult = null; this.ar = null; this.mt = null; this.rx = null; this.an = null; this.pd = null; if (this.w2) this.w2Cleanup(); this.w2 = null; this._ecRet = null;
+    this.lvT = 0; this.lvBossDown = false; this.lvBossDownT = 0; this.lvEndT = 0; this.lvEndStep = 0; this.lvBossAt = 0; this.lvGems = 0; this.lvEnding = false; this.lvBossOut = false; this.lvResult = null; this.ar = null; this.mt = null; this.rx = null; this.an = null; this.pd = null; if (this.w2) this.w2Cleanup(); this.w2 = null; this._ecRet = null; this.w3Reset(); this._w3Slow = 1;      // monde 3 : couche d'effets, boss, événement et poison remis à zéro ; la fosse rallume tout de suite sa flaque (world/w3-layer.js)
     const d = this.lvDef || (this.tuto ? levelById('w1-tuto') : null);
-    this.lvWaves = [];
+    { const h = this.scene.get('home'); if (h && d){ h._launched = d.id; (h.worldMemo = h.worldMemo || {})[d.world] = d.id; h._worldFinalWin = null; } }      // le menu retrouvera CE niveau au retour (pas celui qu'on avait lancé avant un SUIVANT)
+    this.lvWaves = []; 
     ((d && d.waves) || []).forEach(w=>{ for (let i=0;i<w.count;i++) this.lvWaves.push({ ...w, at:w.at + i*w.spacing, unitIndex:i }); });
     this.lvWaves.sort((a,b)=> a.at-b.at);
     this.lvEvents = d ? (d.events || []).slice().sort((a, b)=> a.at - b.at) : [];
@@ -15,7 +16,16 @@ mixin(GameScene, {
     if (d){ this.nextBossAt = 1e9; this._double1 = true; }       // ni boss périodique ni double boss : le boss du monde arrive à la fin de son niveau
   },
 
+  // à la MORT du boss du niveau (début de son agonie) : plus rien ne doit arriver — ni événement (programmé, aléatoire ou en cours), ni Trésorin, ni apparition — et la fin de l'ordre est garantie
+  levelBossDown(){
+    if (this.lvBossDown || !this.lvDef || this.tuto) return;
+    this.lvBossDown = true; this.lvBossDownT = 0; this.lvEvents = []; this.evPlan = [];
+    this.endAllEvents();
+  },
+
   levelUpdate(delta){
+    if (this.lvBossDown && !this.lvEnding && this.lvDef){ this.lvBossDownT += delta; if (this.lvBossDownT > 7000 && this.running) this.levelWin(); }
+    if (this.lvEnding && this.lvDef) this.levelWinStep(delta);      // garde-fou : si l'animation de mort se bloquait, la victoire part quand même
     const d = this.lvDef || (this.tuto ? levelById('w1-tuto') : null);
     if (!d || this.lvEnding || this.introActive || (this.tuto && this.tutoDone)) return;
     this.lvT += delta/1000;
@@ -30,7 +40,7 @@ mixin(GameScene, {
     const ev = this.lvEvents[0];
     if (ev && this.lvT >= ev.at){
       const slot = EVENT_DEFS[ev.kind].small ? 'curSmall' : 'curEvent';
-      if (!this[slot] && !this.realBossAlive()){ this.lvEvents.shift(); this.startEvent(ev.kind, ev.duration == null ? undefined : ev.duration * 1000, ev.params, ev.norma); }
+      if (!this[slot] && !this.realBossAlive() && !this.lvBossOut){ this.lvEvents.shift(); this.startEvent(ev.kind, ev.duration == null ? undefined : ev.duration * 1000, ev.params, ev.norma); }
     }
     if (this.tuto) return;
     // le but de tout ordre : vaincre son boss. Il arrive après les autres mobs de la timeline (levelBossAt, data/boss-arrival.js), la victoire vient de sa destruction
@@ -41,9 +51,16 @@ mixin(GameScene, {
       else if (d.finalBoss === 'reacteur') this.rxStart();
       else if (d.finalBoss === 'anneau') this.anStart();
       else if (BOSS_W2[d.finalBoss]) this.w2Start(d.finalBoss);
+      else if (W3_BOSSES[d.finalBoss]) this.w3bStart(d.finalBoss);      // monde 3 (bosses/w3.js)
       else if (d.finalBoss) this.arStart();
       else this.spawnBoss(d.boss);
     }
+  },
+
+  // échauffement d'un ordre « boss » (data/boss-arrival.js) : sa date d'arrivée est fixée à la main et le boss n'est pas encore là
+  lvWarmup(){
+    const d = this.lvDef;
+    return !!(d && d.type === 'boss' && typeof d.bossAt === 'number' && !this.lvBossOut && !this.lvEnding && !this.sandbox && !this.tuto);
   },
 
   // Placement initial uniquement : les créatures reprennent ensuite leur IA habituelle.
@@ -101,7 +118,7 @@ mixin(GameScene, {
   levelProgress(){
     const d = this.lvDef; if (!d) return { frac:0, label:'' };
     if (this.lvBossOut){
-      const B = this.ar || this.mt || this.rx || this.an || this.pd || this.w2; if (B) return { frac: Math.max(0, 1 - B.hp / B.max), label:'BOSS' };
+      const B = this.ar || this.mt || this.rx || this.an || this.pd || this.w2 || this.w3b; if (B) return { frac: Math.max(0, 1 - B.hp / B.max), label: B === this.w3b ? (W3_TXT.boss[B.id] || 'BOSS') : 'BOSS' };      // monde 3 : le nom du boss est dans l'ordre (sa jauge est en haut, sans étiquette)
       const b = this.currentBoss;
       return { frac: (b && b.maxHp) ? Math.max(0, 1 - b.hp / b.maxHp) : 0, label:'BOSS' };
     }
@@ -112,7 +129,7 @@ mixin(GameScene, {
   // valeurs 0..1 des objectifs de FINITION de cette partie (voir data/completion.js) ; appelé par endRun, victoire ou défaite
   levelComp(victory){
     const d = this.lvDef; if (!d) return null;
-    const mod = this.ar || this.mt || this.rx || this.an || this.pd || this.w2, gb = this.currentBoss, bossOut = !!mod || this.lvBossOut;
+    const mod = this.ar || this.mt || this.rx || this.an || this.pd || this.w2 || this.w3b, gb = this.currentBoss, bossOut = !!mod || this.lvBossOut;
     const clean = Math.max(0, 1 - (this.runHits || 0) * 0.12);
     const hit = mod ? Math.max(0, 1 - mod.hp / mod.max) : ((bossOut && gb && gb.maxHp) ? Math.max(0, 1 - gb.hp / gb.maxHp) : null);
     if (d.type === 'boss') return { boss: hit === null ? 0 : hit, win: victory ? 1 : 0, clean };
@@ -122,16 +139,22 @@ mixin(GameScene, {
   // boss vaincu : plus d'apparitions, vaisseau protégé, le décor se vide, puis écran de fin
   levelWin(){
     if (this.lvEnding || !this.running) return;
+    this.levelBossDown();
     this.lvEnding = true; this._compVacuum = true;          // les composants encore à l'écran filent vers la camionnette
     this.hitCooldown = Math.max(this.hitCooldown, 6000);
     this.notice('INTERVENTION VALIDEE', this.lvDef.name);
     sfx.relicOpen();
-    this.time.delayedCall(1100, ()=>{
-      if (!this.running) return;
+    this.lvEndT = 0; this.lvEndStep = 0;           // la suite (décor vidé à 1,1 s, écran de fin à 2,3 s) avance dans levelUpdate : une pause ou une fenêtre de cartes la retarde sans jamais la perdre
+  },
+
+  levelWinStep(delta){
+    this.lvEndT += delta;
+    if (this.lvEndStep === 0 && this.lvEndT >= 1100){
+      this.lvEndStep = 1;
       this.enemies.clear(true, true); this.enemyBullets.clear(true, true);
       this.bossActive = false; this.bosses = []; this.currentBoss = null;
       document.querySelectorAll('#boss-hp-wrap, #boss-hp-wrap2, #boss-hp-wrap3').forEach(x=> x.classList.remove('show'));
-    });
-    this.time.delayedCall(2300, ()=>{ if (this.running) this.endRun(true); });
+    }
+    if (this.lvEndStep === 1 && this.lvEndT >= 2300){ this.lvEndStep = 2; this.endRun(true); }
   },
 });

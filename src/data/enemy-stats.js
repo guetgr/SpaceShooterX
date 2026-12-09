@@ -38,6 +38,14 @@ const ENEMY_STATS = {
   spider:        { hp:18, dmg:9, score:18, vy:44 },
   mineDeployed:  { hp:8, dmg:14, score:6, vy:14, noScale:true },   // mines larguées (ai.js deployMine)
   charo:         { hp:24, dmg:11, score:20, vy:50 },
+  // monde 3 (enemies/w3-mobs.js)
+  w3araignee:    { hp:22, dmg:10, score:20, vy:30 },
+  w3radie:       { hp:20, dmg:10, score:22, vy:60 },
+  w3huissier:    { hp:8, dmg:7, score:9, vy:85 },
+  w3forfait:     { hp:26, dmg:10, score:24, vy:45 },
+  w3forfaitMini: { hp:7, dmg:6, score:6, vy:70 },
+  w3embaumeur:   { hp:18, dmg:9, score:28, vy:42 },
+  w3porte:       { hp:22, dmg:11, score:30, vy:40, shield:20 },
 };
 
 // stats d'un type fusionnées avec la surcharge du niveau (multiplicateurs ; absent = valeur d'origine)

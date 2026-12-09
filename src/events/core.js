@@ -3,6 +3,7 @@
 mixin(GameScene, {
   // programme les 1 ou 2 événements de l'intervalle avant le prochain boss (appelé à la mort d'un boss)
   planEvents(){
+    if (this.lvDef){ this.evPlan = []; return; }      // en niveau : aucun gros événement aléatoire, seuls les événements écrits dans le JSON du niveau (`events`) se lancent
     const t0 = this.elapsed, end = this.nextBossAt, al = this.alertLevel, low = this.hp < this.stats.maxHp*0.5, used = new Set();
     this.evPlan = []; let lastEnd = t0;
     for (let tries=0; tries<10; tries++){
@@ -20,6 +21,7 @@ mixin(GameScene, {
   },
 
   updateEventPlan(){
+    if ((this.lvDef && (this.lvBossOut || this.lvBossDown || this.lvEnding))){ this.evPlan = []; return; }
     if (this.realBossAlive()){ this.evPlan = []; return; }          // le boss bonus ne bloque rien
     const pl = this.evPlan;
     if (pl && pl.length && !this.curEvent && this.elapsed >= pl[0].at){ { const pe = pl.shift(); this.startEvent(pe.kind, pe.dur); } }
@@ -148,6 +150,7 @@ mixin(GameScene, {
 
   // EVENEMENTS ALEATOIRES (toutes les 80-140 s): pluie de cristaux, tempête de météorites, boss surprise
   startEvent(kind, dur, params, norma){
+    if (this.lvDef && (this.lvBossDown || this.lvEnding)) return;      // filet de sécurité : rien ne démarre une fois le boss du niveau mort
     const al = this.alertLevel, low = this.hp < this.stats.maxHp*0.5;
     if (!kind){
       const list = Object.keys(EVENT_DEFS).filter(k=> al >= EVENT_DEFS[k].min && !EVENT_DEFS[k].small && !(k === 'nebula' && this.neb)).map(k=>({ k, w: EVENT_DEFS[k].w(al, low) }));
@@ -179,11 +182,11 @@ mixin(GameScene, {
 
   endAllEvents(){ this.clearWells(); this.killPlasma(); this._magnetUntil = 0; ['curEvent','curSmall'].forEach(slot=>{ const ev = this[slot]; if (!ev) return; const d = EVENT_DEFS[ev.kind]; if (d && d.end) d.end(this); this[slot] = null; }); },
 
-  realBossAlive(){ return !!(this.ar && !this.ar.dead) || !!(this.mt && !this.mt.dead) || !!(this.rx && !this.rx.dead) || !!(this.an && !this.an.dead) || !!(this.pd && !this.pd.dead) || !!(this.w2 && !this.w2.dead) || (this.bosses || []).some(b=> b && b.active && !b.isBonus); },
+  realBossAlive(){ return !!(this.ar && !this.ar.dead) || !!(this.mt && !this.mt.dead) || !!(this.rx && !this.rx.dead) || !!(this.an && !this.an.dead) || !!(this.pd && !this.pd.dead) || !!(this.w2 && !this.w2.dead) || !!(this.w3b && !this.w3b.dead) || (this.bosses || []).some(b=> b && b.active && !b.isBonus); },
 
   // petits événements: minuteur à part (30-60 s), n'importe quand, y compris avant le 1er boss et par-dessus un gros événement; jamais pendant un combat de vrai boss (sauf un boss bonus, rare)
   updateSmallEvents(delta){
-    if (this.sandbox || this.introActive || (this.lvDef && this.lvDef.ambient && !this.lvDef.ambient.smallEvents)) return;
+    if (this.sandbox || this.introActive || (this.lvDef && (this.lvBossOut || this.lvBossDown || this.lvEnding)) || (this.lvDef && this.lvDef.ambient && !this.lvDef.ambient.smallEvents)) return;      // jamais pendant le combat du boss du niveau, ni après sa mort
     this.smallCd -= delta;
     if (this.smallCd > 0 || this.curSmall) return;
     const al = this.alertLevel, rearm = ()=>{ this.smallCd = Phaser.Math.Between(30000, 60000) * (al >= 8 ? 0.8 : 1); };
@@ -194,7 +197,7 @@ mixin(GameScene, {
       return;
     }
     const low = this.hp < this.stats.maxHp*0.5;
-    const list = Object.keys(EVENT_DEFS).filter(k=> EVENT_DEFS[k].small && al >= EVENT_DEFS[k].min).map(k=>({ k, w: EVENT_DEFS[k].w(al, low) }));
+    const list = Object.keys(EVENT_DEFS).filter(k=> EVENT_DEFS[k].small && !EVENT_DEFS[k].off && al >= EVENT_DEFS[k].min).map(k=>({ k, w: EVENT_DEFS[k].w(al, low) }));
     if (!list.length){ rearm(); return; }
     let roll = Math.random() * list.reduce((t,e)=> t + e.w, 0), kind = list[0].k;
     for (const e of list){ if (roll < e.w){ kind = e.k; break; } roll -= e.w; }

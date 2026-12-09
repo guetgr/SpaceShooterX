@@ -50,7 +50,7 @@ mixin(GameScene, {
     this.goldCd -= delta; this.eventCd -= delta;
     if (this.goldCd <= 0){
       this.goldCd = Phaser.Math.Between(45000, 80000);
-      if (!this.bossActive && this.elapsed > 25 && (!this.lvDef || !this.lvDef.ambient || this.lvDef.ambient.golden)) this.spawnGolden();
+      if (!this.bossActive && this.elapsed > 25 && !(this.lvDef && (this.lvBossOut || this.lvBossDown || this.lvEnding)) && (!this.lvDef || !this.lvDef.ambient || this.lvDef.ambient.golden)) this.spawnGolden();
     }
     this.updateEventPlan();
     this.updateEvent(delta);
@@ -74,6 +74,7 @@ mixin(GameScene, {
     if (this.an) this.anUpdate(delta);
     if (this.pd) this.pdUpdate(delta);
     if (this.w2) this.w2Update(delta);
+    this.w3Update(delta);               // monde 3 : effets des mobs, événements, boss (world/w3-layer.js)
     this.ecLockUpdate(delta);
 
     // progressively dezoom from a close-in start to the full field, revealing
@@ -85,7 +86,7 @@ mixin(GameScene, {
 
     // move player toward target — frame-rate independent smoothing
     const prevX = this.player.x;
-    const smoothT = (1 - Math.exp(-this.stats.moveResponsiveness * (this.dodgeInvuln > 0 ? 1 + this.stats.dodgeBoost : 1) * (delta/1000))) * (this._ice ? (this.odActive > 0 ? 0.16 : 0.33) : 1);
+    const smoothT = (1 - Math.exp(-this.stats.moveResponsiveness * (this.dodgeInvuln > 0 ? 1 + this.stats.dodgeBoost : 1) * (delta/1000))) * (this._ice ? (this.odActive > 0 ? 0.16 : 0.33) : 1) * (this._w3Slow || 1);      // _w3Slow : pris dans la toile (events/w3-events.js)
     this.player.x = Phaser.Math.Linear(this.player.x, this.playerTarget.x, smoothT);
     if (this._ice && !this.introActive){ this.player.x += (this._iceVx || 0) * (this.odActive > 0 ? 0.95 : 0.6); this._iceVx = this.player.x - prevX; const vr = this.visibleXRange(10); this.player.x = Phaser.Math.Clamp(this.player.x, vr.min, vr.max); }
     if (this.introActive && this._introEarth){
@@ -221,8 +222,9 @@ mixin(GameScene, {
       }
     }
 
-    // spawn
-    if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2){
+    // spawn (ordre « boss » : seulement pendant son échauffement, data/boss-arrival.js)
+    if (this.lvWarmup()) this.updateWarmupSpawns(delta);
+    else if (!this.bossActive && !this.sandbox && !this.lvEnding && !this.tuto && !this.ar && !this.mt && !this.rx && !this.an && !this.pd && !this.w2 && !this.w3b && !(this.lvDef && this.lvDef.type === 'boss')){      // ordre « boss » (fin de monde) : aucun mob normal, que le boss
       this.spawnTimer -= delta;
       if (this.spawnTimer <= 0){
         this.spawnTimer = this.getSpawnInterval();

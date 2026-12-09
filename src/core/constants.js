@@ -15,9 +15,9 @@ const ZOOM_DURATION = 90;  // seconds to fully dezoom
 
 const GEM_CAP = 1000000;           // au-delà, les cristaux ne sont plus dessinés: leur XP est ajoutée directement
 
-const ASHIELD_EXCL = ['kamikaze','swarmer','mine','golden','meteor','shieldedGrunt','splitterMini','boss'];
+const ASHIELD_EXCL = ['kamikaze','swarmer','mine','golden','meteor','shieldedGrunt','splitterMini','boss','w3porte','w3huissier','w3forfaitMini'];
 
-const NO_SHIELD_TYPES = ['kamikaze','swarmer','mine','golden','meteor','shieldedGrunt','splitterMini','boss','mothership'];   // pas de bouclier générique pour eux
+const NO_SHIELD_TYPES = ['kamikaze','swarmer','mine','golden','meteor','shieldedGrunt','splitterMini','boss','mothership','w3porte','w3huissier','w3forfaitMini'];   // pas de bouclier générique pour eux
 
 const FLANK_TYPES = ['grunt','shooter','charo','tank','elite','turret','sniper'];   // mobs qui peuvent entrer par les côtés
 
